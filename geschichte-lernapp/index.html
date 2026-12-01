@@ -1,0 +1,1244 @@
+<title>Weimar 1918–1933</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: Bauhaus-Lernheft (Weimar 1919) – geometrische Kacheln, rote/blaue/gelbe Akzente auf kühlem Papier, Inhalte in einer 1100px-Spalte */
+:root{
+  --bg:#eef0f3; --surface:#ffffff; --surface-2:#f6f7f9; --ink:#15171c; --ink-2:#4a505c; --line:#d5d9e0;
+  --red:#c8102e; --red-soft:#fbe3e6; --blue:#1f4e9c; --blue-soft:#e1e9f7; --yellow:#f2b705; --yellow-soft:#fdf1c9; --yellow-ink:#6b4f00;
+  --good:#16794a; --good-soft:#dcf1e5; --bad:#b42318; --bad-soft:#fde4e1;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --grid:#dfe3e8;
+  --f-display:"Jost","Futura","Century Gothic",system-ui,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111318; --surface:#1a1d23; --surface-2:#22262e; --ink:#e9eaee; --ink-2:#a7adb9; --line:#323843;
+  --red:#ef5361; --red-soft:#3a1c21; --blue:#7ea6f2; --blue-soft:#1b2a45; --yellow:#f5c542; --yellow-soft:#3a3019; --yellow-ink:#f5d77e;
+  --good:#4cc488; --good-soft:#163527; --bad:#ff7a6e; --bad-soft:#3d1c1a;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --grid:#2c313a; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#111318; --surface:#1a1d23; --surface-2:#22262e; --ink:#e9eaee; --ink-2:#a7adb9; --line:#323843;
+  --red:#ef5361; --red-soft:#3a1c21; --blue:#7ea6f2; --blue-soft:#1b2a45; --yellow:#f5c542; --yellow-soft:#3a3019; --yellow-ink:#f5d77e;
+  --good:#4cc488; --good-soft:#163527; --bad:#ff7a6e; --bad-soft:#3d1c1a;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --grid:#2c313a; color-scheme:dark }
+
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:var(--f-display);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Kopf */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:14px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.logo b{font-weight:700;font-size:17px;letter-spacing:.01em}
+.logo small{display:block;font-size:11px;color:var(--ink-2);letter-spacing:.08em;text-transform:uppercase}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink-2);font-weight:500;font-size:14px;padding:8px 11px;border-radius:var(--r);white-space:nowrap}
+nav.tabs a:hover{background:var(--surface-2);color:var(--ink)}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--surface)}
+.theme-btn{flex:none;border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r);padding:6px 9px;font-size:13px}
+
+main{padding-block:28px 64px}
+.view-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.view-head h1{font-size:clamp(26px,4vw,36px);font-weight:600;margin-top:4px}
+.lead{font-family:var(--f-body);font-size:17px;color:var(--ink-2);max-width:62ch;margin-top:6px}
+
+/* Bausteine */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:var(--surface);padding:9px 16px;border-radius:var(--r);font-weight:600;font-size:14px;text-decoration:none}
+.btn:hover{filter:brightness(1.15)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--surface-2)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.good{background:var(--good);border-color:var(--good);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.chip:hover{color:var(--ink);border-color:var(--ink-2)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:3px;background:var(--surface-2);color:var(--ink-2)}
+.tag.gd{background:#f0a23a;color:#2b1700}
+.tag.gb{background:var(--red);color:#fff}
+.bar{height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:var(--blue);border-radius:3px}
+.muted{color:var(--ink-2)}
+.small{font-size:13px}
+.prose{font-family:var(--f-body);font-size:16.5px;line-height:1.65;max-width:68ch}
+.prose p+p{margin-top:.8em}
+.prose b{font-weight:600}
+.prose ul{padding-left:1.2em;margin:.5em 0}
+.prose li+li{margin-top:.3em}
+
+/* Kennzeichnung der Kapitel (Bauhaus-Formen) */
+.shape{width:30px;height:30px;flex:none;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff}
+.shape.c0{background:var(--red);border-radius:50%}
+.shape.c1{background:var(--blue)}
+.shape.c2{background:var(--yellow);color:#2b1f00;clip-path:polygon(50% 0,100% 100%,0 100%);padding-top:9px}
+.shape.c3{background:var(--ink);color:var(--surface);border-radius:50%}
+.shape.c4{background:var(--red)}
+.shape.c5{background:var(--blue);border-radius:50% 50% 0 0}
+.shape.c6{background:var(--yellow);color:#2b1f00;border-radius:0 50% 50% 0}
+
+/* Start */
+.hero{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:28px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(30px,5vw,50px);font-weight:600;letter-spacing:-.01em}
+.hero p{font-family:var(--f-body);font-size:17px;opacity:.85;max-width:52ch;margin-top:10px}
+.hero .deco{position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:var(--red);opacity:.9}
+.hero .deco2{position:absolute;right:120px;bottom:-30px;width:90px;height:90px;background:var(--yellow)}
+.hero .deco3{position:absolute;right:30px;bottom:40px;width:0;height:0;border-left:50px solid transparent;border-right:50px solid transparent;border-bottom:86px solid var(--blue)}
+.hero-left,.hero-right{position:relative;z-index:1;min-width:0}
+.hero-right{background:var(--surface);color:var(--ink);border-radius:var(--r);padding:18px;align-self:start}
+.stat{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.stat:last-of-type{border-bottom:0}
+.stat b{font-variant-numeric:tabular-nums}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding:22px}.hero .deco{width:140px;height:140px}}
+.topic-card{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-decoration:none;color:var(--ink)}
+.topic-card:hover{border-color:var(--ink-2)}
+.topic-card h3{font-size:17px;font-weight:600}
+.topic-card .years{font-family:var(--f-mono);font-size:12px;color:var(--ink-2)}
+.section-title{font-size:20px;font-weight:600;margin:34px 0 14px;display:flex;align-items:center;gap:10px}
+.gd-box{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.gd-box h4{padding:8px 14px;font-size:13px;letter-spacing:.04em;color:#fff}
+.gd-box.dates h4{background:#e2892b;color:#2b1700}
+.gd-box.terms h4{background:var(--red)}
+.gd-box ul{list-style:none;margin:0;padding:6px 14px 12px}
+.gd-box li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px;display:flex;gap:12px}
+.gd-box li:last-child{border-bottom:0}
+
+/* Lernpfad */
+.path{display:grid;gap:12px}
+.path-item{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.path-item .steps{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.dot{width:26px;height:8px;border-radius:2px;background:var(--surface-2);border:1px solid var(--line)}
+.dot.done{background:var(--good);border-color:var(--good)}
+@media (max-width:600px){.path-item{grid-template-columns:auto 1fr}.path-item .btn{grid-column:1/-1;justify-content:center}}
+.lesson-steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px}
+.lesson-steps button{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:8px 12px;font-size:14px;font-weight:500}
+.lesson-steps button .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);font-size:12px;font-weight:700}
+.lesson-steps button.done .n{background:var(--good);color:#fff}
+.lesson-steps button[aria-current="step"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
+.lesson-steps button[aria-current="step"] .n{background:var(--surface);color:var(--ink)}
+.step-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.callout{border-left:4px solid var(--blue);background:var(--blue-soft);padding:12px 16px;border-radius:0 var(--r) var(--r) 0;font-size:15px}
+.callout.red{border-color:var(--red);background:var(--red-soft)}
+.callout.yellow{border-color:var(--yellow);background:var(--yellow-soft)}
+.callout b{font-weight:600}
+.reading h2{font-size:21px;font-weight:600;margin:26px 0 8px}
+.reading h2:first-child{margin-top:0}
+
+/* Tabellen */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--surface-2);font-size:13px}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* Mindmap */
+.mm-scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.mm-scroll svg{display:block;min-width:760px;width:100%;height:auto}
+.mm-node{cursor:pointer}
+.mm-node:focus-visible rect{stroke:var(--blue);stroke-width:3}
+.mm-detail{margin-top:12px;min-height:64px}
+.outline{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.outline>li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}
+.outline>li>b{display:flex;gap:10px;align-items:center;font-size:16px}
+.outline ul{margin:8px 0 0;padding-left:20px;font-family:var(--f-body);font-size:15px}
+.outline ul li+li{margin-top:4px}
+
+/* Lernzettel */
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:18px;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;background-position:-1px -1px}
+.sheet>*{background:var(--surface)}
+.sheet h2{font-size:24px;font-weight:600;display:flex;gap:12px;align-items:center}
+.sheet h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.sheet .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;background:transparent}
+.sheet .cols>div{background:var(--surface);min-width:0}
+.sheet ul{margin:0;padding-left:18px;font-family:var(--f-body);font-size:15px}
+.sheet li+li{margin-top:4px}
+.kern{font-family:var(--f-body);font-size:17px;border:2px solid var(--ink);padding:12px 16px;border-radius:var(--r)}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14.5px}
+.dl dt{font-family:var(--f-mono);font-size:13px;color:var(--ink-2);white-space:nowrap}
+.dl dd{margin:0;font-family:var(--f-body)}
+
+/* Karteikarten */
+.card-stage{perspective:1200px;max-width:620px;margin:0 auto}
+.flash{position:relative;height:300px;transform-style:preserve-3d;transition:transform .5s;cursor:pointer;border:0;background:none;width:100%;padding:0}
+.flash.flipped{transform:rotateY(180deg)}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px;text-align:center;gap:12px;box-shadow:0 10px 30px -18px rgba(0,0,0,.4)}
+.flash .back{transform:rotateY(180deg);background:var(--surface-2)}
+.flash .face .big{font-size:clamp(20px,3.4vw,28px);font-weight:600}
+.flash .face .txt{font-family:var(--f-body);font-size:17px;line-height:1.55;max-width:46ch}
+.flash .face .corner{position:absolute;top:12px;left:14px}
+.flash .face .hint{position:absolute;bottom:12px;font-size:12px;color:var(--ink-2)}
+.leitner{display:flex;gap:6px;justify-content:center;margin:14px 0}
+.leitner span{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:4px 8px;background:var(--surface)}
+.leitner span b{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.flash{transition:none}}
+
+/* Quiz */
+.q-opts{display:grid;gap:8px;margin-top:14px}
+.q-opt{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:12px 14px;font-size:15px;display:flex;gap:12px;align-items:flex-start}
+.q-opt:hover:not([disabled]){border-color:var(--ink-2)}
+.q-opt .k{flex:none;width:24px;height:24px;border-radius:4px;background:var(--surface-2);display:grid;place-items:center;font-weight:700;font-size:12px}
+.q-opt.right{border-color:var(--good);background:var(--good-soft)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.q-opt[disabled]{cursor:default}
+.q-q{font-size:19px;font-weight:600;line-height:1.35}
+.q-expl{margin-top:12px}
+.q-progress{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);margin-bottom:8px}
+.mode-card{display:flex;flex-direction:column;gap:8px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:16px}
+.mode-card:hover{border-color:var(--ink-2)}
+.mode-card h3{font-size:16px;font-weight:600}
+.order-list{display:grid;gap:8px;margin-top:12px}
+.order-item{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:10px 12px;font-size:15px;text-align:left;width:100%}
+.order-item .pos{flex:none;width:26px;height:26px;border-radius:50%;border:1px dashed var(--ink-2);display:grid;place-items:center;font-weight:700;font-size:13px}
+.order-item.picked .pos{background:var(--blue);border:0;color:#fff}
+.order-item.right{border-color:var(--good);background:var(--good-soft)}
+.order-item.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.score-big{font-size:56px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+
+/* Zeitstrahl */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:9px;top:4px;bottom:4px;width:3px;background:var(--ink)}
+.tl-year{font-size:26px;font-weight:700;margin:22px 0 8px;position:relative}
+.tl-year::before{content:"";position:absolute;left:-26px;top:9px;width:17px;height:17px;background:var(--red);border-radius:50%;border:3px solid var(--bg)}
+.tl-ev{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:8px}
+.tl-ev::before{content:"";position:absolute;left:-22px;top:17px;width:10px;height:10px;background:var(--surface);border:2px solid var(--ink)}
+.tl-ev .d{font-family:var(--f-mono);font-size:13px;color:var(--ink-2)}
+.tl-ev h4{font-size:16px;font-weight:600;margin:2px 0 4px}
+.tl-ev p{font-family:var(--f-body);font-size:15px;color:var(--ink-2)}
+.tl-ev.gd{border-color:#e2892b;box-shadow:inset 4px 0 0 #e2892b}
+
+/* Biografien */
+.bio{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column}
+.bio summary::-webkit-details-marker{display:none}
+.bio-head{display:flex;gap:14px;align-items:center;padding:16px;text-align:left;background:none;border:0;width:100%}
+.mono-av{width:52px;height:52px;flex:none;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;border-radius:50%}
+.bio-head h3{font-size:17px;font-weight:600}
+.bio-body{padding:0 16px 16px;display:grid;gap:12px}
+.bio-body ul{margin:0;padding-left:18px;font-family:var(--f-body);font-size:15px}
+.bio-body li+li{margin-top:3px}
+
+/* Wahl-Diagramm */
+.chart-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.chart-box svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:4px 0 8px}
+.legend button{display:flex;align-items:center;gap:6px;border:0;background:none;padding:3px 2px;color:var(--ink)}
+.legend button[aria-pressed="false"]{opacity:.4}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12.5px;padding:8px 10px;border-radius:5px;min-width:150px;z-index:5;line-height:1.45}
+.tip b{font-variant-numeric:tabular-nums}
+
+/* Aufgaben */
+.task-op{display:inline-block;font-weight:700;letter-spacing:.04em;color:var(--blue)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-family:var(--f-body);font-size:15px;cursor:pointer}
+.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--good);flex:none}
+details.sol{border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2);padding:12px 16px}
+details.sol summary{cursor:pointer;font-weight:600}
+textarea{width:100%;min-height:140px;font-family:var(--f-body);font-size:15.5px;border:1px solid var(--line);border-radius:var(--r);padding:12px;background:var(--surface);color:var(--ink);resize:vertical}
+.op-table td:first-child{white-space:nowrap;font-weight:600}
+@media (max-width:760px){.topbar{flex-wrap:wrap;row-gap:8px}nav.tabs{order:3;flex-basis:100%}.theme-btn{margin-left:auto}}
+.gd-box.dates li{display:grid;grid-template-columns:120px 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:var(--r);font-weight:500;z-index:50;font-size:14px}
+</style>
+
+<header class="top">
+  <div class="wrap topbar">
+    <a class="logo" href="#start" aria-label="Zur Startseite">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="var(--red)"/><rect x="17" y="17" width="16" height="16" fill="var(--blue)"/><polygon points="25,1 33,15 17,15" fill="var(--yellow)"/><polygon points="1,33 9,19 17,33" fill="var(--ink)"/></svg>
+      <span><b>Weimar 1918–1933</b><small>Geschichte · Kapitel 1</small></span>
+    </a>
+    <nav class="tabs" id="nav" aria-label="Bereiche"></nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Hell/Dunkel umschalten"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="display:block"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<main class="wrap" id="app" aria-live="polite"></main>
+<script>
+/* ============ INHALTE (nach Schulbuch Kap. 1 „Weimarer Republik – die erste deutsche Demokratie“, S. 14–43 + Lexikon) ============ */
+const TOPICS = [
+{
+  id:"revolution", title:"Kriegsende & Novemberrevolution", years:"1918/19", pages:"S. 14/15",
+  question:"1918/19: Welche Staatsform für Deutschland?",
+  kern:"Im November 1918 stürzte eine Revolution von unten die Monarchie. Es setzte sich nicht die Räterepublik durch, sondern die parlamentarische Demokratie – aber im Bündnis mit den alten Eliten aus Militär, Verwaltung und Wirtschaft.",
+  reading:[
+    ["Kriegsende","Ende September 1918 erkannte die <b>Oberste Heeresleitung (OHL)</b> unter <b>Paul von Hindenburg</b> und <b>Erich Ludendorff</b>, dass der Krieg nicht mehr zu gewinnen war. Sie drängte auf Waffenstillstandsverhandlungen und auf eine Regierung, die nicht mehr vom Kaiser abhängig war. Damit schob die OHL die Verantwortung für die militärische Niederlage an eine Zivilregierung ab. Am 2./3. Oktober ernannte Kaiser Wilhelm II. <b>Prinz Max von Baden</b> zum ersten dem Parlament verantwortlichen Reichskanzler. Mit der Verfassungsänderung vom 28. Oktober wurde Deutschland eine <b>parlamentarische Monarchie</b> – so hatte es US-Präsident Wilson verlangt."],
+    ["Die Revolution","Ab dem 28. Oktober meuterten Matrosen gegen das Auslaufen der Flotte zu einem sinnlosen letzten Kriegseinsatz. Die Unruhen griffen über: Generalstreiks lähmten das Land, in vielen Städten bildeten sich <b>Arbeiter- und Soldatenräte</b>. Am <b>9. November 1918</b> verkündete Max von Baden eigenmächtig die <b>Abdankung Wilhelms II.</b> und übertrug das Amt des Reichskanzlers auf <b>Friedrich Ebert</b> (SPD)."],
+    ["Zweifache Ausrufung der Republik","Am selben Tag wurde die Republik zweimal ausgerufen: Um ca. 14 Uhr rief <b>Philipp Scheidemann</b> (MSPD) vom Reichstagsbalkon die <b>„deutsche Republik“</b> aus – eine demokratische Republik mit „Ruhe, Ordnung und Sicherheit“. Um 16 Uhr proklamierte <b>Karl Liebknecht</b> (Spartakusbund) vor dem Berliner Schloss die <b>„freie sozialistische Republik“</b> nach dem Vorbild der russischen Revolution. Ebert bildete den <b>Rat der Volksbeauftragten</b> aus je drei Vertretern von MSPD und USPD. Am <b>11. November 1918</b> wurde der Waffenstillstand unterschrieben."],
+    ["Bündnis mit den alten Eliten","Um Ruhe und Ordnung herzustellen, verbündete sich die neue Regierung mit den Führungsschichten des Kaiserreichs: Im <b>Ebert-Groener-Pakt</b> sicherte das Militär der Regierung Unterstützung zu, dafür blieb das Offizierskorps unangetastet. Im <b>Stinnes-Legien-Abkommen</b> einigten sich Gewerkschaften und Unternehmer: Die Unternehmen wurden nicht enteignet, im Gegenzug wurden die Gewerkschaften als Vertreter der Arbeiter anerkannt und der <b>Achtstundentag</b> eingeführt."],
+    ["Rätesystem oder parlamentarische Demokratie?","Die extreme Linke (später KPD) wollte die Revolution fortsetzen und eine <b>Räterepublik</b>: In Betrieben und Kasernen gewählte Räte sollten Gesetze erlassen und zugleich ausführen. Im Dezember 1918 stimmte der <b>Reichsrätekongress</b> in Berlin mit überwältigender Mehrheit für Wahlen zu einer <b>Nationalversammlung</b>. Damit hatte sich die parlamentarische Demokratie durchgesetzt. Am 30. Dezember wurde die <b>KPD</b> gegründet. Aufstände im Januar 1919 schlug die Regierung mithilfe der <b>Freikorps</b> nieder; <b>Rosa Luxemburg</b> und <b>Karl Liebknecht</b> wurden am 15. Januar 1919 ermordet. Am <b>19. Januar 1919</b> wurde die Nationalversammlung gewählt – zum ersten Mal durften auch Frauen wählen."]
+  ],
+  compare:{title:"Vergleich: Räterepublik vs. parlamentarische Demokratie",cols:["","Räterepublik (Liebknecht, KPD)","Parlamentarische Demokratie (Ebert, Scheidemann, MSPD)"],rows:[
+    ["Wer wählt?","Nur Arbeiter und Soldaten, in Betrieben und Kasernen","Alle Staatsbürger, Männer und Frauen, allgemein, gleich, geheim"],
+    ["Gewaltenteilung","Nein: Räte beschließen Gesetze und führen sie selbst aus","Ja: Parlament, Regierung und Gerichte sind getrennt"],
+    ["Abgeordnete","Imperatives Mandat, jederzeit abwählbar","Freies Mandat, gewählt für eine Wahlperiode"],
+    ["Wirtschaft","Sozialisierung: Enteignung von Industrie und Banken","Privateigentum bleibt, Reformen (z. B. Achtstundentag)"],
+    ["Vorbild","Russische Revolution 1917 (Sowjets)","Westliche Demokratien"]]},
+  dates:[["28. Okt. 1918","Oktoberreform: parlamentarische Monarchie; Matrosenmeuterei"],["9. Nov. 1918","Abdankung des Kaisers, zweifache Ausrufung der Republik"],["11. Nov. 1918","Waffenstillstand"],["16.–20. Dez. 1918","Rätekongress beschließt Wahlen zur Nationalversammlung"],["30. Dez. 1918","Gründung der KPD"],["Jan. 1919","Niederschlagung des Spartakusaufstands, Mord an Luxemburg und Liebknecht"],["19. Jan. 1919","Wahl zur Nationalversammlung (erstes Frauenwahlrecht)"]],
+  terms:["raete","rdv","ebertgroener","stinneslegien","freikorps","parldemo","oberste"],
+  people:["ebert","scheidemann","liebknecht","luxemburg","maxbaden","hindenburg"],
+  merk:["Eselsbrücke: Scheidemann = Sozialdemokrat = „deutsche“ Republik (Reichstag, 14 Uhr). Liebknecht = Linke = „sozialistische“ Republik (Schloss, 16 Uhr).","Der 9. November ist ein „Schicksalstag“: 1918 Republik, 1923 Hitlerputsch, 1938 Novemberpogrome, 1989 Mauerfall.","Die Revolution kam „von unten“ (Matrosen, Arbeiter), die Oktoberreform „von oben“ (OHL, Regierung)."],
+  mindmap:[
+    {label:"Kriegsende",kids:[["OHL gibt auf","Hindenburg und Ludendorff erkennen Ende Sept. 1918: Der Krieg ist verloren. Sie schieben die Verantwortung an eine Zivilregierung ab."],["Max von Baden","Ab Okt. 1918 erster vom Parlament abhängiger Reichskanzler."],["Oktoberreform","28. Okt. 1918: Deutschland wird parlamentarische Monarchie."]]},
+    {label:"Revolution",kids:[["Matrosenmeuterei","Ab 28. Okt. 1918 verweigern Matrosen den letzten Flotteneinsatz."],["Arbeiter- und Soldatenräte","Bilden sich in vielen Städten, Generalstreiks lähmen das Land."],["9. November 1918","Max von Baden verkündet die Abdankung des Kaisers und übergibt an Ebert."]]},
+    {label:"Zwei Republiken",kids:[["Scheidemann (MSPD)","14 Uhr, Reichstag: demokratische „deutsche Republik“."],["Liebknecht (Spartakus)","16 Uhr, Schloss: „freie sozialistische Republik“."],["Rat der Volksbeauftragten","Provisorische Regierung aus MSPD und USPD."]]},
+    {label:"Alte Eliten",kids:[["Ebert-Groener-Pakt","Militär stützt die Regierung, Offizierskorps bleibt."],["Stinnes-Legien-Abkommen","Keine Enteignung, dafür Gewerkschaften anerkannt und Achtstundentag."],["Freikorps","Schlagen linke Aufstände nieder (Jan. 1919)."]]},
+    {label:"Entscheidung",kids:[["Rätekongress","Dez. 1918: große Mehrheit für Wahlen zur Nationalversammlung."],["19. Januar 1919","Wahl zur Nationalversammlung, Frauen wählen erstmals."],["Ergebnis","Parlamentarische Demokratie setzt sich gegen das Rätesystem durch."]]}
+  ],
+  task:{op:"Erkläre",q:"Erkläre Unterschiede zwischen einer parlamentarischen und einer Räterepublik und begründe, wer sich 1918/19 durchsetzte.",
+    check:["Wahlrecht: alle Bürger (inkl. Frauen) vs. nur Arbeiter und Soldaten","Gewaltenteilung in der Demokratie, keine Gewaltenteilung im Rätesystem","Freies vs. imperatives Mandat (jederzeit abwählbar)","Rätekongress Dez. 1918 stimmt für Wahlen zur Nationalversammlung","Begründung: MSPD-Mehrheit wollte „Ruhe und Ordnung“ und Bündnis mit alten Eliten"],
+    sol:"In einer <b>parlamentarischen Demokratie</b> wählen alle Staatsbürger – seit 1918 auch Frauen – in allgemeiner, gleicher und geheimer Wahl ein Parlament. Die Abgeordneten haben ein freies Mandat; Parlament, Regierung und Gerichte sind getrennt (Gewaltenteilung). In einer <b>Räterepublik</b> wählen dagegen nur Arbeiter und Soldaten in Betrieben und Kasernen ihre Räte. Diese sind an Aufträge gebunden, jederzeit abwählbar und beschließen Gesetze und führen sie zugleich aus – es gibt also keine Gewaltenteilung.<br><br>Durchgesetzt hat sich die <b>parlamentarische Demokratie</b>: Im Dezember 1918 stimmte der Reichsrätekongress mit großer Mehrheit für Wahlen zur Nationalversammlung, die am 19. Januar 1919 stattfanden. Grund war, dass die Mehrheit der Arbeiterschaft hinter der MSPD stand, die Ruhe, Ordnung und Demokratie wollte und sich dafür mit Militär und Wirtschaft verbündete. Aufstände der extremen Linken wurden mithilfe der Freikorps niedergeschlagen."}
+},
+{
+  id:"bayern", title:"Revolution in Bayern", years:"1918/19", pages:"S. 16/17 (Landesgeschichte)",
+  question:"Wie verlief die Revolution in Bayern und welche Rolle spielte Kurt Eisner?",
+  kern:"In Bayern begann die Revolution schon am 7. November 1918: Kurt Eisner (USPD) rief den „Freistaat Bayern“ aus. Nach seiner Ermordung 1919 folgten Räterepubliken, die blutig niedergeschlagen wurden. Seit der Verfassung von 1919 ist Bayern ein demokratischer Freistaat.",
+  reading:[
+    ["Unmut und Revolution","Auch in Bayern wuchs der Unmut über den Krieg und die schlechte Versorgung; seit Anfang 1918 streikten Arbeiter immer wieder. Am <b>7. November 1918</b> versammelten sich auf der Münchner <b>Theresienwiese</b> rund <b>50 000 Menschen</b> zu einer Friedensdemonstration, zu der SPD, USPD und Freie Gewerkschaften aufgerufen hatten. Etwa 2 000 Anhänger der USPD, Soldaten, Arbeiter und Bauern besetzten danach öffentliche Gebäude, Arbeiter- und Soldatenräte wurden gegründet."],
+    ["Der Freistaat Bayern","<b>Kurt Eisner</b> (USPD) rief am <b>8. November 1918</b> den <b>„Freistaat Bayern“</b> aus. Die Königsfamilie floh; <b>Ludwig III.</b> entband die Beamten von ihrem Treueeid. Eisner wurde Ministerpräsident einer provisorischen Regierung aus SPD, USPD, Liberalen und Bauernbund. Die Revolution breitete sich fast ohne Widerstand aus, auf dem Land blieb es ruhig. In kurzer Zeit führte Eisners Regierung den <b>Achtstundentag</b>, eine <b>Arbeitslosenversicherung</b> und das <b>erste Frauenwahlrecht in Deutschland</b> ein."],
+    ["Eisner – kein Revolutionär nach russischem Vorbild","Als Gegner einer Räterepublik nach dem Vorbild der russischen Sowjets ließ Eisner Verwaltung, Banken und Industrie unangetastet. Bei der <b>Landtagswahl am 12. Januar 1919</b> wurde er dennoch abgestraft: Die <b>BVP</b> (Bayerische Volkspartei) erhielt 35 %, die <b>SPD</b> 33 %, Eisners <b>USPD nur 2,5 %</b>."],
+    ["Mord und Räterepubliken","Auf dem Weg zur Eröffnung des Landtags wurde Eisner am <b>21. Februar 1919</b> von einem nationalistisch-monarchistischen, antisemitischen Adligen (Anton Graf von Arco auf Valley) erschossen. Danach herrschten bürgerkriegsartige Zustände. Zwei <b>Räterepubliken</b> wurden in München ausgerufen; die vom Landtag gewählte Regierung unter <b>Johannes Hoffmann</b> (SPD) floh nach <b>Bamberg</b>. Reichswehr und Freikorps schlugen die Räterepublik Anfang Mai 1919 nach heftigen Kämpfen und teils rücksichtslosem Vorgehen nieder."],
+    ["Stabilisierung","Erst nach der Rückkehr der Regierung aus Bamberg beruhigte sich die Lage. Im <b>August 1919</b> verabschiedete der Landtag eine neue Verfassung (Bamberger Verfassung). Bayern war damit – wie schon von Eisner begründet – ein <b>Freistaat</b>, also eine Republik."]
+  ],
+  compare:{title:"Quellenvergleich (M1 und M2)",cols:["","Oskar Maria Graf (M1)","Josef Hofmiller (M2)"],rows:[
+    ["Wer?","Schriftsteller, Augenzeuge, schreibt 1927","Gymnasiallehrer und Schriftsteller, Revolutionstagebuch"],
+    ["Haltung zur Revolution","Positiv, mitreißend: „Es lebe der Friede!“, jubelnde Massen","Ablehnend: „Wir sind nicht für die Republik geschaffen.“"],
+    ["Bild der Bevölkerung","Begeisterte Menge, aber auch Angst (Panikkäufe von Brot)","Altbayern sind monarchisch gesinnt, wollen „jemand über sich haben, mit einer Krone“"],
+    ["Bild Eisners","Führer der Massen","„Literat“, dessen Herrschaft bald wieder beseitigt wird"]]},
+  dates:[["7. Nov. 1918","Friedensdemonstration auf der Theresienwiese (ca. 50 000 Menschen)"],["8. Nov. 1918","Eisner ruft den „Freistaat Bayern“ aus"],["12. Jan. 1919","Landtagswahl: BVP 35 %, SPD 33 %, USPD 2,5 %"],["21. Feb. 1919","Ermordung Kurt Eisners"],["April/Mai 1919","Zwei Räterepubliken in München, Niederschlagung durch Reichswehr und Freikorps"],["Aug. 1919","Neue Verfassung: Bayern ist Freistaat"]],
+  terms:["freistaat","raeterepublik","raete","freikorps"],
+  people:["eisner","ludwig3","hoffmann"],
+  merk:["Bayern war einen Tag schneller als Berlin: 7./8. November statt 9. November.","„Freistaat“ = deutsches Wort für Republik. Das gilt für Bayern bis heute.","Eisner war Reformer, kein Bolschewist: Er ließ Banken und Industrie in Ruhe – und verlor trotzdem die Wahl."],
+  mindmap:[
+    {label:"Auslöser",kids:[["Kriegsmüdigkeit","Unmut über Krieg und Versorgungslage."],["Streiks","Seit Anfang 1918 immer wieder Streiks der Arbeiter."],["7. Nov. 1918","Friedensdemonstration auf der Theresienwiese, ca. 50 000 Menschen."]]},
+    {label:"Kurt Eisner",kids:[["Freistaat Bayern","Ausrufung am 8. Nov. 1918, Ludwig III. flieht."],["Reformen","Achtstundentag, Arbeitslosenversicherung, erstes Frauenwahlrecht in Deutschland."],["Wahlniederlage","12. Jan. 1919: USPD nur 2,5 %."]]},
+    {label:"Gewalt",kids:[["Mord an Eisner","21. Feb. 1919 durch einen antisemitischen Nationalisten."],["Räterepubliken","Zwei Räterepubliken in München, Regierung Hoffmann flieht nach Bamberg."],["Niederschlagung","Reichswehr und Freikorps beenden die Räterepublik, viele Tote."]]},
+    {label:"Ergebnis",kids:[["Verfassung Aug. 1919","Der Landtag beschließt eine neue Verfassung."],["Freistaat","Bayern ist eine demokratische Republik."]]},
+    {label:"Quellen",kids:[["O. M. Graf (M1)","Begeisterter Augenzeuge."],["J. Hofmiller (M2)","Monarchistischer Kritiker der Revolution."]]}
+  ],
+  task:{op:"Erschließe",q:"Erschließe die politischen Ziele Kurt Eisners (M1 und Biografie).",
+    check:["Frieden / Ende des Krieges","Republik statt Monarchie (Freistaat Bayern)","Soziale Reformen: Achtstundentag, Arbeitslosenversicherung","Frauenwahlrecht und Demokratie","Reformen statt Räterepublik nach russischem Vorbild (keine Verstaatlichung)"],
+    sol:"Kurt Eisner wollte vor allem <b>Frieden</b>: Schon im Krieg war er ein entschiedener Kritiker der deutschen Kriegspolitik und wechselte deshalb zur USPD. Er wollte die <b>Monarchie beseitigen</b> und rief am 8. November 1918 den <b>Freistaat Bayern</b> aus. Als Ministerpräsident setzte er auf <b>soziale Reformen</b> (Achtstundentag, Arbeitslosenversicherung) und <b>Demokratie</b>, z. B. mit dem ersten Frauenwahlrecht in Deutschland. Eisner war ein gemäßigter Sozialist: Er wollte die Verhältnisse „durch Reformen“ verbessern und lehnte eine Räterepublik nach russischem Vorbild ab – Verwaltung, Banken und Industrie blieben unangetastet. Außerdem veröffentlichte er Dokumente zur deutschen Kriegsschuld, weil er einen ehrlichen Neuanfang wollte."}
+},
+{
+  id:"verfassung", title:"Die Weimarer Reichsverfassung", years:"1919", pages:"S. 20/21",
+  question:"Welche Stärken und Schwächen zeichneten die Reichsverfassung aus?",
+  kern:"Die Weimarer Reichsverfassung von 1919 machte Deutschland zur parlamentarischen Demokratie mit Grundrechten und Frauenwahlrecht. Ihre große Schwäche: ein sehr starker Reichspräsident („Ersatzkaiser“) mit Notverordnungsrecht (Art. 48) und dem Recht, den Reichstag aufzulösen (Art. 25).",
+  reading:[
+    ["Nationalversammlung in Weimar","Die am 19. Januar 1919 gewählte <b>Nationalversammlung</b> trat Anfang Februar 1919 zusammen. Wegen der bürgerkriegsähnlichen Lage in Berlin tagte sie im Nationaltheater in <b>Weimar</b> – daher der Name „Weimarer Republik“. Die <b>Weimarer Koalition</b> aus <b>SPD, Zentrum und DDP</b> hatte eine breite Mehrheit (329 von 423 Sitzen). Zum ersten Reichspräsidenten wurde <b>Friedrich Ebert</b> (SPD) gewählt, <b>Philipp Scheidemann</b> (SPD) wurde Regierungschef. 37 der 423 Abgeordneten waren Frauen."],
+    ["Die Verfassung","Den Entwurf schrieb der liberale Staatsrechtler <b>Hugo Preuß</b> im Auftrag Eberts. Am <b>31. Juli 1919</b> wurde die Verfassung mit großer Mehrheit (SPD, Zentrum, DDP) beschlossen; USPD, DNVP und DVP stimmten dagegen. Im August 1919 trat sie in Kraft. Anders als im Kaiserreich war die Regierung nun vom <b>Reichstag</b> abhängig: Er wurde vom Volk gewählt, beschloss Gesetze und konnte Kanzler und Minister abberufen. Ein solches System nennt man <b>Parlamentarismus</b>."],
+    ["Die Verfassungsorgane","<ul><li><b>Reichspräsident</b>: direkt vom Volk gewählt für <b>7 Jahre</b>; ernennt und entlässt Reichskanzler und Minister; Oberbefehl über die Reichswehr; darf den Reichstag auflösen (<b>Art. 25</b>) und Notverordnungen erlassen (<b>Art. 48</b>).</li><li><b>Reichstag</b>: gewählt für <b>4 Jahre</b> nach reinem Verhältniswahlrecht (allgemein, geheim, gleich, frei); Gesetzgebung, kann Regierung und Minister abberufen.</li><li><b>Reichsregierung</b>: Reichskanzler schlägt die Minister vor; braucht das Vertrauen des Reichstags.</li><li><b>Reichsrat</b>: Vertretung der Länder, Einspruchsrecht (Veto) bei Gesetzen.</li><li><b>Reichsgericht</b>: entscheidet bei Konflikten zwischen Reich und Ländern.</li><li><b>Volk</b>: Männer und Frauen über 20 Jahre; zusätzlich <b>Volksbegehren und Volksentscheid</b>.</li></ul>"],
+    ["Parteien und Wahlrecht","Parteien hatten keinen verfassungspolitischen Auftrag und galten als Vereine. Deshalb waren auch Parteien zugelassen, die die Republik ablehnten. Eine <b>Fünf-Prozent-Hürde</b> wie heute gab es nicht – der Reichstag sollte den Volkswillen exakt abbilden. Darum zogen viele Kleinparteien ins Parlament ein, was die Regierungsbildung erschwerte."]
+  ],
+  compare:{title:"Stärken und Schwächen der Verfassung",cols:["","Stärken","Schwächen"],rows:[
+    ["Wahlrecht","Allgemein, gleich, geheim – erstmals für Frauen (ab 20 J.)","Keine Sperrklausel: Zersplitterung in viele Parteien"],
+    ["Reichspräsident","Direkt vom Volk gewählt, demokratisch legitimiert","Art. 48 + Art. 25 + Ernennung des Kanzlers = „Ersatzkaiser“; Regieren am Parlament vorbei möglich"],
+    ["Rechte","Grundrechte in der Verfassung","Grundrechte durch Notverordnung außer Kraft setzbar"],
+    ["Mitbestimmung","Volksbegehren und Volksentscheid","Verfassungsfeinde (Parteien) nicht verboten"],
+    ["Parlament","Regierung braucht das Vertrauen des Reichstags","Misstrauensvotum ohne Pflicht, einen neuen Kanzler zu wählen"]]},
+  dates:[["19. Jan. 1919","Wahl zur Nationalversammlung"],["6. Feb. 1919","Nationalversammlung tritt in Weimar zusammen"],["11. Feb. 1919","Friedrich Ebert wird Reichspräsident"],["19. Feb. 1919","Marie Juchacz hält die erste Rede einer Frau in einem deutschen Parlament"],["31. Juli 1919","Verfassung beschlossen"],["11. Aug. 1919","Verfassung unterzeichnet, tritt in Kraft"]],
+  terms:["wrv","weimarer","parlament","art48","art25","verhaeltnis","volksbegehren","weimkoal"],
+  people:["ebert","preuss","juchacz","scheidemann"],
+  merk:["Formel: Art. 48 (Notverordnung) + Art. 25 (Reichstag auflösen) + Ernennung des Kanzlers = Präsident kann ohne Parlament regieren.","Zahlen-Merker: Präsident 7 Jahre, Reichstag 4 Jahre, Wahlalter 20 Jahre.","Weimarer Koalition = SPD + Zentrum + DDP (die Parteien, die die Verfassung trugen)."],
+  mindmap:[
+    {label:"Entstehung",kids:[["Nationalversammlung","Gewählt am 19. Jan. 1919, tagt in Weimar."],["Hugo Preuß","Liberaler Staatsrechtler, schreibt den Entwurf."],["31. Juli 1919","Beschluss mit den Stimmen von SPD, Zentrum, DDP."]]},
+    {label:"Reichspräsident",kids:[["Direktwahl, 7 Jahre","Starke demokratische Legitimation."],["Art. 48","Notverordnungen ohne Parlament."],["Art. 25","Darf den Reichstag auflösen."]]},
+    {label:"Reichstag",kids:[["Verhältniswahl","Alle 4 Jahre, keine Fünf-Prozent-Hürde."],["Gesetzgebung","Beschließt Gesetze und Haushalt."],["Kontrolle","Kann Kanzler und Minister abberufen."]]},
+    {label:"Weitere Organe",kids:[["Reichsregierung","Kanzler + Minister, braucht Vertrauen des Reichstags."],["Reichsrat","Vertretung der Länder, Einspruchsrecht."],["Reichsgericht","Entscheidet bei Konflikten Reich–Länder."]]},
+    {label:"Das Volk",kids:[["Frauenwahlrecht","Männer und Frauen ab 20 Jahren."],["Volksbegehren","Direkte Demokratie per Volksentscheid."],["Grundrechte","In der Verfassung, aber einschränkbar."]]}
+  ],
+  task:{op:"Beurteile",q:"Beurteile, welches Verfassungsorgan das mächtigste war, und erläutere Stärken und Schwächen der Reichsverfassung im Hinblick auf eine demokratische Entwicklung.",
+    check:["Rangfolge: Reichspräsident vor Reichstag vor Regierung/Reichsrat","Begründung mit Art. 48, Art. 25, Ernennung/Entlassung des Kanzlers, Oberbefehl","Stärken: Frauenwahlrecht, Grundrechte, Volksentscheid, Parlamentarismus","Schwächen: keine Sperrklausel, Verfassungsfeinde erlaubt, Grundrechte einschränkbar","Eigenes Urteil mit Begründung"],
+    sol:"Das mächtigste Verfassungsorgan war der <b>Reichspräsident</b>. Er wurde direkt für sieben Jahre gewählt, ernannte und entließ den Reichskanzler, hatte den Oberbefehl über die Reichswehr, konnte den Reichstag auflösen (Art. 25) und mit Notverordnungen (Art. 48) ohne das Parlament regieren. Danach folgt der <b>Reichstag</b>, der Gesetze beschloss und die Regierung abberufen konnte, dann <b>Regierung</b> und <b>Reichsrat</b>.<br><br><b>Stärken</b>: allgemeines, gleiches und geheimes Wahlrecht für Männer und Frauen, Grundrechte, eine vom Parlament abhängige Regierung und direkte Demokratie (Volksbegehren). <b>Schwächen</b>: Durch das Verhältniswahlrecht ohne Sperrklausel zogen viele kleine Parteien ein, was Koalitionen erschwerte; republikfeindliche Parteien waren erlaubt; Grundrechte konnten per Notverordnung aufgehoben werden.<br><br><b>Urteil</b>: Die Verfassung war für ihre Zeit sehr demokratisch. Die starke Stellung des Reichspräsidenten war aber ein Einfallstor: Ab 1930 regierten Präsidialkabinette am Reichstag vorbei – das zeigt, dass die Verfassung nur funktionierte, solange ihre Träger demokratisch handelten."}
+},
+{
+  id:"krise", title:"Wirtschaftskrise & Präsidialkabinette", years:"1929–1933", pages:"S. 36/37",
+  question:"Wie geriet die erste deutsche Demokratie durch die Wirtschaftskrise in eine politische Krise?",
+  kern:"Die Weltwirtschaftskrise ab 1929 führte zu Massenarbeitslosigkeit. 1930 zerbrach die letzte Regierung mit parlamentarischer Mehrheit. Danach regierten Präsidialkabinette mit Notverordnungen des Reichspräsidenten Hindenburg – während die extremistischen Parteien NSDAP und KPD stark wurden.",
+  reading:[
+    ["Das Ende der parlamentarischen Demokratie","Die <b>Weltwirtschaftskrise</b> (ausgelöst durch den Börsenkrach in New York im Oktober 1929) traf alle Gesellschaftsschichten. Hauptstreitpunkt in der <b>Großen Koalition</b> unter <b>Hermann Müller</b> (SPD, Zentrum, BVP, DDP, DVP) war die Finanzierung der Arbeitslosenunterstützung für mehr als drei Millionen Arbeitslose – die Kassen der Sozialversicherung waren leer. Weil die Koalition keinen Kompromiss fand, trat sie im <b>Frühjahr 1930</b> zurück. Sie war die <b>letzte Regierung der Weimarer Republik mit einer Mehrheit im Parlament</b>."],
+    ["Der Weg in den autoritären Staat","Gewinner der Reichstagswahl vom <b>September 1930</b> waren die extremistischen Parteien <b>KPD</b> und <b>NSDAP</b> (von 2,6 % auf 18,3 %). Wegen der Stimmenverluste der demokratischen Parteien kam keine tragfähige Koalition mehr zustande. Reichspräsident <b>Paul von Hindenburg</b> (seit dem Tod Eberts 1925 im Amt) beauftragte daher Minderheitsregierungen, die nur von seiner Unterstützung abhingen: die <b>Präsidialkabinette</b>. Er berief sich auf <b>Artikel 48</b> (Notverordnungen) und <b>Artikel 25</b> (Auflösung des Reichstags)."],
+    ["So funktionierte ein Präsidialkabinett (M3)","<ul><li>Die Reichsregierung legt dem Reichstag einen Gesetzentwurf vor – der Reichstag lehnt ihn ab.</li><li>Der Reichspräsident erlässt auf Wunsch der Regierung den Gesetzentwurf als <b>Notverordnung</b> (Art. 48) und setzt ihn damit in Kraft.</li><li>Der Reichstag verlangt die Aufhebung der Notverordnung (Art. 48).</li><li>Der Reichspräsident <b>löst den Reichstag auf</b> (Art. 25).</li><li>Der Reichspräsident setzt die Notverordnung erneut in Kraft.</li></ul>"],
+    ["Die drei Präsidialkabinette","<ul><li><b>Heinrich Brüning</b> (Zentrum), März 1930 – Mai 1932: Sparpolitik (Kürzung der Beamtengehälter, Steuererhöhungen), dadurch Verschärfung der Krise; Tolerierung durch die SPD; Sturz durch Hindenburg nach Intrigen.</li><li><b>Franz von Papen</b> (Zentrum, dann parteilos), Juni – Nov. 1932: „<b>Kabinett der Barone</b>“; hob das SA-Verbot auf (mehr Straßenkämpfe); <b>20. Juli 1932 „Preußenschlag“</b>: Absetzung der SPD-geführten Regierung Preußens per Notverordnung.</li><li><b>Kurt von Schleicher</b> (General, parteilos), Dez. 1932 – Jan. 1933: wollte die NSDAP spalten und eine Mehrheit mit bürgerlichen Parteien und SPD bilden; trat nach dem Scheitern zurück. Am <b>30. Januar 1933</b> ernannte Hindenburg Adolf Hitler.</li></ul>"],
+    ["Demonstrationen und Straßenkämpfe","Vor allem der Mittelstand fürchtete den sozialen Abstieg und gab der Republik die Schuld. Wahlkämpfe in rascher Folge trieben die Menschen auf die Straße. Die Kampfverbände der Nationalsozialisten <b>SA</b> und <b>SS</b> lieferten sich blutige Kämpfe mit dem kommunistischen <b>Rotfrontkämpferbund</b>. Das Vertrauen in den Staat schwand – genau die Strategie der Radikalen, die sich vom Chaos Erfolge erhofften."]
+  ],
+  chart:true,
+  dates:[["Okt. 1929","Börsenkrach in New York, Beginn der Weltwirtschaftskrise"],["März 1930","Rücktritt der Großen Koalition unter Müller; Brüning wird Kanzler"],["Sept. 1930","Reichstagswahl: NSDAP 18,3 %, KPD 13,1 %"],["Juni 1932","Papen wird Kanzler"],["20. Juli 1932","„Preußenschlag“"],["31. Juli 1932","NSDAP wird mit 37,4 % stärkste Partei"],["Nov. 1932","NSDAP verliert (33,1 %), KPD gewinnt (16,9 %)"],["Dez. 1932","Schleicher wird Kanzler"],["30. Jan. 1933","Hindenburg ernennt Hitler zum Reichskanzler"]],
+  terms:["praesidial","art48","art25","grosskoal","preussenschlag","sa","ss","wwk"],
+  people:["hindenburg","mueller","bruening","papen","schleicher"],
+  merk:["Reihenfolge der Kanzler: Müller → Brüning → Papen → Schleicher → Hitler („Mein Bruder pflanzt schöne Hecken“).","Ab Juli 1932 hatten NSDAP und KPD zusammen eine „negative Mehrheit“: Sie konnten alles blockieren, aber nichts gemeinsam aufbauen.","Präsidialkabinett = Kanzler hängt am Präsidenten, nicht am Parlament."],
+  mindmap:[
+    {label:"Wirtschaftskrise",kids:[["Börsenkrach 1929","New York, Okt. 1929: Beginn der Weltwirtschaftskrise."],["Arbeitslosigkeit","1930 über 3 Mio., 1932 rund 6 Mio. Arbeitslose."],["Angst vor Abstieg","Vor allem der Mittelstand gibt der Republik die Schuld."]]},
+    {label:"Ende der Mehrheit",kids:[["Große Koalition","Unter Hermann Müller (SPD), letzte Mehrheitsregierung."],["Streit 1930","Finanzierung der Arbeitslosenversicherung."],["Rücktritt","Frühjahr 1930, kein Kompromiss."]]},
+    {label:"Präsidialkabinette",kids:[["Brüning","1930–1932, Sparpolitik, Notverordnungen."],["Papen","1932, Kabinett der Barone, Preußenschlag."],["Schleicher","1932/33, will NSDAP spalten, scheitert."]]},
+    {label:"Werkzeuge",kids:[["Art. 48","Notverordnungen des Reichspräsidenten."],["Art. 25","Auflösung des Reichstags."],["Hindenburg","Reichspräsident seit 1925, Anhänger der Monarchie."]]},
+    {label:"Radikalisierung",kids:[["Wahlen 1930–1932","NSDAP und KPD wachsen stark."],["Straßenkämpfe","SA und SS gegen Rotfrontkämpferbund."],["Vertrauensverlust","Chaos nützt den Radikalen."]]}
+  ],
+  task:{op:"Beschreibe",q:"Beschreibe anhand von M3 die Funktionsweise eines Präsidialkabinetts und diskutiere: Bedeuteten die Präsidialkabinette bereits das Ende der Weimarer Republik?",
+    check:["Regierung hängt vom Reichspräsidenten ab, nicht vom Reichstag","Ablauf: Gesetz abgelehnt → Notverordnung (Art. 48) → Reichstag will Aufhebung → Auflösung (Art. 25) → Notverordnung erneut","Folge: Parlament wird ausgeschaltet","Pro „Ende“: keine parlamentarische Demokratie mehr, Preußenschlag","Contra: Verfassung formal noch gültig, Wahlen fanden statt, Parteien und Presse bestanden"],
+    sol:"Ein Präsidialkabinett ist eine Regierung ohne Mehrheit im Reichstag, die nur vom Vertrauen des Reichspräsidenten abhängt. Lehnt der Reichstag einen Gesetzentwurf der Regierung ab, erlässt der Präsident ihn als <b>Notverordnung nach Art. 48</b>. Verlangt der Reichstag die Aufhebung, <b>löst der Präsident den Reichstag auf (Art. 25)</b> und setzt die Notverordnung erneut in Kraft. So wird das Parlament praktisch ausgeschaltet.<br><br><b>Für</b> ein Ende der Demokratie spricht: Seit 1930 gab es keine parlamentarisch getragene Regierung mehr, Gesetze kamen per Notverordnung, und mit dem Preußenschlag wurde eine demokratische Landesregierung abgesetzt. <b>Dagegen</b> spricht: Die Verfassung galt formal weiter, es gab freie Wahlen, Parteien, Presse und die SPD tolerierte Brüning noch bewusst. <b>Fazit</b>: Die Präsidialkabinette waren noch nicht das Ende, aber der Übergang zu einem autoritären Staat; sie bereiteten den Weg, auf dem Hitler 1933 legal an die Macht kam."}
+},
+{
+  id:"nsdap", title:"Der Aufstieg der NSDAP", years:"1925–1932", pages:"S. 38/39",
+  question:"Warum wuchs die Anhängerschaft der NSDAP so schnell?",
+  kern:"Die NSDAP stieg von 2,6 % (1928) auf 37,4 % (Juli 1932). Gründe: die Wirtschaftskrise, eine moderne Propaganda mit Hitler als „Führer“, Versprechen von Arbeit, Ordnung und „Volksgemeinschaft“ und die Angst des Bürgertums vor dem Kommunismus.",
+  reading:[
+    ["Neugründung nach dem Hitlerputsch","Nach dem gescheiterten <b>Hitlerputsch</b> vom 9. November 1923 in München und seiner Haftzeit in Landsberg (dort schrieb er „Mein Kampf“) gründete Hitler die NSDAP <b>1925 neu</b>. Er setzte nun auf den <b>„legalen Weg“</b>: Die Macht sollte über Wahlen erobert werden, nicht durch einen Putsch. Die Partei wurde straff nach dem <b>Führerprinzip</b> organisiert; Hitler hatte die alleinige Macht."],
+    ["Doppelstrategie","Die Partei baute eine moderne Massenorganisation mit vielen Unterorganisationen auf. Die <b>SA</b> (Sturmabteilung) diente einerseits als Auffangbecken für Arbeitslose und Unzufriedene, andererseits als Instrument zur <b>Terrorisierung politischer Gegner</b>. Legal im Parlament – gewaltsam auf der Straße (Historiker Ulrich Herbert)."],
+    ["Propaganda und Führerkult","Die NSDAP nutzte die modernsten Mittel: Massenkundgebungen, Plakate, Filme und Lautsprecher. 1932 flog Hitler im Wahlkampf mit dem Flugzeug von Stadt zu Stadt („<b>Hitler über Deutschland</b>“) und sprach an einem Tag in mehreren Städten. Hitler wurde als Retter und „Führer“ inszeniert. Das Wahlplakat „<b>Wir bauen auf! Arbeit, Freiheit, Brot</b>“ (Juli 1932) zeigt: Die NSDAP versprach einfache Lösungen und schob die Schuld auf die „Bonzen“ der anderen Parteien."],
+    ["Wer wählte die NSDAP?","Nach dem britischen Historiker <b>Ian Kershaw</b> suchten die meisten Wähler kein durchdachtes Programm. Die Anziehungskraft lag im Versprechen eines <b>radikalen Neuanfangs</b> und einer nationalen Erneuerung. Besonders der <b>Mittelstand</b>, Bauern, junge Menschen und bisherige Nichtwähler liefen der NSDAP zu. Viele Bürger, die „Ruhe und Ordnung“ wollten, tolerierten die Gewalt der Nazis – solange sie sich gegen Sozialisten, Kommunisten und Juden richtete. Ein 18-Jähriger begründete seinen Beitritt 1929 mit der „<b>Volksgemeinschaft</b>“ und der Hoffnung auf „Rettung des Vaterlandes“."],
+    ["Die Wahlergebnisse","Die NSDAP erhielt bei der Reichstagswahl 1928 nur <b>2,6 %</b>. Im September 1930 waren es <b>18,3 %</b>, im Juli 1932 <b>37,4 %</b> – mehr als ein Drittel aller Stimmen. Damit war sie die stärkste Partei. Im November 1932 verlor sie leicht (33,1 %)."]
+  ],
+  dates:[["9. Nov. 1923","Hitlerputsch in München scheitert"],["Feb. 1925","Neugründung der NSDAP"],["Mai 1928","Reichstagswahl: NSDAP 2,6 %"],["Sept. 1930","NSDAP 18,3 %"],["31. Juli 1932","NSDAP 37,4 % – stärkste Partei"],["6. Nov. 1932","NSDAP 33,1 % – erste Verluste"]],
+  terms:["nationalsozialismus","nationalismus","fuehrer","volksgemeinschaft","sa","propaganda"],
+  people:["hitler","goebbels"],
+  merk:["Die vier P des Aufstiegs: Pleite (Wirtschaftskrise), Propaganda, Protest (gegen „das System“), Panik vor dem Kommunismus.","2,6 → 18,3 → 37,4: die NSDAP-Kurve 1928, 1930, Juli 1932.","Legal im Parlament, gewaltsam auf der Straße: die Doppelstrategie."],
+  mindmap:[
+    {label:"Neugründung 1925",kids:[["Nach dem Putsch","Hitlerputsch 1923 gescheitert, Haft in Landsberg."],["Legaler Weg","Macht durch Wahlen statt Putsch."],["Führerprinzip","Hitler hat die alleinige Macht in der Partei."]]},
+    {label:"Propaganda",kids:[["Massenmedien","Plakate, Kundgebungen, Filme, Lautsprecher."],["Hitler über Deutschland","1932 Wahlkampf mit dem Flugzeug."],["Arbeit, Freiheit, Brot","Einfache Versprechen gegen die Not."]]},
+    {label:"Gewalt",kids:[["SA","Kampfverband, Terror gegen Gegner."],["Doppelstrategie","Legal im Parlament, gewaltsam auf der Straße."]]},
+    {label:"Wähler",kids:[["Mittelstand","Angst vor sozialem Abstieg."],["Protestwähler","Wut auf die Republik, Neuanfang gewünscht."],["Angst vor KPD","Bürgertum toleriert Gewalt gegen Linke."]]},
+    {label:"Ideologie",kids:[["Volksgemeinschaft","Versprechen der Einheit ohne Parteien und Klassen."],["Rassismus, Antisemitismus","Kern der NS-Ideologie."],["Nationalismus","Kampf gegen Versailles, nationale Größe."]]}
+  ],
+  task:{op:"Erkläre",q:"Erkläre die Ursachen für die rasche Zunahme der NSDAP-Anhängerschaft (Mindmap mit fünf Ursachen).",
+    check:["Wirtschaftskrise und Massenarbeitslosigkeit","Moderne Propaganda und Führerkult um Hitler","Versprechen: Arbeit, Brot, Volksgemeinschaft, nationaler Neuanfang","Angst des Bürgertums vor Kommunismus, Duldung der Gewalt","Schwäche der Demokratie: Präsidialkabinette, Vertrauensverlust"],
+    sol:"<b>1. Wirtschaftskrise</b>: Massenarbeitslosigkeit und Angst vor dem sozialen Abstieg machten viele Menschen empfänglich für radikale Parteien. <b>2. Propaganda</b>: Die NSDAP nutzte modernste Mittel (Massenkundgebungen, Plakate, Flugzeug-Wahlkampf) und inszenierte Hitler als „Führer“ und Retter. <b>3. Versprechen</b>: „Arbeit, Freiheit, Brot“, eine „Volksgemeinschaft“ ohne Parteienstreit und ein radikaler nationaler Neuanfang sprachen Protestwähler und junge Menschen an. <b>4. Angst vor dem Kommunismus</b>: Das Bürgertum sah in der NSDAP ein Bollwerk gegen die KPD und duldete die Gewalt der SA, solange sie sich gegen Linke und Juden richtete. <b>5. Schwäche der Republik</b>: Die Präsidialkabinette und der Streit der Parteien ließen das Vertrauen in die Demokratie schwinden; die NSDAP präsentierte sich als einzige Alternative."}
+},
+{
+  id:"machtuebertragung", title:"30. Januar 1933", years:"1933", pages:"S. 42/43",
+  question:"Wie ist die Ernennung Adolf Hitlers zum Reichskanzler zu beurteilen?",
+  kern:"Am 30. Januar 1933 ernannte Reichspräsident Hindenburg Adolf Hitler zum Reichskanzler. Konservative Berater um Franz von Papen glaubten, Hitler „einrahmen“ und „zähmen“ zu können. Historiker sprechen heute von einer Machtübertragung, nicht von einer „Machtergreifung“.",
+  reading:[
+    ["Hitler wird Reichskanzler","Das von Hindenburg ernannte Kabinett unter Adolf Hitler war ein weiteres <b>Präsidialkabinett</b>. Nur drei Minister gehörten der NSDAP an: <b>Hitler</b> (Kanzler), <b>Wilhelm Frick</b> (Inneres) und <b>Hermann Göring</b> (Minister ohne Geschäftsbereich). Alle anderen waren parteilos oder gehörten der DNVP bzw. dem Stahlhelm an, z. B. <b>Franz von Papen</b> (Vizekanzler) und <b>Alfred Hugenberg</b> (Wirtschaft)."],
+    ["Die Motive der Konservativen","Der parteilose <b>Franz von Papen</b>, ein Berater Hindenburgs, hatte den Reichspräsidenten zur Ernennung gedrängt. Er und die nationalkonservativen Kräfte glaubten, sie könnten die drei Nationalsozialisten <b>„zähmen“</b> und Hitlers Massenbewegung für ihre eigenen Ziele nutzen: eine autoritäre Regierung ohne Parlament, gegen die Linke. Hindenburg, ein Anhänger der Monarchie, stimmte schließlich zu."],
+    ["Die Motive der Nationalsozialisten","Die NSDAP sah den 30. Januar als Beginn ihrer Revolution. SA und NSDAP feierten am Abend mit einem <b>Fackelzug</b> durch Berlin; Hitler sprach am 2. Februar von einer „Regierung der nationalen Erhebung“. Wie die NSDAP zur Demokratie stand, hatte <b>Joseph Goebbels</b> schon 1928 offen geschrieben: <i>„Wir gehen in den Reichstag hinein, um uns im Waffenarsenal der Demokratie mit deren eigenen Waffen zu versorgen. … Wir kommen nicht als Freunde, auch nicht als Neutrale. Wir kommen als Feinde! Wie der Wolf in die Schafherde einbricht, so kommen wir.“</i>"],
+    ["Machtergreifung oder Machtübertragung?","Der Journalist <b>Sebastian Haffner</b> schrieb 1939 im britischen Exil: Der 30. Januar 1933 brachte <b>„keine Revolution, sondern einen Regierungswechsel“</b>. Hitler schwor Treue auf die Verfassung; die Sieger des Tages waren eigentlich die Leute der bürgerlichen Rechten, die die Nazis „eingefangen“ hatten. Verfassungsrechtlich verlief alles normal. Der Begriff „<b>Machtergreifung</b>“ stammt aus der NS-Propaganda. Historiker sprechen heute eher von einer <b>Machtübertragung</b>: Die Macht wurde Hitler von Hindenburg und den Konservativen übergeben."],
+    ["Die Karikatur „The Temporary Triangle“","Der britische Karikaturist Bernard Partridge zeichnete im „Punch“ (8. Februar 1933) einen „Dreimännerbund auf Zeit“: <b>Hindenburg</b> (links) und <b>Papen</b> (rechts) tragen Hitler auf ihren Schultern. Hitler sitzt oben, die anderen schleppen ihn – sie glauben, ihn zu kontrollieren, doch er hat die Zügel in der Hand. Das Wort „temporary“ (vorübergehend) deutet an, dass dieses Bündnis nicht lange hält."],
+    ["Was danach geschah","Innerhalb weniger Wochen zerstörte Hitler die Demokratie: Nach dem <b>Reichstagsbrand</b> (27. Februar 1933) setzte eine Notverordnung die Grundrechte außer Kraft. Bei der Wahl am 5. März 1933 erhielt die NSDAP 43,9 %. Am <b>23. März 1933</b> beschloss der Reichstag das <b>„Ermächtigungsgesetz“</b>: Es übertrug die Gesetzgebung vom Reichstag auf die Regierung Hitler und beseitigte damit die Gewaltenteilung. Nur die SPD stimmte dagegen; die KPD-Abgeordneten waren bereits verhaftet oder geflohen."]
+  ],
+  compare:{title:"Motive im Vergleich",cols:["","Nationalsozialisten","Konservative um Hindenburg und Papen"],rows:[
+    ["Ziel","Alleinherrschaft, Zerstörung der Demokratie („als Feinde“)","Autoritärer Staat ohne Parlament und ohne Linke"],
+    ["Strategie","Legal an die Macht, dann die Demokratie von innen zerstören","Hitler „einrahmen“ und „zähmen“, seine Massenbasis nutzen"],
+    ["Sicht auf den 30. Januar","„Machtergreifung“, „nationale Erhebung“","Normaler Regierungswechsel, Konservative behalten die Kontrolle"],
+    ["Ergebnis","Hitler setzt sich in wenigen Monaten durch","Fehleinschätzung: die „Zähmung“ scheitert vollständig"]]},
+  dates:[["30. Jan. 1933","Ernennung Hitlers zum Reichskanzler"],["27. Feb. 1933","Reichstagsbrand"],["28. Feb. 1933","Reichstagsbrandverordnung: Grundrechte außer Kraft"],["5. März 1933","Reichstagswahl: NSDAP 43,9 %"],["23. März 1933","„Ermächtigungsgesetz“ – Ende der Gewaltenteilung"]],
+  terms:["machtuebertragung","ermaechtigung","praesidial","stahlhelm","nationalsozialismus"],
+  people:["hitler","hindenburg","papen","goebbels","haffner"],
+  merk:["Machtübertragung (Historiker) ≠ Machtergreifung (NS-Propaganda).","Nur 3 Nazis im Kabinett: Hitler, Frick, Göring – „Zähmungskonzept“ der Konservativen.","Ermächtigungsgesetz März 1933 = Gesetzgebung wandert vom Reichstag zur Regierung."],
+  mindmap:[
+    {label:"Das Kabinett",kids:[["Präsidialkabinett","Von Hindenburg ernannt, wie die Kabinette davor."],["3 Nationalsozialisten","Hitler, Frick, Göring."],["Konservative","Papen (Vizekanzler), Hugenberg (DNVP)."]]},
+    {label:"Motive NSDAP",kids:[["Feinde der Demokratie","Goebbels 1928: „Wir kommen als Feinde!“"],["Fackelzug","Inszenierung als Revolution am 30. Januar."]]},
+    {label:"Motive Konservative",kids:[["Zähmungskonzept","Papen will Hitler „einrahmen“."],["Autoritärer Staat","Regieren ohne Parlament, gegen die Linke."]]},
+    {label:"Deutung",kids:[["Haffner (M3)","„Keine Revolution, sondern ein Regierungswechsel.“"],["Punch-Karikatur (M4)","Hindenburg und Papen tragen Hitler: „Dreimännerbund auf Zeit“."],["Machtübertragung","Heutiger Begriff der Historiker."]]},
+    {label:"Folgen 1933",kids:[["Reichstagsbrand","Grundrechte außer Kraft (28. Feb.)."],["Ermächtigungsgesetz","23. März 1933: Ende der Gewaltenteilung."]]}
+  ],
+  task:{op:"Nimm Stellung",q:"Nimm Stellung: Handelte es sich bei den Ereignissen am 30. Januar 1933 um eine Machtübernahme, bei der die Nationalsozialisten aktiv nach der Macht im Staat strebten, oder um einen „normalen“ verfassungsrechtlichen Vorgang, d. h. um eine Machtübertragung?",
+    check:["These klar formuliert","Argument Machtübertragung: Ernennung durch Hindenburg nach Art. 53, Präsidialkabinett, nur 3 NS-Minister (Haffner)","Argument Machtergreifung: NSDAP strebte aktiv nach Macht (Goebbels 1928), Fackelzug, schnelle Zerstörung der Demokratie","Rolle der Konservativen (Papen, Zähmungskonzept)","Abwägendes Fazit"],
+    sol:"<b>These</b>: Formal war der 30. Januar 1933 eine <b>Machtübertragung</b>, inhaltlich aber der Beginn einer gezielten Machteroberung.<br><br><b>Für eine Machtübertragung</b> spricht: Hindenburg ernannte Hitler verfassungsgemäß zum Kanzler eines weiteren Präsidialkabinetts. Nur drei Minister waren Nationalsozialisten, Hitler schwor auf die Verfassung. Haffner nennt es daher „keine Revolution, sondern einen Regierungswechsel“. Die Konservativen um Papen hatten Hindenburg dazu gedrängt, weil sie Hitler „zähmen“ wollten – sie übertrugen ihm die Macht.<br><br><b>Für eine aktive Machtergreifung</b> spricht: Die NSDAP strebte die Macht seit 1925 gezielt an und wollte die Demokratie von innen zerstören („Wir kommen als Feinde!“). Der Fackelzug inszenierte den Tag als Revolution, und schon nach wenigen Wochen (Reichstagsbrandverordnung, Ermächtigungsgesetz) war die Demokratie beseitigt.<br><br><b>Fazit</b>: Hitler eroberte die Macht nicht mit Gewalt, er bekam sie übertragen. Deshalb ist „Machtübertragung“ der treffendere Begriff – wobei die Nationalsozialisten diese Chance danach sofort für die Errichtung einer Diktatur nutzten."}
+},
+{
+  id:"begriffe", title:"Grundbegriffe & Ideologien", years:"19./20. Jh.", pages:"Lexikon",
+  question:"Welche Begriffe muss ich sicher erklären können?",
+  kern:"Viele Prüfungsfragen setzen sichere Definitionen voraus: Parlament, Weimarer Republik, Weimarer Reichsverfassung, Nationalismus, Imperialismus, Nationalsozialismus, Holocaust/Shoa und „Ermächtigungsgesetz“.",
+  reading:[
+    ["Parlament","In demokratischen Staaten die <b>Volksvertretung</b>, deren wichtigste Aufgaben die <b>Gesetzgebung</b>, das <b>Haushaltsrecht</b> und die <b>Kontrolle der Regierung</b> sind. In der Weimarer Republik war das der Reichstag."],
+    ["Nationalismus","Politische Strömung des 19. Jahrhunderts, die einen <b>gemeinsamen Nationalstaat</b> anstrebt; heute Bezeichnung für ein <b>übersteigertes Nationalbewusstsein</b>, das die eigene Nation vor andere stellt."],
+    ["Imperialismus","Streben von Staaten nach <b>weltweiter politischer Machtausdehnung</b> und wirtschaftlichem Einfluss im ausgehenden 19. und beginnenden 20. Jahrhundert, z. B. durch die <b>Gründung von Kolonien</b>; dabei spielten auch religiöses und kulturelles Sendungsbewusstsein sowie rassistische Einstellungen eine Rolle."],
+    ["Nationalsozialismus","Extremistische Ideologie, die die Grundlage des nationalsozialistischen Staates bildete. Kennzeichen sind u. a.: <b>Rassismus, Antisemitismus</b> sowie <b>Nationalismus</b>, das <b>Führerprinzip</b>, die <b>gewaltsame Ausschaltung politischer Gegner</b> und eine <b>expansive Außenpolitik</b>."],
+    ["Holocaust / Shoa","Bezeichnung für den Völkermord der Nationalsozialisten an etwa sechs Millionen europäischen Jüdinnen und Juden. Wegen der Herkunft vom griechischen Begriff <i>holokaustos</i> („vollständig verbrannt“, ein Opferbegriff) wird der Begriff Holocaust gelegentlich kritisiert; üblich ist daher auch der Begriff <b>Shoa</b> (auch Shoah), hebräisch für „Katastrophe“."],
+    ["„Ermächtigungsgesetz“","Bezeichnung für ein im <b>März 1933</b> vom Reichstag verabschiedetes Gesetz, das die <b>Gesetzgebungsvollmachten vom Reichstag auf die Regierung Hitler</b> übertrug und damit die <b>Gewaltenteilung beseitigte</b>."],
+    ["Weimarer Republik / Weimarer Reichsverfassung","<b>Weimarer Republik</b>: erste deutsche Demokratie in Deutschland zwischen 1918 und 1933. <b>Weimarer Reichsverfassung</b>: Verfassung der ersten deutschen Republik von 1919; Kennzeichen u. a.: parlamentarische Demokratie, starke Stellung des Reichspräsidenten, erstmaliges Frauenwahlrecht."]
+  ],
+  dates:[["1918–1933","Weimarer Republik"],["1919","Weimarer Reichsverfassung"],["März 1933","„Ermächtigungsgesetz“"]],
+  terms:["parlament","nationalismus","imperialismus","nationalsozialismus","holocaust","ermaechtigung","weimarer","wrv"],
+  people:[],
+  merk:["Parlament = G-H-K: Gesetzgebung, Haushaltsrecht, Kontrolle der Regierung.","NS-Ideologie = R-A-N-F-G-E: Rassismus, Antisemitismus, Nationalismus, Führerprinzip, Gewalt gegen Gegner, Expansion.","Nationalismus hat zwei Bedeutungen: 19. Jh. = Wunsch nach Nationalstaat; heute = Überhöhung der eigenen Nation."],
+  mindmap:[
+    {label:"Demokratie",kids:[["Parlament","Gesetzgebung, Haushaltsrecht, Kontrolle der Regierung."],["Weimarer Republik","Erste deutsche Demokratie 1918–1933."],["Reichsverfassung","1919: parlamentarisch, starker Präsident, Frauenwahlrecht."]]},
+    {label:"Ideologien",kids:[["Nationalismus","19. Jh.: Nationalstaat; heute: übersteigertes Nationalbewusstsein."],["Imperialismus","Machtausdehnung und Kolonien, um 1900."],["Nationalsozialismus","Rassismus, Antisemitismus, Führerprinzip, Expansion."]]},
+    {label:"Diktatur",kids:[["Ermächtigungsgesetz","März 1933: Gesetzgebung an die Regierung Hitler."],["Holocaust / Shoa","Völkermord an den europäischen Juden."]]}
+  ],
+  task:{op:"Nenne",q:"Nenne die Kennzeichen des Nationalsozialismus und erkläre, warum das „Ermächtigungsgesetz“ das Ende der Gewaltenteilung bedeutete.",
+    check:["Rassismus und Antisemitismus","Nationalismus","Führerprinzip","Gewaltsame Ausschaltung politischer Gegner","Expansive Außenpolitik","Ermächtigungsgesetz: Regierung darf Gesetze ohne Reichstag erlassen → Legislative und Exekutive in einer Hand"],
+    sol:"Kennzeichen des Nationalsozialismus sind <b>Rassismus, Antisemitismus, Nationalismus, das Führerprinzip, die gewaltsame Ausschaltung politischer Gegner und eine expansive Außenpolitik</b>.<br><br>Gewaltenteilung bedeutet, dass Gesetzgebung (Parlament), Ausführung (Regierung) und Rechtsprechung (Gerichte) getrennt sind und sich gegenseitig kontrollieren. Das „Ermächtigungsgesetz“ vom März 1933 übertrug die Gesetzgebung vom Reichstag auf die Regierung Hitler. Damit lagen gesetzgebende und ausführende Gewalt in einer Hand – das Parlament konnte die Regierung nicht mehr kontrollieren. Das war das Ende der Gewaltenteilung und die rechtliche Grundlage der Diktatur."}
+}
+];
+
+/* Begriffe (Lexikon + Text) */
+const TERMS = {
+  raete:["Arbeiter- und Soldatenräte","1918 in vielen Städten gebildete revolutionäre Organe; von Arbeitern und Soldaten gewählt, übernahmen sie vorübergehend die Macht vor Ort."],
+  raeterepublik:["Räterepublik","Staatsform, in der von Arbeitern und Soldaten gewählte Räte Gesetze beschließen und zugleich ausführen (keine Gewaltenteilung, imperatives Mandat). Vorbild: russische Sowjets."],
+  rdv:["Rat der Volksbeauftragten","Provisorische Revolutionsregierung ab 10. Nov. 1918 aus je drei Vertretern von MSPD und USPD, geführt von Friedrich Ebert."],
+  ebertgroener:["Ebert-Groener-Pakt","Absprache vom 10. Nov. 1918: Die Armeeführung (General Groener) unterstützt die Regierung Ebert, dafür bleiben Offizierskorps und Militär unangetastet."],
+  stinneslegien:["Stinnes-Legien-Abkommen","Pakt von Unternehmern (Hugo Stinnes) und Gewerkschaften (Carl Legien), Nov. 1918: keine Enteignung, dafür Anerkennung der Gewerkschaften und Achtstundentag."],
+  freikorps:["Freikorps","Freiwillige, meist rechtsgerichtete paramilitärische Verbände aus ehemaligen Soldaten; schlugen 1919 linke Aufstände blutig nieder."],
+  parldemo:["Parlamentarische Demokratie","Staatsform, in der das vom Volk gewählte Parlament die Gesetze beschließt und die Regierung von seinem Vertrauen abhängt."],
+  oberste:["Oberste Heeresleitung (OHL)","Militärische Führung im Ersten Weltkrieg, ab 1916 unter Hindenburg und Ludendorff; übte großen politischen Einfluss aus."],
+  freistaat:["Freistaat","Deutsches Wort für Republik (freier Staat ohne Monarchen). Bayern ist seit 1918/19 ein Freistaat."],
+  wrv:["Weimarer Reichsverfassung","Verfassung der ersten deutschen Republik von 1919; Kennzeichen u. a.: parlamentarische Demokratie, starke Stellung des Reichspräsidenten, erstmaliges Frauenwahlrecht."],
+  weimarer:["Weimarer Republik","Erste deutsche Demokratie in Deutschland zwischen 1918 und 1933."],
+  parlament:["Parlament","In demokratischen Staaten die Volksvertretung, deren wichtigste Aufgaben die Gesetzgebung, das Haushaltsrecht und die Kontrolle der Regierung sind."],
+  art48:["Artikel 48 (Notverordnungsrecht)","Erlaubte dem Reichspräsidenten, bei Gefahr für Sicherheit und Ordnung Notverordnungen mit Gesetzeskraft ohne das Parlament zu erlassen und Grundrechte außer Kraft zu setzen."],
+  art25:["Artikel 25","Erlaubte dem Reichspräsidenten, den Reichstag aufzulösen (nur einmal aus dem gleichen Anlass); Neuwahl spätestens am 60. Tag."],
+  verhaeltnis:["Verhältniswahlrecht","Sitze werden nach dem Anteil der Stimmen verteilt. In Weimar ohne Sperrklausel, daher viele kleine Parteien im Reichstag."],
+  volksbegehren:["Volksbegehren / Volksentscheid","Instrumente direkter Demokratie: Bürger können ein Gesetz beantragen (Volksbegehren) und darüber abstimmen (Volksentscheid)."],
+  weimkoal:["Weimarer Koalition","Bündnis aus SPD, Zentrum und DDP, das 1919 die Verfassung beschloss und die Republik trug."],
+  praesidial:["Präsidialkabinett","Regierung ohne Mehrheit im Reichstag, die nur vom Vertrauen des Reichspräsidenten abhängt und mit Notverordnungen (Art. 48) regiert (1930–1933)."],
+  grosskoal:["Große Koalition (1928–1930)","Regierung unter Hermann Müller aus SPD, Zentrum, BVP, DDP und DVP; zerbrach im März 1930 am Streit über die Arbeitslosenversicherung."],
+  preussenschlag:["Preußenschlag","20. Juli 1932: Reichskanzler Papen setzt per Notverordnung die SPD-geführte Regierung Preußens ab und wird Reichskommissar für Preußen."],
+  sa:["SA (Sturmabteilung)","Paramilitärischer Kampfverband der NSDAP; Saalschutz, Propaganda und Terror gegen politische Gegner."],
+  ss:["SS (Schutzstaffel)","Ursprünglich Leibwache Hitlers, später Hauptinstrument von Terror und Völkermord im NS-Staat."],
+  wwk:["Weltwirtschaftskrise","Ab Oktober 1929 (Börsenkrach in New York) weltweiter Wirtschaftseinbruch; in Deutschland bis zu 6 Mio. Arbeitslose (1932)."],
+  nationalsozialismus:["Nationalsozialismus","Extremistische Ideologie, die die Grundlage des NS-Staates bildete. Kennzeichen u. a.: Rassismus, Antisemitismus, Nationalismus, Führerprinzip, gewaltsame Ausschaltung politischer Gegner, expansive Außenpolitik."],
+  nationalismus:["Nationalismus","Politische Strömung des 19. Jh., die einen gemeinsamen Nationalstaat anstrebt; heute Bezeichnung für ein übersteigertes Nationalbewusstsein, das die eigene Nation vor andere stellt."],
+  imperialismus:["Imperialismus","Streben von Staaten nach weltweiter politischer Machtausdehnung und wirtschaftlichem Einfluss im ausgehenden 19. und beginnenden 20. Jh., z. B. durch Gründung von Kolonien."],
+  holocaust:["Holocaust / Shoa","Völkermord der Nationalsozialisten an den europäischen Juden. „Holocaust“ von griech. holokaustos („vollständig verbrannt“), daher auch „Shoa“, hebräisch für „Katastrophe“."],
+  ermaechtigung:["„Ermächtigungsgesetz“","Im März 1933 vom Reichstag verabschiedetes Gesetz, das die Gesetzgebungsvollmachten vom Reichstag auf die Regierung Hitler übertrug und damit die Gewaltenteilung beseitigte."],
+  fuehrer:["Führerprinzip","Grundsatz, dass ein „Führer“ allein entscheidet und alle anderen ihm unbedingt gehorchen; ersetzt demokratische Abstimmungen."],
+  volksgemeinschaft:["Volksgemeinschaft","NS-Propagandabegriff: Gemeinschaft aller „Volksgenossen“ ohne Klassen und Parteien – mit Ausschluss von Juden und politischen Gegnern."],
+  propaganda:["Propaganda","Gezielte Beeinflussung der Meinung von Menschen durch Plakate, Reden, Filme und Inszenierungen."],
+  machtuebertragung:["Machtübertragung","Begriff der Historiker für den 30. Jan. 1933: Hitler erhielt die Macht verfassungsgemäß von Hindenburg übertragen. „Machtergreifung“ ist ein Propagandabegriff der Nationalsozialisten."],
+  stahlhelm:["Stahlhelm","„Bund der Frontsoldaten“, nationalistischer, republikfeindlicher Wehrverband, der DNVP nahestehend."]
+};
+
+/* Personen */
+const PEOPLE = {
+  ebert:{name:"Friedrich Ebert",life:"1871–1925",role:"SPD · erster Reichspräsident",col:"var(--red)",topic:"verfassung",
+    facts:["Stammte aus einer Schneidermeisterfamilie, machte eine Sattlerlehre","Redakteur der „Bremer Bürgerzeitung“, ab 1912 Reichstagsabgeordneter, ab 1913 SPD-Parteivorsitzender","9. Nov. 1918 Reichskanzler, dann Vorsitzender des Rates der Volksbeauftragten","Febr. 1919 bis zu seinem Tod am 28. Febr. 1925 Reichspräsident","Leistung: Ausgleich zwischen gemäßigter Arbeiterbewegung und bürgerlichen Parteien","Kritik: verließ sich zu stark auf die alten Führungskräfte des Kaiserreichs (Ebert-Groener-Pakt)"],
+    merk:"Kontinuität und Revolution zugleich: Er wollte Demokratie, aber mit „Ruhe und Ordnung“."},
+  scheidemann:{name:"Philipp Scheidemann",life:"1865–1939",role:"SPD · rief die Republik aus",col:"var(--red)",topic:"revolution",
+    facts:["Rief am 9. Nov. 1918 gegen 14 Uhr vom Reichstagsbalkon die „deutsche Republik“ aus","Die Rede war spontan, es gibt mehrere überlieferte Fassungen","Febr.–Juni 1919 erster Regierungschef (Reichsministerpräsident) der Republik","Trat aus Protest gegen den Versailler Vertrag zurück","1933 Flucht ins Exil, starb in Kopenhagen"],
+    merk:"„Es lebe die deutsche Republik!“ – Demokratie statt Räte."},
+  liebknecht:{name:"Karl Liebknecht",life:"1871–1919",role:"Spartakusbund · KPD",col:"#8a1c2b",topic:"revolution",
+    facts:["Sozialdemokrat, stimmte 1914 als Erster gegen die Kriegskredite","Mitbegründer des Spartakusbundes","Rief am 9. Nov. 1918 um 16 Uhr vor dem Berliner Schloss die „freie sozialistische Republik“ aus","Ende Dez. 1918 Mitbegründer der KPD","Am 15. Jan. 1919 von Freikorps-Offizieren ermordet"],
+    merk:"Ziel: Räterepublik nach russischem Vorbild."},
+  luxemburg:{name:"Rosa Luxemburg",life:"1871–1919",role:"Spartakusbund · KPD",col:"#8a1c2b",topic:"revolution",
+    facts:["Marxistische Theoretikerin und Publizistin","Gegnerin des Krieges, im Krieg lange inhaftiert","Mitbegründerin des Spartakusbundes und der KPD","Kritisierte auch die Diktatur der Bolschewiki: „Freiheit ist immer die Freiheit der Andersdenkenden“","Am 15. Jan. 1919 zusammen mit Liebknecht von Freikorps-Offizieren ermordet"],
+    merk:"Ihr Tod vertiefte die Spaltung zwischen SPD und KPD."},
+  maxbaden:{name:"Prinz Max von Baden",life:"1867–1929",role:"Letzter Reichskanzler des Kaiserreichs",col:"var(--ink-2)",topic:"revolution",
+    facts:["Okt. 1918 erster dem Parlament verantwortlicher Reichskanzler","Leitete die Oktoberreform zur parlamentarischen Monarchie ein","Verkündete am 9. Nov. 1918 eigenmächtig die Abdankung Wilhelms II.","Übergab das Kanzleramt an Friedrich Ebert"],
+    merk:"Brücke vom Kaiserreich zur Republik."},
+  hindenburg:{name:"Paul von Hindenburg",life:"1847–1934",role:"OHL · Reichspräsident 1925–1934",col:"var(--ink)",topic:"krise",
+    facts:["Generalfeldmarschall im Ersten Weltkrieg, ab 1916 mit Ludendorff an der Spitze der OHL","1918: drängte auf Waffenstillstand und schob die Verantwortung an Zivilisten ab","1925 nach Eberts Tod zum Reichspräsidenten gewählt, 1932 wiedergewählt (gegen Hitler)","Anhänger der Monarchie, kein überzeugter Demokrat","Ab 1930 Präsidialkabinette mit Art. 48 und Art. 25","Ernannte am 30. Jan. 1933 Hitler zum Reichskanzler"],
+    merk:"Der „Ersatzkaiser“, der Hitler die Macht übertrug."},
+  eisner:{name:"Kurt Eisner",life:"1867–1919",role:"USPD · erster Ministerpräsident Bayerns",col:"var(--blue)",topic:"bayern",
+    facts:["Gebürtiger Berliner, Kind einer jüdischen Kaufmannsfamilie, Journalist","1898 SPD-Eintritt, Chefredakteur des „Vorwärts“; strebte Reformen statt Revolution an","Ab 1910 in München; im Krieg entschiedener Kritiker der Kriegspolitik → USPD (1917 Vorsitzender in Bayern)","Organisator des Munitionsarbeiterstreiks im Januar 1918, neun Monate Haft","8. Nov. 1918: rief den „Freistaat Bayern“ aus, provisorische Regierung","Veröffentlichte Dokumente zur deutschen Kriegsschuld → als „Verräter“ beschimpft","Am 21. Febr. 1919 von einem antisemitischen Attentäter mit nationalistisch-monarchistischer Gesinnung ermordet"],
+    merk:"Gründer des Freistaats Bayern – Reformer, kein Bolschewist."},
+  ludwig3:{name:"Ludwig III.",life:"1845–1921",role:"Letzter König von Bayern",col:"var(--ink-2)",topic:"bayern",
+    facts:["König von Bayern 1913–1918","Floh in der Revolutionsnacht vom 7./8. Nov. 1918 aus München","Entband die Beamten von ihrem Treueeid gegenüber dem Königshaus","Ende der über 700-jährigen Herrschaft der Wittelsbacher"],
+    merk:"Die Monarchie in Bayern endete fast ohne Gegenwehr."},
+  hoffmann:{name:"Johannes Hoffmann",life:"1867–1930",role:"SPD · bayerischer Ministerpräsident 1919/20",col:"var(--red)",topic:"bayern",
+    facts:["Vom Landtag nach Eisners Tod zum Ministerpräsidenten gewählt","Musste vor den Räterepubliken nach Bamberg fliehen","Ließ die Räterepublik von Reichswehr und Freikorps niederschlagen","In Bamberg wurde die neue bayerische Verfassung (Aug. 1919) ausgearbeitet"],
+    merk:"Regierung im Exil in Bamberg."},
+  preuss:{name:"Hugo Preuß",life:"1860–1925",role:"DDP · „Vater“ der Verfassung",col:"var(--yellow-ink)",topic:"verfassung",
+    facts:["Liberaler Staatsrechtler jüdischer Herkunft","Im Auftrag Eberts Staatssekretär des Innern, schrieb den Verfassungsentwurf","Wollte ursprünglich einen stärkeren Einheitsstaat","Wurde von Republikgegnern antisemitisch angefeindet"],
+    merk:"Entwarf die Weimarer Reichsverfassung."},
+  juchacz:{name:"Marie Juchacz",life:"1879–1956",role:"SPD · erste Rednerin im Parlament",col:"var(--red)",topic:"verfassung",
+    facts:["Hielt am 19. Febr. 1919 als erste Frau eine Rede in einem deutschen Parlament","Erster Satz: „Was diese Regierung getan hat, das war eine Selbstverständlichkeit: Sie hat den Frauen gegeben, was ihnen bis dahin zu Unrecht vorenthalten worden ist.“","Gründete 1919 die Arbeiterwohlfahrt (AWO)","1933 Flucht ins Exil"],
+    merk:"Gesicht des Frauenwahlrechts (Zusatzaufgabe S. 21)."},
+  mueller:{name:"Hermann Müller",life:"1876–1931",role:"SPD · Reichskanzler 1928–1930",col:"var(--red)",topic:"krise",
+    facts:["Unterzeichnete 1919 als Außenminister den Versailler Vertrag","Führte 1928–1930 die Große Koalition (SPD, Zentrum, BVP, DDP, DVP)","Koalition zerbrach im März 1930 am Streit über die Arbeitslosenversicherung","Letzter Kanzler mit parlamentarischer Mehrheit"],
+    merk:"Mit seinem Rücktritt endete die parlamentarische Demokratie."},
+  bruening:{name:"Heinrich Brüning",life:"1885–1970",role:"Zentrum · Reichskanzler 1930–1932",col:"var(--ink-2)",topic:"krise",
+    facts:["Erster Kanzler eines Präsidialkabinetts","Regierte mit Notverordnungen, toleriert von der SPD","Harte Sparpolitik: Kürzung der Beamtengehälter, Steuererhöhungen → Verschärfung der Krise („Hungerkanzler“)","Verbot im April 1932 die SA","Im Mai 1932 von Hindenburg nach Intrigen gestürzt; 1934 Emigration in die USA"],
+    merk:"Sparen in der Krise – mit fatalen Folgen."},
+  papen:{name:"Franz von Papen",life:"1879–1969",role:"Zentrum/parteilos · Kanzler 1932, Vizekanzler 1933",col:"var(--ink-2)",topic:"machtuebertragung",
+    facts:["Juni–Nov. 1932 Reichskanzler: „Kabinett der Barone“ (viele adlige Minister)","Hob das SA-Verbot auf → mehr Straßenkämpfe","20. Juli 1932 „Preußenschlag“","Drängte Hindenburg zur Ernennung Hitlers, wurde Vizekanzler","Glaubte, Hitler „zähmen“ zu können – eine Fehleinschätzung","1946 im Nürnberger Prozess freigesprochen"],
+    merk:"Der Architekt der Machtübertragung."},
+  schleicher:{name:"Kurt von Schleicher",life:"1882–1934",role:"General · Kanzler 1932/33",col:"var(--ink-2)",topic:"krise",
+    facts:["Einflussreicher General und Berater Hindenburgs","Dez. 1932 – Jan. 1933 letzter Kanzler vor Hitler","Wollte die NSDAP spalten und eine Mehrheit mit Gewerkschaften und bürgerlichen Parteien bilden („Querfront“)","Trat nach dem Scheitern zurück","Am 30. Juni 1934 von der SS ermordet"],
+    merk:"Sein Scheitern öffnete Hitler den Weg."},
+  hitler:{name:"Adolf Hitler",life:"1889–1945",role:"NSDAP · Reichskanzler ab 1933, Diktator",col:"#5b4636",topic:"nsdap",
+    facts:["Geboren in Braunau (Österreich), Soldat im Ersten Weltkrieg","1919 Eintritt in die DAP (später NSDAP), ab 1921 Parteivorsitzender","9. Nov. 1923 gescheiterter Putsch in München, Haft in Landsberg („Mein Kampf“)","1925 Neugründung der NSDAP, „legaler Weg“ zur Macht","1932 Kandidat bei der Reichspräsidentenwahl, unterlag Hindenburg","30. Jan. 1933 Reichskanzler; errichtete eine Diktatur, verantwortlich für den Zweiten Weltkrieg und den Holocaust","30. April 1945 Selbstmord in Berlin"],
+    merk:"Kam legal an die Macht – und zerstörte die Demokratie in wenigen Monaten."},
+  goebbels:{name:"Joseph Goebbels",life:"1897–1945",role:"NSDAP · Propagandaleiter",col:"#5b4636",topic:"machtuebertragung",
+    facts:["Ab 1926 NSDAP-Gauleiter von Berlin, Herausgeber der Zeitung „Der Angriff“","1928: „Wir kommen nicht als Freunde … Wir kommen als Feinde!“","Organisierte die Wahlkämpfe und den Führerkult um Hitler","Ab März 1933 Reichsminister für Volksaufklärung und Propaganda","1. Mai 1945 Selbstmord"],
+    merk:"Zeigte offen: Die NSDAP nutzt die Demokratie, um sie zu zerstören."},
+  haffner:{name:"Sebastian Haffner",life:"1907–1999",role:"Journalist · Zeitzeuge",col:"var(--blue)",topic:"machtuebertragung",
+    facts:["Jurist und Journalist, emigrierte 1938 nach England","Schrieb 1939 im Exil „Geschichte eines Deutschen“ (erst 2000 veröffentlicht)","Urteil zum 30. Jan. 1933: „keine Revolution, sondern ein Regierungswechsel“","Die eigentlichen Sieger seien die bürgerlichen Rechten gewesen, die die Nazis „eingefangen“ hatten"],
+    merk:"Quelle M3 – Zeitzeuge für die These der Machtübertragung."}
+};
+
+/* Ereignisse für Zeitstrahl & Ordnungsquiz */
+const EVENTS = [
+  ["1918-09-29","Ende Sept. 1918","OHL gibt den Krieg verloren","Hindenburg und Ludendorff fordern Waffenstillstand und eine parlamentarische Regierung.","revolution"],
+  ["1918-10-03","3. Okt. 1918","Max von Baden wird Reichskanzler","Erster dem Parlament verantwortlicher Kanzler.","revolution"],
+  ["1918-10-28","28. Okt. 1918","Oktoberreform & Matrosenmeuterei","Parlamentarische Monarchie; Matrosen verweigern den letzten Flotteneinsatz.","revolution"],
+  ["1918-11-07","7. Nov. 1918","Revolution in München","Friedensdemonstration auf der Theresienwiese mit ca. 50 000 Menschen.","bayern"],
+  ["1918-11-08","8. Nov. 1918","Eisner ruft den Freistaat Bayern aus","Ludwig III. flieht, Ende der Wittelsbacher-Monarchie.","bayern"],
+  ["1918-11-09","9. Nov. 1918","Abdankung des Kaisers, Ausrufung der Republik","Scheidemann: deutsche Republik (14 Uhr). Liebknecht: sozialistische Republik (16 Uhr).","revolution",true],
+  ["1918-11-11","11. Nov. 1918","Waffenstillstand","Ende der Kämpfe des Ersten Weltkriegs.","revolution"],
+  ["1918-12-16","16.–20. Dez. 1918","Reichsrätekongress","Mehrheit für Wahlen zur Nationalversammlung, gegen die Räterepublik.","revolution"],
+  ["1918-12-30","30. Dez. 1918","Gründung der KPD","Aus dem Spartakusbund und anderen linken Gruppen.","revolution"],
+  ["1919-01-12","12. Jan. 1919","Landtagswahl in Bayern","BVP 35 %, SPD 33 %, Eisners USPD 2,5 %.","bayern"],
+  ["1919-01-15","15. Jan. 1919","Mord an Luxemburg und Liebknecht","Nach der Niederschlagung des Januaraufstands durch Freikorps.","revolution"],
+  ["1919-01-19","19. Jan. 1919","Wahl zur Nationalversammlung","Erstmals wählen Frauen; Weimarer Koalition erhält große Mehrheit.","verfassung"],
+  ["1919-02-11","11. Feb. 1919","Ebert wird Reichspräsident","Gewählt von der Nationalversammlung in Weimar.","verfassung"],
+  ["1919-02-19","19. Feb. 1919","Erste Rede einer Frau im Parlament","Marie Juchacz (SPD) spricht in der Nationalversammlung.","verfassung"],
+  ["1919-02-21","21. Feb. 1919","Ermordung Kurt Eisners","Danach Räterepubliken und bürgerkriegsartige Zustände in Bayern.","bayern"],
+  ["1919-05-02","Anfang Mai 1919","Ende der Münchner Räterepublik","Niederschlagung durch Reichswehr und Freikorps.","bayern"],
+  ["1919-07-31","31. Juli 1919","Weimarer Reichsverfassung beschlossen","Tritt im August 1919 in Kraft.","verfassung",true],
+  ["1919-08-14","Aug. 1919","Neue bayerische Verfassung","Bayern ist ein demokratischer Freistaat.","bayern"],
+  ["1923-11-09","9. Nov. 1923","Hitlerputsch in München","Gescheitert; Hitler kommt in Haft.","nsdap"],
+  ["1925-02-27","Feb. 1925","Neugründung der NSDAP","„Legaler Weg“ zur Macht.","nsdap"],
+  ["1925-04-26","April 1925","Hindenburg wird Reichspräsident","Nach dem Tod Eberts (28. Feb. 1925).","krise"],
+  ["1928-05-20","Mai 1928","Reichstagswahl: NSDAP 2,6 %","Große Koalition unter Hermann Müller.","nsdap"],
+  ["1929-10-24","Okt. 1929","Börsenkrach in New York","Beginn der Weltwirtschaftskrise.","krise"],
+  ["1930-03-27","März 1930","Ende der Großen Koalition","Brüning wird Kanzler des ersten Präsidialkabinetts.","krise"],
+  ["1930-09-14","Sept. 1930","Reichstagswahl: NSDAP 18,3 %","Durchbruch der NSDAP, auch die KPD gewinnt.","nsdap"],
+  ["1932-06-01","Juni 1932","Papen wird Reichskanzler","„Kabinett der Barone“, Aufhebung des SA-Verbots.","krise"],
+  ["1932-07-20","20. Juli 1932","„Preußenschlag“","Absetzung der SPD-geführten Regierung Preußens.","krise"],
+  ["1932-07-31","31. Juli 1932","NSDAP wird stärkste Partei","37,4 % – mehr als ein Drittel der Stimmen.","nsdap"],
+  ["1932-11-06","Nov. 1932","Reichstagswahl: NSDAP 33,1 %","Erste Verluste der NSDAP, KPD 16,9 %.","nsdap"],
+  ["1932-12-03","Dez. 1932","Schleicher wird Reichskanzler","Versucht die NSDAP zu spalten.","krise"],
+  ["1933-01-30","30. Jan. 1933","Ernennung Hitlers zum Reichskanzler","Präsidialkabinett mit nur drei Nationalsozialisten.","machtuebertragung",true],
+  ["1933-02-27","27. Feb. 1933","Reichstagsbrand","Am Tag darauf: Grundrechte per Notverordnung außer Kraft.","machtuebertragung"],
+  ["1933-03-05","5. März 1933","Reichstagswahl: NSDAP 43,9 %","Keine absolute Mehrheit trotz Terror.","machtuebertragung"],
+  ["1933-03-23","23. März 1933","„Ermächtigungsgesetz“","Gesetzgebung geht auf die Regierung Hitler über, Ende der Gewaltenteilung.","machtuebertragung"]
+];
+
+/* Reichstagswahlen (Stimmanteile in %, laut Schaubild M1 S. 36) */
+const ELECTIONS = ["1919","1920","Mai 1924","Dez. 1924","1928","1930","Juli 1932","Nov. 1932","März 1933"];
+const PARTIES = [
+  {k:"SPD",c:"var(--s1)",v:[37.9,21.7,20.5,26.0,29.8,24.5,21.6,20.4,18.3]},
+  {k:"NSDAP",c:"var(--s2)",v:[null,null,6.5,3.0,2.6,18.3,37.4,33.1,43.9]},
+  {k:"Zentrum",c:"var(--s3)",v:[19.7,13.6,13.4,13.6,12.1,11.8,12.5,11.9,11.3]},
+  {k:"DNVP",c:"var(--s4)",v:[10.3,15.1,19.5,20.5,14.2,7.0,5.9,8.9,8.0]},
+  {k:"KPD",c:"var(--s5)",v:[null,2.1,12.6,8.9,10.6,13.1,14.3,16.9,12.3]}
+];
+const DDP=[18.6,8.3,5.7,6.3,4.9,3.8,1.0,1.0,0.9];
+
+/* Quizfragen */
+const QUESTIONS = [
+ ["revolution","Wer erkannte Ende September 1918, dass der Krieg verloren war, und drängte auf Waffenstillstand?",["Die Oberste Heeresleitung (Hindenburg, Ludendorff)","Der Reichstag","Friedrich Ebert","Kaiser Wilhelm II."],0,"Die OHL unter Hindenburg und Ludendorff drängte auf Verhandlungen und schob die Verantwortung an eine Zivilregierung ab."],
+ ["revolution","Was änderte sich durch die Verfassungsreform vom 28. Oktober 1918?",["Deutschland wurde eine parlamentarische Monarchie","Deutschland wurde eine Räterepublik","Der Kaiser dankte ab","Frauen durften wählen"],0,"Der Reichskanzler war nun vom Parlament abhängig – so hatte es US-Präsident Wilson verlangt."],
+ ["revolution","Wer rief am 9. November 1918 vom Reichstagsbalkon die „deutsche Republik“ aus?",["Philipp Scheidemann","Karl Liebknecht","Friedrich Ebert","Max von Baden"],0,"Scheidemann (MSPD) rief gegen 14 Uhr eine demokratische Republik aus."],
+ ["revolution","Welche Republik rief Karl Liebknecht am 9. November 1918 aus?",["Eine freie sozialistische Republik","Eine parlamentarische Monarchie","Den Freistaat Bayern","Eine Präsidialrepublik"],0,"Liebknecht (Spartakusbund) proklamierte um 16 Uhr vor dem Berliner Schloss die sozialistische Republik."],
+ ["revolution","Wer verkündete eigenmächtig die Abdankung Wilhelms II.?",["Reichskanzler Max von Baden","Paul von Hindenburg","Friedrich Ebert","Der Rat der Volksbeauftragten"],0,"Max von Baden verkündete die Abdankung und übergab das Kanzleramt an Ebert."],
+ ["revolution","Was wurde im Stinnes-Legien-Abkommen vereinbart?",["Keine Enteignung, dafür Anerkennung der Gewerkschaften und Achtstundentag","Unterstützung der Regierung durch das Militär","Wahlen zur Nationalversammlung","Die Gründung der KPD"],0,"Unternehmer und Gewerkschaften schlossen einen Pakt – ein Bündnis mit den alten Eliten der Wirtschaft."],
+ ["revolution","Was beschloss der Reichsrätekongress im Dezember 1918?",["Wahlen zu einer Nationalversammlung","Die Errichtung einer Räterepublik","Die Rückkehr des Kaisers","Die Fortsetzung des Krieges"],0,"Mit überwältigender Mehrheit stimmten die Räte für die parlamentarische Demokratie."],
+ ["revolution","Wer schlug die linken Aufstände im Januar 1919 nieder?",["Freikorps im Auftrag der Regierung","Die Rote Armee","Die SA","Die Arbeiterräte"],0,"Die Regierung setzte rechtsgerichtete Freikorps ein; dabei wurden Luxemburg und Liebknecht ermordet."],
+ ["revolution","Welcher Satz zur Räterepublik ist richtig?",["Räte beschließen Gesetze und führen sie zugleich aus","Es gibt eine strikte Gewaltenteilung","Alle Bürger wählen ein Parlament","Abgeordnete haben ein freies Mandat"],0,"Im Rätesystem gibt es keine Gewaltenteilung; die Räte sind jederzeit abwählbar (imperatives Mandat)."],
+ ["bayern","Wann und wo begann die Revolution in Bayern?",["7. Nov. 1918, Theresienwiese München","9. Nov. 1918, Reichstag Berlin","28. Okt. 1918, Kiel","19. Jan. 1919, Weimar"],0,"Rund 50 000 Menschen demonstrierten am 7. November 1918 auf der Theresienwiese."],
+ ["bayern","Welcher Partei gehörte Kurt Eisner 1918 an?",["USPD","SPD","KPD","BVP"],0,"Eisner war 1898 in die SPD eingetreten, wechselte im Krieg aber zur USPD."],
+ ["bayern","Welche Reform führte Eisners Regierung NICHT ein?",["Die Verstaatlichung der Banken","Den Achtstundentag","Eine Arbeitslosenversicherung","Das erste Frauenwahlrecht in Deutschland"],0,"Eisner lehnte eine Räterepublik nach russischem Vorbild ab und ließ Banken und Industrie unangetastet."],
+ ["bayern","Wie viel Prozent erhielt Eisners USPD bei der Landtagswahl am 12. Januar 1919?",["2,5 %","33 %","35 %","18 %"],0,"BVP 35 %, SPD 33 %, USPD nur 2,5 %."],
+ ["bayern","Wohin floh die bayerische Regierung Hoffmann vor der Räterepublik?",["Nach Bamberg","Nach Berlin","Nach Weimar","Nach Nürnberg"],0,"Erst nach der Rückkehr aus Bamberg stabilisierte sich die Lage."],
+ ["bayern","Was bedeutet „Freistaat“?",["Republik","Monarchie","Räterepublik","Bundesland ohne Verfassung"],0,"Freistaat ist das deutsche Wort für Republik."],
+ ["bayern","Wie wurde Kurt Eisner von nationalistischen und konservativen Kreisen bezeichnet, weil er Dokumente zur deutschen Kriegsschuld veröffentlichte?",["Als „Verräter“","Als „Führer“","Als „Ersatzkaiser“","Als „Volksbeauftragter“"],0,"Eisner wurde im Februar 1919 von einem antisemitischen Attentäter ermordet."],
+ ["verfassung","Warum tagte die Nationalversammlung in Weimar?",["Wegen der bürgerkriegsähnlichen Lage in Berlin","Weil Weimar die Hauptstadt war","Weil Goethe dort lebte","Weil der Kaiser es befahl"],0,"In Berlin war es zu unsicher; daher spricht man von der „Weimarer“ Republik."],
+ ["verfassung","Wer entwarf die Weimarer Reichsverfassung?",["Hugo Preuß","Friedrich Ebert","Philipp Scheidemann","Gustav Stresemann"],0,"Der liberale Staatsrechtler Hugo Preuß schrieb den Entwurf im Auftrag Eberts."],
+ ["verfassung","Für wie viele Jahre wurde der Reichspräsident gewählt?",["7 Jahre","4 Jahre","5 Jahre","Auf Lebenszeit"],0,"Direktwahl durch das Volk für 7 Jahre; der Reichstag wurde für 4 Jahre gewählt."],
+ ["verfassung","Was erlaubte Artikel 48 dem Reichspräsidenten?",["Notverordnungen ohne Parlament zu erlassen","Den Reichstag aufzulösen","Volksentscheide anzusetzen","Richter zu ernennen"],0,"Art. 48 = Notverordnungsrecht. Die Auflösung des Reichstags regelte Art. 25."],
+ ["verfassung","Welche Parteien bildeten die Weimarer Koalition?",["SPD, Zentrum, DDP","SPD, USPD, KPD","DNVP, DVP, Zentrum","NSDAP, DNVP, Stahlhelm"],0,"Sie hatten 1919 eine breite Mehrheit (329 von 423 Sitzen) und beschlossen die Verfassung."],
+ ["verfassung","Ab welchem Alter durften Männer und Frauen wählen?",["Über 20 Jahre","Über 18 Jahre","Über 25 Jahre","Über 21 Jahre"],0,"Wahlberechtigt waren Staatsbürger, Männer und Frauen über 20 Jahre."],
+ ["verfassung","Welche Folge hatte das Fehlen einer Fünf-Prozent-Hürde?",["Viele Kleinparteien zogen in den Reichstag ein","Nur zwei Parteien saßen im Reichstag","Frauen durften nicht kandidieren","Der Präsident wurde vom Reichstag gewählt"],0,"Der Reichstag sollte den Volkswillen exakt abbilden – die Regierungsbildung wurde dadurch schwieriger."],
+ ["verfassung","Welches Organ vertrat die Länder?",["Der Reichsrat","Der Reichstag","Das Reichsgericht","Die Reichsregierung"],0,"Der Reichsrat hatte ein Einspruchsrecht (Veto) bei Gesetzesbeschlüssen."],
+ ["verfassung","Wie viele der 423 Abgeordneten der Nationalversammlung waren Frauen?",["37","4","120","211"],0,"Erstmals saßen Frauen im Parlament; Marie Juchacz hielt am 19. Februar 1919 die erste Rede."],
+ ["krise","Woran zerbrach die Große Koalition unter Hermann Müller 1930?",["Am Streit über die Finanzierung der Arbeitslosenversicherung","Am Versailler Vertrag","Am Hitlerputsch","Am Preußenschlag"],0,"Sie war die letzte Regierung der Weimarer Republik mit einer Mehrheit im Parlament."],
+ ["krise","Was ist ein Präsidialkabinett?",["Eine Regierung, die nur vom Vertrauen des Reichspräsidenten abhängt","Eine Regierung mit absoluter Mehrheit im Reichstag","Eine Räteregierung","Eine Regierung der Länder"],0,"Sie regierte mit Notverordnungen nach Art. 48 und drohte mit der Auflösung des Reichstags (Art. 25)."],
+ ["krise","Was geschah beim „Preußenschlag“ am 20. Juli 1932?",["Papen setzte per Notverordnung die SPD-geführte Regierung Preußens ab","Die SA wurde verboten","Hitler wurde Reichskanzler","Der Reichstag wurde angezündet"],0,"Preußen war eine starke Stütze der Demokratie – der Preußenschlag war ein schwerer Schlag gegen sie."],
+ ["krise","Welche Reihenfolge der Reichskanzler ist richtig?",["Müller – Brüning – Papen – Schleicher – Hitler","Brüning – Müller – Schleicher – Papen – Hitler","Papen – Brüning – Schleicher – Müller – Hitler","Müller – Papen – Brüning – Hitler – Schleicher"],0,"Eselsbrücke: „Mein Bruder pflanzt schöne Hecken.“"],
+ ["krise","Warum wurde Papens Kabinett „Kabinett der Barone“ genannt?",["Wegen der vielen adligen Minister","Weil es aus Großindustriellen bestand","Weil alle Minister Generäle waren","Weil es in einem Schloss tagte"],0,"Papen, ein Anhänger der Monarchie, berief zahlreiche Adlige in sein Kabinett."],
+ ["krise","Welche Parteien waren die Gewinner der Reichstagswahl vom September 1930?",["NSDAP und KPD","SPD und Zentrum","DDP und DVP","DNVP und BVP"],0,"Die extremistischen Parteien gewannen stark, die demokratischen Parteien verloren."],
+ ["krise","Wer war Reichspräsident von 1925 bis 1934?",["Paul von Hindenburg","Friedrich Ebert","Heinrich Brüning","Kurt von Schleicher"],0,"Hindenburg wurde nach Eberts Tod 1925 gewählt."],
+ ["krise","Was war das Ziel von Kanzler Kurt von Schleicher?",["Die NSDAP spalten und eine Mehrheit mit bürgerlichen Parteien und SPD bilden","Die Monarchie wiederherstellen","Hitler sofort zum Kanzler machen","Eine Räterepublik errichten"],0,"Als seine Pläne scheiterten, trat er zurück; am 30. Januar 1933 wurde Hitler ernannt."],
+ ["nsdap","Wie viel Prozent erhielt die NSDAP bei der Reichstagswahl 1928?",["2,6 %","18,3 %","37,4 %","43,9 %"],0,"Erst die Wirtschaftskrise brachte den Durchbruch: 1930 waren es 18,3 %."],
+ ["nsdap","Bei welcher Wahl wurde die NSDAP mit 37,4 % stärkste Partei?",["Juli 1932","September 1930","November 1932","März 1933"],0,"Im November 1932 verlor sie leicht (33,1 %)."],
+ ["nsdap","Was bedeutete Hitlers „legaler Weg“ nach 1925?",["Die Macht über Wahlen statt durch einen Putsch erringen","Die Partei auflösen","Mit der SPD koalieren","Nur noch in Bayern antreten"],0,"Nach dem gescheiterten Putsch 1923 setzte Hitler auf Wahlen – bei gleichzeitigem Terror der SA."],
+ ["nsdap","Welche Wählergruppe lief laut Ian Kershaw besonders zur NSDAP über?",["Der von Abstieg bedrohte Mittelstand","Vor allem Industriearbeiter der KPD","Ausschließlich Großgrundbesitzer","Vor allem Beamte der SPD"],0,"Der Mittelstand wollte „Ruhe und Ordnung“ und tolerierte die Gewalt der NSDAP gegen Linke und Juden."],
+ ["nsdap","Welche Parole stand auf dem NSDAP-Wahlplakat „Wir bauen auf!“ (1932)?",["Arbeit, Freiheit, Brot","Frieden, Land, Brot","Einigkeit und Recht und Freiheit","Nie wieder Krieg"],0,"Das Plakat versprach einfache Lösungen für die Not der Krise."],
+ ["nsdap","Was war „Hitler über Deutschland“?",["Ein Flugzeug-Wahlkampf 1932","Ein Buch von Hitler","Ein Gesetz von 1933","Eine Zeitung der NSDAP"],0,"Hitler flog von Stadt zu Stadt und sprach an einem Tag mehrfach – moderne Propaganda."],
+ ["nsdap","Welche Funktion hatte die SA?",["Kampfverband und Terror gegen politische Gegner","Polizei der Weimarer Republik","Gewerkschaft der Arbeiter","Jugendorganisation der SPD"],0,"Die SA war außerdem ein Auffangbecken für Arbeitslose."],
+ ["machtuebertragung","Wie viele Nationalsozialisten saßen am 30. Januar 1933 im Kabinett Hitler?",["Drei","Einer","Sieben","Alle"],0,"Hitler, Frick und Göring – die Konservativen glaubten, sie könnten Hitler „einrahmen“."],
+ ["machtuebertragung","Wer drängte Hindenburg zur Ernennung Hitlers und wurde Vizekanzler?",["Franz von Papen","Heinrich Brüning","Kurt von Schleicher","Alfred Hugenberg"],0,"Papen glaubte, Hitler „zähmen“ zu können."],
+ ["machtuebertragung","Welchen Begriff verwenden Historiker heute eher für den 30. Januar 1933?",["Machtübertragung","Machtergreifung","Revolution","Staatsstreich"],0,"„Machtergreifung“ war ein Begriff der NS-Propaganda."],
+ ["machtuebertragung","Wie bewertete Sebastian Haffner den 30. Januar 1933?",["Keine Revolution, sondern ein Regierungswechsel","Als gewaltsamen Putsch","Als Sieg der Demokratie","Als Rückkehr der Monarchie"],0,"Verfassungsrechtlich verlief der Vorgang „normal und unrevolutionär“."],
+ ["machtuebertragung","Von wem stammt das Zitat „Wir kommen als Feinde! Wie der Wolf in die Schafherde einbricht, so kommen wir.“?",["Joseph Goebbels (1928)","Adolf Hitler (1933)","Franz von Papen (1932)","Hermann Göring (1930)"],0,"Goebbels schrieb das 1928 in der NS-Zeitung „Der Angriff“."],
+ ["machtuebertragung","Was zeigt die Punch-Karikatur „The Temporary Triangle“ (1933)?",["Hindenburg und Papen tragen Hitler auf ihren Schultern","Hitler trägt Hindenburg","Ebert sitzt auf einem Thron","Drei Arbeiter bauen ein Haus"],0,"Ein „Dreimännerbund auf Zeit“: Die Konservativen glauben zu führen, doch Hitler sitzt oben."],
+ ["machtuebertragung","Was bewirkte das „Ermächtigungsgesetz“ vom März 1933?",["Die Gesetzgebung ging vom Reichstag auf die Regierung über","Frauen erhielten das Wahlrecht","Der Reichspräsident wurde abgeschafft","Die KPD wurde gegründet"],0,"Damit war die Gewaltenteilung beseitigt."],
+ ["begriffe","Was sind die drei wichtigsten Aufgaben eines Parlaments?",["Gesetzgebung, Haushaltsrecht, Kontrolle der Regierung","Rechtsprechung, Polizei, Militär","Wahl des Königs, Steuern, Krieg","Verwaltung, Bildung, Kirche"],0,"Merkhilfe G-H-K."],
+ ["begriffe","Was bezeichnet „Imperialismus“?",["Streben nach weltweiter Machtausdehnung, z. B. durch Kolonien","Herrschaft eines Kaisers","Wunsch nach einem Nationalstaat","Eine Wirtschaftskrise"],0,"Zeit: ausgehendes 19. und beginnendes 20. Jahrhundert."],
+ ["begriffe","Was bedeutet „Shoa“?",["Hebräisch für „Katastrophe“","Griechisch für „vollständig verbrannt“","Deutsch für „Endlösung“","Lateinisch für „Opfer“"],0,"„Holocaust“ kommt von griech. holokaustos; deshalb wird oft der Begriff Shoa verwendet."],
+ ["begriffe","Welches Merkmal gehört NICHT zum Nationalsozialismus?",["Gewaltenteilung","Führerprinzip","Antisemitismus","Expansive Außenpolitik"],0,"Der Nationalsozialismus beseitigte die Gewaltenteilung."],
+ ["begriffe","Was bedeutete „Nationalismus“ im 19. Jahrhundert?",["Streben nach einem gemeinsamen Nationalstaat","Überhöhung der eigenen Nation über andere","Gründung von Kolonien","Herrschaft der Arbeiterräte"],0,"Heute bezeichnet der Begriff ein übersteigertes Nationalbewusstsein."],
+ ["begriffe","Welche Merkmale nennt das Buch für die Weimarer Reichsverfassung?",["Parlamentarische Demokratie, starker Reichspräsident, erstmaliges Frauenwahlrecht","Monarchie, Ständewahlrecht, Kaiser","Rätesystem, Einparteienstaat, Führerprinzip","Fünf-Prozent-Hürde, Bundesrat, Kanzlerdemokratie"],0,"Das ist der „Grundlegende Begriff“ des Kapitels."]
+];
+
+const GD = {dates:[["1918","Novemberrevolution in Deutschland"],["9. Nov. 1918","Abdankung des Kaisers und Ausrufung der Republik"],["1919","Weimarer Reichsverfassung"],["30. Jan. 1933","Ernennung Adolf Hitlers zum Reichskanzler"]],
+  terms:["weimarer","wrv","parlament","nationalsozialismus"]};
+</script>
+<script>
+/* ============ APP ============ */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const STEPS = [["read","Lesen"],["map","Mindmap"],["cards","Karteikarten"],["quiz","Quiz"],["task","Prüfungsaufgabe"]];
+const NAV = [["start","Start"],["lernpfad","Lernpfad"],["mindmap","Mindmaps"],["lernzettel","Lernzettel"],["karten","Karteikarten"],["quiz","Quiz"],["zeitstrahl","Zeitstrahl"],["biografien","Biografien"],["wahlen","Wahlen"],["methoden","Lernmethoden"]];
+const TOPIC = Object.fromEntries(TOPICS.map((t,i)=>[t.id,{...t,idx:i}]));
+const KEY = "weimar-lernapp-v1";
+const DAY = 864e5;
+const today = () => Math.floor(Date.now()/DAY);
+
+/* ---- Speicher ---- */
+let S = {done:{},quizBest:{},leit:{},checks:{},notes:{}};
+try{ const raw = localStorage.getItem(KEY); if(raw) S = Object.assign(S, JSON.parse(raw)); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function isDone(t,s){ return !!(S.done[t] && S.done[t][s]); }
+function setDone(t,s,v=true){ (S.done[t] ||= {})[s] = v; save(); }
+function topicPct(t){ return Math.round(STEPS.filter(([s])=>isDone(t,s)).length / STEPS.length * 100); }
+function totalPct(){ return Math.round(TOPICS.reduce((a,t)=>a+topicPct(t.id),0)/TOPICS.length); }
+
+/* ---- Hilfen ---- */
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const shape = (i,txt="") => `<span class="shape c${i%7}" aria-hidden="true">${txt}</span>`;
+function toast(msg){ const d=document.createElement("div"); d.className="toast"; d.textContent=msg; document.body.appendChild(d); setTimeout(()=>d.remove(),2200); }
+function head(eyebrow,title,lead,extra=""){ return `<div class="view-head"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:""}</div>${extra}</div>`; }
+function chipsTopics(active,attr,withAll=true){
+  return `<div class="chips" role="group" aria-label="Thema wählen">${withAll?`<button class="chip" data-${attr}="all" aria-pressed="${active==="all"}">Alle Themen</button>`:""}${TOPICS.map(t=>`<button class="chip" data-${attr}="${t.id}" aria-pressed="${active===t.id}">${esc(t.title)}</button>`).join("")}</div>`;
+}
+
+/* ---- Karteikarten-Daten ---- */
+const CARDS = [];
+for(const [k,[term,def]] of Object.entries(TERMS)) CARDS.push({id:"t-"+k,kind:"Begriff",front:term,back:def,topics:TOPICS.filter(t=>t.terms.includes(k)).map(t=>t.id)});
+for(const e of EVENTS) CARDS.push({id:"e-"+e[0],kind:"Datum",front:e[1],sub:"Was geschah?",back:`<b>${esc(e[2])}</b><br>${esc(e[3])}`,topics:[e[4]]});
+for(const [k,p] of Object.entries(PEOPLE)) CARDS.push({id:"p-"+k,kind:"Person",front:p.name,sub:"Wer war das?",back:`<b>${esc(p.life)} · ${esc(p.role)}</b><br>${esc(p.merk)}`,topics:[...new Set([p.topic,...TOPICS.filter(t=>t.people.includes(k)).map(t=>t.id)])]});
+const leit = id => S.leit[id] || {b:0,due:0};
+const INTERVAL = [0,1,2,4,7,14];
+const dueCards = list => list.filter(c=>leit(c.id).due<=today());
+
+/* ============ VIEWS ============ */
+const UI = {mm:"all", mmView:"map", sheet:"revolution", cardFilter:"all", cardKind:"all", tl:"all", bio:"all", step:{}, chartMode:"parteien", chartHidden:{}, chartTable:false};
+
+function viewStart(){
+  const next = nextStep();
+  const due = dueCards(CARDS).length;
+  const doneTopics = TOPICS.filter(t=>topicPct(t.id)===100).length;
+  const best = Object.values(S.quizBest); const avg = best.length? Math.round(best.reduce((a,b)=>a+b,0)/best.length):null;
+  return `
+  <section class="hero">
+    <div class="deco" aria-hidden="true"></div><div class="deco2" aria-hidden="true"></div><div class="deco3" aria-hidden="true"></div>
+    <div class="hero-left">
+      <div class="eyebrow" style="color:var(--yellow)">Kapitel 1 · Lern-App</div>
+      <h1>Weimarer Republik – die erste deutsche Demokratie</h1>
+      <p>Von der Novemberrevolution 1918 bis zur Ernennung Hitlers am 30. Januar 1933: sieben Lektionen mit Zusammenfassungen, Mindmaps, Karteikarten, Quiz und Prüfungsaufgaben mit Musterlösung.</p>
+      <div class="row" style="margin-top:18px">
+        <a class="btn red" href="#lektion-${next.t}">${totalPct()?"Weiterlernen":"Lernpfad starten"}: ${esc(TOPIC[next.t].title)} · ${STEPS.find(s=>s[0]===next.s)[1]}</a>
+        <a class="btn ghost" style="color:var(--bg);border-color:rgba(255,255,255,.3)" href="#quiz">Schnelltest</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="small muted" style="font-weight:600;letter-spacing:.06em;text-transform:uppercase">Dein Stand</div>
+      <div style="display:flex;align-items:baseline;gap:8px;margin:6px 0 8px"><span class="score-big">${totalPct()}</span><span class="muted">% des Lernpfads</span></div>
+      <div class="bar" style="margin-bottom:10px"><i style="width:${totalPct()}%"></i></div>
+      <div class="stat"><span>Lektionen abgeschlossen</span><b>${doneTopics} / ${TOPICS.length}</b></div>
+      <div class="stat"><span>Karteikarten heute fällig</span><b>${due}</b></div>
+      <div class="stat"><span>Quiz-Durchschnitt (Bestwerte)</span><b>${avg===null?"–":avg+" %"}</b></div>
+    </div>
+  </section>
+
+  <h2 class="section-title">${shape(4)}Das musst du sicher können</h2>
+  <div class="grid g2">
+    <div class="gd-box dates"><h4>GRUNDLEGENDE DATEN</h4><ul>${GD.dates.map(([d,t])=>`<li><span class="mono">${d}</span><span>${t}</span></li>`).join("")}</ul></div>
+    <div class="gd-box terms"><h4>GRUNDLEGENDE BEGRIFFE</h4><ul>${GD.terms.map(k=>`<li><span><b>${TERMS[k][0]}:</b> ${TERMS[k][1]}</span></li>`).join("")}</ul></div>
+  </div>
+
+  <h2 class="section-title">${shape(1)}Die Lektionen</h2>
+  <div class="grid g3">${TOPICS.map((t,i)=>`
+    <a class="topic-card" href="#lektion-${t.id}">
+      <div class="row" style="justify-content:space-between">${shape(i,i+1)}<span class="years">${t.years} · ${t.pages}</span></div>
+      <h3>${esc(t.title)}</h3>
+      <p class="small muted" style="font-family:var(--f-body)">${esc(t.question)}</p>
+      <div class="bar" title="${topicPct(t.id)} % erledigt"><i style="width:${topicPct(t.id)}%"></i></div>
+    </a>`).join("")}
+  </div>
+
+  <h2 class="section-title">${shape(2)}So arbeitet die App</h2>
+  <div class="grid g3">
+    ${[["Lernpfad","Jede Lektion in fünf Schritten: lesen, Mindmap, Karteikarten, Quiz, Prüfungsaufgabe.","lernpfad"],["Karteikarten mit Wiederholung","Nach dem Leitner-Prinzip: Was du weißt, kommt später wieder, was du nicht weißt, sofort.","karten"],["Lernzettel","Eine Seite pro Thema mit Daten, Begriffen, Personen und Eselsbrücken.","lernzettel"]].map(([h,p,l])=>`<a class="topic-card" href="#${l}"><h3>${h}</h3><p class="small muted" style="font-family:var(--f-body)">${p}</p></a>`).join("")}
+  </div>`;
+}
+function nextStep(){
+  for(const t of TOPICS) for(const [s] of STEPS) if(!isDone(t.id,s)) return {t:t.id,s};
+  return {t:TOPICS[0].id,s:"read"};
+}
+
+function viewPath(){
+  return head("Schritt für Schritt","Lernpfad","Arbeite die Lektionen in dieser Reihenfolge durch. Jede Lektion hat fünf Schritte; ein grüner Balken heißt: erledigt.") +
+  `<div class="path">${TOPICS.map((t,i)=>`
+    <div class="path-item">
+      ${shape(i,i+1)}
+      <div style="min-width:0">
+        <div class="small muted mono">${t.years} · ${t.pages}</div>
+        <h3 style="font-size:18px;font-weight:600">${esc(t.title)}</h3>
+        <div class="steps" aria-label="Fortschritt">${STEPS.map(([s,l])=>`<span class="dot ${isDone(t.id,s)?"done":""}" title="${l}${isDone(t.id,s)?" – erledigt":""}"></span>`).join("")}<span class="small muted" style="margin-left:6px">${topicPct(t.id)} %</span></div>
+      </div>
+      <a class="btn ${topicPct(t.id)===100?"ghost":""}" href="#lektion-${t.id}">${topicPct(t.id)===100?"Wiederholen":topicPct(t.id)?"Fortsetzen":"Starten"}</a>
+    </div>`).join("")}</div>
+  <div class="callout yellow" style="margin-top:20px"><b>Tipp:</b> Mach am Ende jeder Lektion die Prüfungsaufgabe schriftlich, bevor du die Musterlösung öffnest. Das Abrufen aus dem Gedächtnis (Active Recall) ist die wirksamste Lernmethode.</div>`;
+}
+
+/* ---- Lektion ---- */
+function viewLesson(id){
+  const t = TOPIC[id]; if(!t) return viewPath();
+  const cur = UI.step[id] || STEPS.find(([s])=>!isDone(id,s))?.[0] || "read";
+  UI.step[id] = cur;
+  const idx = STEPS.findIndex(s=>s[0]===cur);
+  let body = "";
+  if(cur==="read") body = readingHTML(t) + stepFoot(id,"Gelesen – weiter zur Mindmap");
+  if(cur==="map") body = `<p class="lead" style="margin-bottom:14px">Tippe auf einen Ast, um die Erklärung zu sehen. Versuche danach, die Mindmap aus dem Kopf auf ein Blatt zu zeichnen.</p>` + mindmapBlock(t.title+" "+t.years, t.mindmap, t.idx, false) + stepFoot(id,"Verstanden – weiter zu den Karteikarten");
+  if(cur==="cards") body = cardTrainer({topic:id,lesson:true});
+  if(cur==="quiz") body = quizRunner({kind:"mc",topic:id,lesson:true});
+  if(cur==="task") body = taskHTML(t);
+  return `<a href="#lernpfad" class="small muted" style="text-decoration:none">← Lernpfad</a>` +
+    head(`Lektion ${t.idx+1} · ${t.years}`, esc(t.title), esc(t.question)) +
+    `<div class="lesson-steps" role="tablist">${STEPS.map(([s,l],i)=>`<button data-step="${s}" data-topic="${id}" class="${isDone(id,s)?"done":""}" ${s===cur?'aria-current="step"':""}><span class="n">${isDone(id,s)?"✓":i+1}</span>${l}</button>`).join("")}</div>
+    <div class="panel" id="lessonBody">${body}</div>
+    ${idx===STEPS.length-1 && topicPct(id)===100 && t.idx<TOPICS.length-1 ? `<div class="row" style="margin-top:16px;justify-content:flex-end"><a class="btn red" href="#lektion-${TOPICS[t.idx+1].id}">Nächste Lektion: ${esc(TOPICS[t.idx+1].title)} →</a></div>`:""}`;
+}
+function stepFoot(id,label){
+  return `<div class="step-foot"><span class="small muted">Schritt abschließen, um den Fortschritt zu speichern.</span><button class="btn good" data-complete="${id}">${label}</button></div>`;
+}
+function readingHTML(t){
+  return `<div class="reading">
+    <div class="kern" style="margin-bottom:22px"><span class="tag gb" style="margin-bottom:6px">Kernaussage</span><br>${t.kern}</div>
+    ${t.reading.map(([h,p])=>`<h2>${h}</h2><div class="prose">${p.startsWith("<ul")?p:`<p>${p}</p>`}</div>`).join("")}
+    ${t.chart?`<h2>Ergebnisse der Reichstagswahlen 1919–1933 (M1)</h2>${chartBlock()}`:""}
+    ${t.compare?compareTable(t.compare):""}
+    <h2>Wichtige Daten</h2>
+    <div class="table-wrap"><table><tbody>${t.dates.map(([d,x])=>`<tr><td class="mono" style="white-space:nowrap">${d}</td><td>${x}</td></tr>`).join("")}</tbody></table></div>
+  </div>`;
+}
+function compareTable(c){
+  return `<h2>${c.title}</h2><div class="table-wrap"><table><thead><tr>${c.cols.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${c.rows.map(r=>`<tr>${r.map((x,i)=>i?`<td>${x}</td>`:`<td><b>${x}</b></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function taskHTML(t){
+  const ch = S.checks[t.id] || [];
+  return `<span class="task-op">Operator: ${t.task.op}</span>
+    <p class="q-q" style="margin:6px 0 14px">${esc(t.task.q)}</p>
+    <label for="note-${t.id}" class="small muted">Deine Antwort (wird auf diesem Gerät gespeichert)</label>
+    <textarea id="note-${t.id}" data-note="${t.id}" placeholder="Schreibe zuerst selbst – mindestens 5 Sätze. Nutze die Fachbegriffe der Lektion.">${esc(S.notes[t.id]||"")}</textarea>
+    <h3 style="font-size:16px;margin:18px 0 4px">Selbstcheck: Hast du an alles gedacht?</h3>
+    ${t.task.check.map((c,i)=>`<label class="check"><input type="checkbox" data-check="${t.id}" data-i="${i}" ${ch[i]?"checked":""}>${esc(c)}</label>`).join("")}
+    <details class="sol" style="margin-top:14px"><summary>Musterlösung anzeigen</summary><div class="prose" style="margin-top:10px">${t.task.sol}</div></details>
+    ${stepFoot(t.id,"Aufgabe erledigt – Lektion abschließen")}`;
+}
+
+/* ---- Mindmap ---- */
+function wrapText(str,max){
+  const words = str.split(" "); const lines=[]; let cur="";
+  for(const w of words){ if((cur+" "+w).trim().length>max && cur){lines.push(cur);cur=w;} else cur=(cur+" "+w).trim(); }
+  if(cur) lines.push(cur); return lines;
+}
+const BCOL = ["var(--red)","var(--blue)","var(--yellow)","var(--ink)","var(--red)","var(--blue)","var(--yellow)"];
+const BTXT = ["#fff","#fff","#2b1f00","var(--surface)","#fff","#fff","#2b1f00"];
+function mindmapSVG(center, branches, overview){
+  const W=1080, cx=W/2, leafH=46, inGap=8, grpGap=24;
+  const n=branches.length, nr=Math.ceil(n/2);
+  const sides=[branches.slice(0,nr).map((b,i)=>({...b,ci:i})), branches.slice(nr).map((b,i)=>({...b,ci:i+nr}))];
+  const blockH = b => Math.max(1,b.kids.length)*leafH + (Math.max(1,b.kids.length)-1)*inGap;
+  const sideH = s => s.reduce((a,b)=>a+blockH(b),0) + (s.length-1)*grpGap;
+  const H = Math.max(sideH(sides[0]), sideH(sides[1]), 140) + 60;
+  const cy = H/2;
+  let links="", nodes="";
+  const rootLines = wrapText(center, 18);
+  const rH = 30 + rootLines.length*20;
+  sides.forEach((side,si)=>{
+    const dir = si===0?1:-1;
+    let y = (H - sideH(side))/2;
+    side.forEach(b=>{
+      const bh = blockH(b), by = y + bh/2;
+      const bx = cx + dir*230, lx = cx + dir*425;
+      const col = BCOL[b.ci%7], tcol = BTXT[b.ci%7];
+      links += `<path d="M${cx+dir*100},${cy} C${cx+dir*170},${cy} ${bx-dir*150},${by} ${bx-dir*85},${by}" fill="none" stroke="${col}" stroke-width="3"/>`;
+      const bl = wrapText(b.label, 20);
+      nodes += `<g class="mm-node" tabindex="0" role="button" data-mm-branch="${b.ci}" aria-label="${esc(b.label)}"><rect x="${bx-85}" y="${by-21}" width="170" height="42" rx="${b.ci%2?0:21}" fill="${col}"/>${bl.map((l,i)=>`<text x="${bx}" y="${by+5+(i-(bl.length-1)/2)*16}" text-anchor="middle" font-family="Jost, sans-serif" font-weight="600" font-size="${bl.length>1?13:15}" fill="${tcol}">${esc(l)}</text>`).join("")}</g>`;
+      let ly = y;
+      b.kids.forEach((k,ki)=>{
+        const kc = ly + leafH/2;
+        links += `<path d="M${bx+dir*85},${by} C${bx+dir*120},${by} ${lx-dir*140},${kc} ${lx-dir*100},${kc}" fill="none" stroke="${col}" stroke-width="1.6"/>`;
+        const ll = wrapText(k[0], 25);
+        nodes += `<g class="mm-node" tabindex="0" role="button" data-mm="${b.ci}-${ki}" aria-label="${esc(k[0])}"><rect x="${lx-100}" y="${kc-19}" width="200" height="38" rx="4" fill="var(--surface)" stroke="${col}" stroke-width="1.5"/>${ll.slice(0,2).map((l,i)=>`<text x="${lx}" y="${kc+4.5+(i-(Math.min(2,ll.length)-1)/2)*15}" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" fill="var(--ink)">${esc(l)}</text>`).join("")}</g>`;
+        ly += leafH + inGap;
+      });
+      y += bh + grpGap;
+    });
+  });
+  nodes += `<g><rect x="${cx-100}" y="${cy-rH/2}" width="200" height="${rH}" rx="8" fill="var(--ink)"/>${rootLines.map((l,i)=>`<text x="${cx}" y="${cy+6+(i-(rootLines.length-1)/2)*20}" text-anchor="middle" font-family="Jost, sans-serif" font-weight="700" font-size="17" fill="var(--surface)">${esc(l)}</text>`).join("")}</g>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mindmap ${esc(center)}">${links}${nodes}</svg>`;
+}
+let MM_CUR = null;
+function mindmapBlock(center, branches, ci, overview){
+  MM_CUR = {branches, overview};
+  const outline = `<ul class="outline">${branches.map((b,i)=>`<li><b>${shape(i)}${esc(b.label)}</b><ul>${b.kids.map(k=>`<li><b>${esc(k[0])}</b>${k[1]?`: ${esc(k[1])}`:""}</li>`).join("")}</ul></li>`).join("")}</ul>`;
+  return `<div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="chips" role="group" aria-label="Ansicht"><button class="chip" data-mmview="map" aria-pressed="${UI.mmView==="map"}">Mindmap</button><button class="chip" data-mmview="outline" aria-pressed="${UI.mmView==="outline"}">Gliederung</button></div><span class="small muted">${UI.mmView==="map"?"Am Handy seitlich wischen":"Alle Erklärungen auf einen Blick"}</span></div>
+  ${UI.mmView==="map"?`<div class="mm-scroll">${mindmapSVG(center,branches,overview)}</div><div class="mm-detail callout" id="mmDetail">${overview?"Tippe auf ein Thema, um seine eigene Mindmap zu öffnen.":"Tippe auf einen Ast oder Begriff, um die Erklärung zu sehen."}</div>`:outline}`;
+}
+function viewMindmap(){
+  let block;
+  if(UI.mm==="all"){
+    block = mindmapBlock("Weimarer Republik 1918–1933", TOPICS.map(t=>({label:t.title,kids:t.mindmap.map(b=>[b.label,b.kids.map(k=>k[0]).join(", ")]) })), 0, true);
+  } else { const t=TOPIC[UI.mm]; block = mindmapBlock(t.title+" "+t.years, t.mindmap, t.idx, false); }
+  return head("Visuell lernen","Mindmaps","Die Gesamtkarte zeigt alle Themen. Wähle ein Thema, um dessen Mindmap mit Erklärungen zu sehen.") +
+    `<div style="margin-bottom:14px">${chipsTopics(UI.mm,"mmtopic").replace("Alle Themen","Gesamtüberblick")}</div>${block}`;
+}
+
+/* ---- Lernzettel ---- */
+function sheetHTML(t){
+  return `<article class="sheet">
+    <div class="row" style="justify-content:space-between"><h2>${shape(t.idx,t.idx+1)}${esc(t.title)}</h2><span class="mono small muted">${t.years} · ${t.pages}</span></div>
+    <div><h3>Leitfrage</h3><p style="font-family:var(--f-body);font-size:16px">${esc(t.question)}</p></div>
+    <div class="kern">${t.kern}</div>
+    <div class="cols">
+      <div><h3>Daten</h3><dl class="dl">${t.dates.map(([d,x])=>`<dt>${d}</dt><dd>${x}</dd>`).join("")}</dl></div>
+      <div><h3>Begriffe</h3><ul>${t.terms.map(k=>`<li><b>${TERMS[k][0]}</b>: ${TERMS[k][1]}</li>`).join("")}</ul></div>
+    </div>
+    <div class="cols">
+      ${t.people.length?`<div><h3>Personen</h3><ul>${t.people.map(k=>`<li><b>${PEOPLE[k].name}</b> (${PEOPLE[k].life}): ${PEOPLE[k].role}</li>`).join("")}</ul></div>`:""}
+      <div><h3>Merksätze & Eselsbrücken</h3><ul>${t.merk.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></div>
+    </div>
+    <div><h3>Zusammenfassung in Stichpunkten</h3><ul>${t.mindmap.map(b=>`<li><b>${esc(b.label)}:</b> ${b.kids.map(k=>esc(k[0])).join(" · ")}</li>`).join("")}</ul></div>
+    <div><h3>Typische Prüfungsaufgabe</h3><p style="font-family:var(--f-body)"><span class="task-op">${t.task.op}:</span> ${esc(t.task.q)}</p></div>
+  </article>`;
+}
+function viewSheets(){
+  const list = UI.sheet==="all" ? TOPICS : [TOPIC[UI.sheet]];
+  return head("Kompakt wiederholen","Lernzettel","Jedes Thema auf einer Seite. Lies den Zettel, decke ihn ab und erkläre ihn laut – das ist die beste Kontrolle.") +
+    `<div style="margin-bottom:16px">${chipsTopics(UI.sheet,"sheet").replace("Alle Themen","Alle Zettel")}</div><div class="grid">${list.map(sheetHTML).join("")}</div>`;
+}
+
+/* ---- Karteikarten (Leitner) ---- */
+let CT = null;
+function cardPool(topic,kind){ return CARDS.filter(c=>(topic==="all"||c.topics.includes(topic)) && (kind==="all"||c.kind===kind)); }
+function startCards(opts){
+  const pool = cardPool(opts.topic, opts.kind||"all");
+  const due = opts.lesson ? shuffle(pool) : shuffle(dueCards(pool)).sort((a,b)=>leit(a.id).b-leit(b.id).b);
+  CT = {...opts, queue: due.length?due:[], total: due.length, known:0, again:0, flipped:false, free: !due.length};
+}
+function cardTrainer(opts){
+  if(!CT || CT.topic!==opts.topic || !!CT.lesson!==!!opts.lesson || (!opts.lesson && CT.kind!==UI.cardKind)) startCards({...opts, kind:opts.lesson?"all":UI.cardKind});
+  const pool = cardPool(opts.topic, CT.kind||"all");
+  const boxes=[0,0,0,0,0,0]; pool.forEach(c=>boxes[Math.min(5,leit(c.id).b)]++);
+  const boxRow = `<div class="leitner" aria-label="Leitner-Fächer">${boxes.map((n,i)=>`<span>${i===0?"Neu":"Fach "+i}: <b>${n}</b></span>`).join("")}</div>`;
+  if(!CT.queue.length){
+    const fin = CT.total>0;
+    return `${boxRow}<div class="panel" style="text-align:center;max-width:620px;margin:0 auto">
+      <h3 style="font-size:20px">${fin?"Runde geschafft!":"Heute ist nichts fällig."}</h3>
+      <p class="muted" style="margin:8px 0 16px">${fin?`Gewusst: ${CT.known} · Wiederholt: ${CT.again}`:"Alle Karten dieser Auswahl sind erst später wieder dran. Du kannst trotzdem frei üben."}</p>
+      <div class="row" style="justify-content:center"><button class="btn" data-cards="free">Alle ${pool.length} Karten üben</button>${opts.lesson?`<button class="btn good" data-complete="${opts.topic}">Karteikarten erledigt – weiter zum Quiz</button>`:""}</div></div>`;
+  }
+  const c = CT.queue[0];
+  return `${boxRow}
+  <div class="q-progress" style="max-width:620px;margin:0 auto 8px"><span>${CT.free?"Freies Üben":"Fällige Karten"} · noch ${CT.queue.length}</span><span>Gewusst ${CT.known} · Nochmal ${CT.again}</span></div>
+  <div class="card-stage">
+    <button class="flash ${CT.flipped?"flipped":""}" data-cards="flip" aria-label="Karte umdrehen">
+      <div class="face"><span class="corner tag">${c.kind}</span>${c.sub?`<span class="muted small">${c.sub}</span>`:""}<span class="big">${esc(c.front)}</span><span class="hint">Tippen zum Umdrehen</span></div>
+      <div class="face back"><span class="corner tag">${c.kind}</span><span class="small muted">${esc(c.front)}</span><div class="txt">${c.kind==="Begriff"?esc(c.back):c.back}</div></div>
+    </button>
+  </div>
+  <div class="row" style="justify-content:center;margin-top:14px">
+    ${CT.flipped?`<button class="btn ghost" data-cards="again">Nochmal</button><button class="btn good" data-cards="known">Gewusst</button>`:`<button class="btn" data-cards="flip">Antwort zeigen</button>`}
+  </div>
+  ${opts.lesson?`<div class="step-foot"><span class="small muted">Du kannst die Runde auch abkürzen.</span><button class="btn ghost" data-complete="${opts.topic}">Karteikarten erledigt</button></div>`:""}`;
+}
+function viewCards(){
+  return head("Wiederholen mit System","Karteikarten","Leitner-System: Gewusste Karten wandern ein Fach weiter und kommen erst nach 1, 2, 4, 7 bzw. 14 Tagen wieder. Nicht gewusste Karten kommen zurück in Fach 1.") +
+  `<div style="display:grid;gap:10px;margin-bottom:16px">${chipsTopics(UI.cardFilter,"cardtopic")}
+   <div class="chips" role="group" aria-label="Kartenart">${["all","Begriff","Datum","Person"].map(k=>`<button class="chip" data-cardkind="${k}" aria-pressed="${UI.cardKind===k}">${k==="all"?"Alle Arten":k==="Begriff"?"Begriffe":k==="Datum"?"Daten":"Personen"}</button>`).join("")}</div></div>
+   <div id="cardArea">${cardTrainer({topic:UI.cardFilter})}</div>`;
+}
+
+/* ---- Quiz ---- */
+let QZ = null;
+function mcItems(topic,n){
+  const qs = shuffle(QUESTIONS.filter(q=>topic==="all"||q[0]===topic)).slice(0,n);
+  return qs.map(q=>{ const opts = shuffle(q[2].map((a,i)=>({a,ok:i===q[3]}))); return {q:q[1],opts:opts.map(o=>o.a),c:opts.findIndex(o=>o.ok),e:q[4],topic:q[0]}; });
+}
+function termItems(n){
+  const keys = shuffle(Object.keys(TERMS)).slice(0,n);
+  return keys.map(k=>{ const wrong = shuffle(Object.keys(TERMS).filter(x=>x!==k)).slice(0,3); const opts = shuffle([k,...wrong]);
+    return {q:`Welcher Begriff passt? „${TERMS[k][1]}“`,opts:opts.map(o=>TERMS[o][0]),c:opts.indexOf(k),e:`${TERMS[k][0]}: ${TERMS[k][1]}`}; });
+}
+function personItems(n){
+  const keys = shuffle(Object.keys(PEOPLE)).slice(0,n);
+  return keys.map(k=>{ const p=PEOPLE[k]; const facts=shuffle(p.facts).slice(0,3); const wrong=shuffle(Object.keys(PEOPLE).filter(x=>x!==k)).slice(0,3); const opts=shuffle([k,...wrong]);
+    return {q:`Wer bin ich?<ul class="prose" style="font-size:15.5px;font-weight:400;margin-top:8px">${facts.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`,html:true,opts:opts.map(o=>PEOPLE[o].name),c:opts.indexOf(k),e:`${p.name} (${p.life}), ${p.role}. ${p.merk}`}; });
+}
+function newQuiz(kind,topic,lesson){
+  let items;
+  if(kind==="mc") items = mcItems(topic, lesson?12:10);
+  if(kind==="terms") items = termItems(10);
+  if(kind==="people") items = personItems(8);
+  if(kind==="order"){ const ev = shuffle(EVENTS.filter((e,i,a)=>a.findIndex(x=>x[1]===e[1])===i)).slice(0,6); QZ={kind,topic,lesson,ev,picked:[],checked:false,round:(QZ&&QZ.kind==="order"?QZ.round:0)+1}; return; }
+  QZ = {kind,topic,lesson,items,i:0,ans:[],done:false};
+}
+function quizRunner(opts){
+  if(!QZ || QZ.kind!==opts.kind || QZ.topic!==opts.topic || !!QZ.lesson!==!!opts.lesson) newQuiz(opts.kind,opts.topic,opts.lesson);
+  if(QZ.kind==="order") return orderHTML();
+  if(QZ.done) return quizResult();
+  const it = QZ.items[QZ.i], a = QZ.ans[QZ.i];
+  return `<div class="q-progress"><span>Frage ${QZ.i+1} von ${QZ.items.length}</span><span>${QZ.ans.filter((x,i)=>x===QZ.items[i].c).length} richtig</span></div>
+   <div class="bar" style="margin-bottom:16px"><i style="width:${(QZ.i)/QZ.items.length*100}%"></i></div>
+   <div class="q-q">${it.html?it.q:esc(it.q)}</div>
+   <div class="q-opts">${it.opts.map((o,i)=>`<button class="q-opt ${a!==undefined?(i===it.c?"right":i===a?"wrong":""):""}" data-ans="${i}" ${a!==undefined?"disabled":""}><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+   ${a!==undefined?`<div class="q-expl callout ${a===it.c?"":"red"}"><b>${a===it.c?"Richtig.":"Leider falsch."}</b> ${esc(it.e)}</div>
+   <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-quiz="next">${QZ.i+1<QZ.items.length?"Nächste Frage":"Auswertung"}</button></div>`:""}`;
+}
+function quizResult(){
+  const n = QZ.items.length, r = QZ.ans.filter((x,i)=>x===QZ.items[i].c).length, pct = Math.round(r/n*100);
+  const pass = pct>=70;
+  if(QZ.kind==="mc" && QZ.topic!=="all"){ S.quizBest[QZ.topic] = Math.max(S.quizBest[QZ.topic]||0,pct); save(); }
+  if(QZ.lesson && pass && !isDone(QZ.topic,"quiz")) setDone(QZ.topic,"quiz");
+  const wrong = QZ.items.map((it,i)=>({it,a:QZ.ans[i]})).filter(x=>x.a!==x.it.c);
+  return `<div style="text-align:center;padding:8px 0 18px"><div class="score-big" style="color:${pass?"var(--good)":"var(--red)"}">${pct} %</div>
+    <p class="muted" style="margin-top:6px">${r} von ${n} richtig · ${pass?"Bestanden (ab 70 %).":"Noch nicht bestanden – ab 70 % gilt der Schritt als erledigt."}</p></div>
+    ${wrong.length?`<h3 style="font-size:16px;margin-bottom:8px">Das solltest du dir nochmal ansehen</h3><div class="grid">${wrong.map(({it})=>`<div class="callout red"><b>${it.html?"Wer bin ich?":esc(it.q)}</b><br>Richtig: ${esc(it.opts[it.c])}. <span class="muted">${esc(it.e)}</span></div>`).join("")}</div>`:`<div class="callout"><b>Alles richtig!</b> Wiederhole das Thema in ein paar Tagen, damit es im Langzeitgedächtnis bleibt.</div>`}
+    <div class="row" style="justify-content:center;margin-top:18px"><button class="btn ghost" data-quiz="again">Neue Runde</button>${QZ.lesson&&pass?`<button class="btn good" data-gostep="task" data-topic="${QZ.topic}">Weiter zur Prüfungsaufgabe</button>`:""}${!QZ.lesson?`<button class="btn" data-quiz="menu">Anderes Quiz</button>`:""}</div>`;
+}
+function orderHTML(){
+  const sorted = [...QZ.ev].sort((a,b)=>a[0]<b[0]?-1:1);
+  return `<div class="q-q">Bringe die Ereignisse in die richtige zeitliche Reihenfolge.</div>
+  <p class="muted small" style="margin-top:4px">Tippe die Ereignisse nacheinander an – das früheste zuerst. Nochmal antippen nimmt die Auswahl zurück.</p>
+  <div class="order-list">${QZ.ev.map((e,i)=>{ const p = QZ.picked.indexOf(i); let cls = p>=0?"picked":"";
+    if(QZ.checked){ cls += sorted[p]===e?" right":" wrong"; }
+    return `<button class="order-item ${cls}" data-order="${i}" ${QZ.checked?"disabled":""}><span class="pos">${p>=0?p+1:""}</span><span><b>${esc(e[2])}</b>${QZ.checked?` <span class="mono small muted">(${e[1]})</span>`:""}</span></button>`; }).join("")}</div>
+  ${QZ.checked?`<div class="callout" style="margin-top:14px"><b>Richtige Reihenfolge:</b><ol style="margin:6px 0 0;padding-left:20px">${sorted.map(e=>`<li><span class="mono small">${e[1]}</span> – ${esc(e[2])}</li>`).join("")}</ol></div>`:""}
+  <div class="row" style="justify-content:flex-end;margin-top:14px">${QZ.checked?`<button class="btn ghost" data-quiz="menu">Anderes Quiz</button><button class="btn" data-quiz="again">Neue Runde</button>`:`<button class="btn ghost" data-quiz="reset">Zurücksetzen</button><button class="btn" data-quiz="check" ${QZ.picked.length<QZ.ev.length?"disabled":""}>Prüfen</button>`}</div>`;
+}
+let QUIZ_MENU = true;
+function viewQuiz(){
+  if(QUIZ_MENU){
+    const modes = [["mc","all","Gemischtes Quiz","10 Fragen aus allen Themen mit Erklärung."],["order","all","Zeitstrahl ordnen","Sechs Ereignisse in die richtige Reihenfolge bringen."],["people","all","Wer bin ich?","Erkenne Personen an ihren Lebensdaten und Taten."],["terms","all","Begriffe zuordnen","Definition lesen, passenden Fachbegriff wählen."]];
+    return head("Wissen prüfen","Quiz","Wähle eine Quizart oder ein Thema. Falsche Antworten werden erklärt, damit du direkt daraus lernst.") +
+     `<div class="grid g2" style="margin-bottom:24px">${modes.map(([k,t,h,p],i)=>`<button class="mode-card" data-startquiz="${k}" data-topic="${t}"><div class="row">${shape(i)}<h3>${h}</h3></div><span class="muted small" style="font-family:var(--f-body)">${p}</span></button>`).join("")}</div>
+     <h2 class="section-title" style="margin-top:0">${shape(1)}Quiz nach Thema</h2>
+     <div class="grid g3">${TOPICS.map(t=>`<button class="mode-card" data-startquiz="mc" data-topic="${t.id}"><h3>${esc(t.title)}</h3><span class="small muted">${QUESTIONS.filter(q=>q[0]===t.id).length} Fragen · Bestwert: ${S.quizBest[t.id]!=null?S.quizBest[t.id]+" %":"–"}</span></button>`).join("")}</div>`;
+  }
+  const title = {mc:QZ.topic==="all"?"Gemischtes Quiz":TOPIC[QZ.topic].title,order:"Zeitstrahl ordnen",people:"Wer bin ich?",terms:"Begriffe zuordnen"}[QZ.kind];
+  return `<button class="small muted" style="border:0;background:none;padding:0" data-quiz="menu">← Alle Quizarten</button>${head("Quiz",esc(title),"")}<div class="panel" style="max-width:760px">${quizRunner({kind:QZ.kind,topic:QZ.topic})}</div>`;
+}
+
+/* ---- Zeitstrahl ---- */
+function viewTimeline(){
+  const ev = EVENTS.filter(e=>UI.tl==="all"||e[4]===UI.tl);
+  const years = [...new Set(ev.map(e=>e[0].slice(0,4)))];
+  return head("Chronologie","Zeitstrahl 1918–1933","Orange markiert die Grundlegenden Daten, die du auswendig können musst.") +
+   `<div style="margin-bottom:16px">${chipsTopics(UI.tl,"tl")}</div>
+   <div class="tl">${years.map(y=>`<div class="tl-year mono">${y}</div>${ev.filter(e=>e[0].startsWith(y)).map(e=>`<div class="tl-ev ${e[5]?"gd":""}"><div class="d">${e[1]} · ${esc(TOPIC[e[4]].title)}${e[5]?' · <span class="tag gd">Grundlegendes Datum</span>':""}</div><h4>${esc(e[2])}</h4><p>${esc(e[3])}</p></div>`).join("")}`).join("")}</div>`;
+}
+
+/* ---- Biografien ---- */
+function viewBios(){
+  const keys = Object.keys(PEOPLE).filter(k=>UI.bio==="all"||PEOPLE[k].topic===UI.bio||TOPIC[UI.bio].people.includes(k));
+  return head("Wer war wer?","Biografien","Steckbriefe der wichtigsten Personen. Tippe auf eine Person für alle Fakten und den Merksatz.") +
+  `<div style="margin-bottom:16px">${chipsTopics(UI.bio,"bio")}</div>
+  <div class="grid g2">${keys.map(k=>{const p=PEOPLE[k]; const ini=p.name.split(" ").filter(w=>/^[A-ZÄÖÜ]/.test(w)).map(w=>w[0]).slice(-2).join("");
+   return `<details class="bio"><summary class="bio-head" style="list-style:none;cursor:pointer"><span class="mono-av" style="background:${p.col}">${ini}</span><span style="min-width:0"><h3>${esc(p.name)}</h3><span class="mono small muted">${p.life}</span><br><span class="small">${esc(p.role)}</span></span></summary>
+   <div class="bio-body"><ul>${p.facts.map(f=>`<li>${esc(f)}</li>`).join("")}</ul><div class="callout yellow"><b>Merksatz:</b> ${esc(p.merk)}</div><a class="small" href="#lektion-${p.topic}">Zur Lektion: ${esc(TOPIC[p.topic].title)}</a></div></details>`}).join("")}</div>`;
+}
+
+/* ---- Wahlen ---- */
+function chartBlock(){
+  const lager = UI.chartMode==="lager";
+  const series = lager ? [
+    {k:"Weimarer Koalition (SPD, Zentrum, DDP)",c:"var(--s1)",v:ELECTIONS.map((_,i)=>+(PARTIES[0].v[i]+PARTIES[2].v[i]+DDP[i]).toFixed(1))},
+    {k:"Republikfeinde (NSDAP, KPD, DNVP)",c:"var(--s2)",v:ELECTIONS.map((_,i)=>+((PARTIES[1].v[i]||0)+(PARTIES[4].v[i]||0)+PARTIES[3].v[i]).toFixed(1))}
+  ] : PARTIES.filter(p=>!UI.chartHidden[p.k]);
+  const W=720,H=330,L=40,R=lager?112:84,T=14,B=34, ymax = lager?80:50;
+  const x = i => L + i*(W-L-R)/(ELECTIONS.length-1), y = v => T + (1-v/ymax)*(H-T-B);
+  let g = "";
+  for(let v=0; v<=ymax; v+=10) g += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)" stroke-width="1"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace">${v}</text>`;
+  if(lager) g += `<line x1="${L}" x2="${W-R}" y1="${y(50)}" y2="${y(50)}" stroke="var(--ink)" stroke-dasharray="4 4" stroke-width="1.2"/><text x="${L+6}" y="${y(50)-6}" font-size="11.5" fill="var(--ink)" font-family="Jost, sans-serif">50 % = Mehrheit</text>`;
+  ELECTIONS.forEach((e,i)=>{ g += `<text x="${x(i)}" y="${H-12}" text-anchor="middle" font-size="11" fill="var(--ink-2)" font-family="Jost, sans-serif">${e.replace(". ",". ")}</text>`; });
+  let lines="", dots="";
+  series.forEach(s=>{
+    let d="", pen=false;
+    s.v.forEach((v,i)=>{ if(v==null){pen=false;return;} d += (pen?"L":"M")+x(i).toFixed(1)+","+y(v).toFixed(1)+" "; pen=true; });
+    lines += `<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s.v.forEach((v,i)=>{ if(v!=null) dots += `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${s.c}" stroke="var(--surface)" stroke-width="2"/>`; });
+  });
+  // Direktbeschriftung am Ende, Kollisionen auflösen
+  const ends = series.map(s=>({k:lager?s.k.split(" (")[0]:s.k,v:s.v[s.v.length-1],c:s.c,yy:y(s.v[s.v.length-1])})).sort((a,b)=>a.yy-b.yy);
+  for(let i=1;i<ends.length;i++) if(ends[i].yy-ends[i-1].yy<14) ends[i].yy=ends[i-1].yy+14;
+  const labels = ends.map(e=>`<text x="${W-R+8}" y="${e.yy+4}" font-size="11.5" fill="var(--ink)" font-family="Jost, sans-serif"><tspan font-weight="600">${lager?(e.k.startsWith("Weimarer")?"Weimarer K.":"Feinde"):e.k}</tspan> ${String(e.v).replace(".",",")}</text>`).join("");
+  const hits = ELECTIONS.map((e,i)=>`<rect x="${x(i)-(W-L-R)/(ELECTIONS.length-1)/2}" y="${T}" width="${(W-L-R)/(ELECTIONS.length-1)}" height="${H-T-B}" fill="transparent" data-hit="${i}"/>`).join("");
+  const legend = lager ? series.map(s=>`<span style="display:flex;align-items:center;gap:6px"><i style="background:${s.c};width:14px;height:3px;border-radius:2px;display:inline-block"></i>${s.k}</span>`).join("")
+    : PARTIES.map(p=>`<button data-party="${p.k}" aria-pressed="${!UI.chartHidden[p.k]}"><i style="background:${p.c}"></i>${p.k}</button>`).join("");
+  const all = lager?series:PARTIES;
+  const table = `<div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>Wahl</th>${all.map(s=>`<th class="num">${lager?s.k.split(" (")[0]:s.k}</th>`).join("")}</tr></thead><tbody>${ELECTIONS.map((e,i)=>`<tr><td>${e}</td>${all.map(s=>`<td class="num">${s.v[i]==null?"–":String(s.v[i]).replace(".",",")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return `<div class="chart-box" id="chartBox">
+    <div class="row" style="justify-content:space-between;margin-bottom:6px">
+      <div class="chips" role="group" aria-label="Darstellung"><button class="chip" data-chartmode="parteien" aria-pressed="${!lager}">Parteien</button><button class="chip" data-chartmode="lager" aria-pressed="${lager}">Lager</button></div>
+      <button class="chip" data-charttable aria-pressed="${UI.chartTable}">Tabelle</button>
+    </div>
+    <div class="small muted">Stimmanteile bei den Reichstagswahlen in Prozent${lager?" – Summe der Parteien je Lager":" – Parteien in der Legende ein- und ausblenden"}</div>
+    <div class="legend">${legend}</div>
+    <div style="position:relative;overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" style="min-width:560px" role="img" aria-label="Liniendiagramm Reichstagswahlen 1919 bis 1933">${g}${lines}${dots}${labels}<line id="xhair" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--ink-2)" stroke-width="1" opacity="0"/>${hits}</svg><div class="tip" id="tip" hidden></div></div>
+    ${UI.chartTable?table:""}
+    <p class="small muted" style="margin-top:8px">Quelle: Schaubild „Ergebnisse der Reichstagswahlen 1919 bis 1933“ (M1, S. 36). NSDAP 1924: Wahlbündnis der Völkischen. ${lager?"Ab Juli 1932 hatten die Republikfeinde zusammen eine Mehrheit – eine „negative Mehrheit“, die jede Regierung blockieren konnte.":""}</p>
+  </div>`;
+}
+function viewElections(){
+  return head("Schaubild auswerten","Reichstagswahlen 1919–1933","Wie die demokratischen Parteien ihre Mehrheit verloren und die NSDAP zur stärksten Partei wurde.") + chartBlock() +
+  `<div class="grid g2" style="margin-top:16px">
+    <div class="panel"><h3 style="font-size:17px;margin-bottom:8px">Was du ablesen solltest</h3><ul class="prose" style="font-size:15.5px;padding-left:18px;margin:0">
+      <li>Die <b>Weimarer Koalition</b> verlor schon 1920 ihre Mehrheit (von 76 % auf rund 44 %).</li>
+      <li>Die <b>NSDAP</b> stieg von 2,6 % (1928) auf 18,3 % (1930) und 37,4 % (Juli 1932).</li>
+      <li>Die <b>KPD</b> wuchs in der Krise ebenfalls, bis auf 16,9 % (Nov. 1932).</li>
+      <li>Zentrum und SPD blieben relativ stabil, die liberalen Parteien (DDP) brachen fast völlig ein.</li>
+      <li>Ab Juli 1932 hatten NSDAP, KPD und DNVP gemeinsam über 50 %: keine demokratische Mehrheit mehr möglich.</li></ul></div>
+    <div class="panel"><h3 style="font-size:17px;margin-bottom:8px">So wertest du ein Schaubild aus</h3><ol class="prose" style="font-size:15.5px;padding-left:20px;margin:0">
+      <li><b>Beschreiben</b>: Thema, Zeitraum, Einheit (Prozent), Quelle.</li>
+      <li><b>Auffälligkeiten</b>: größte Gewinne und Verluste, Wendepunkte (1930!).</li>
+      <li><b>Erklären</b>: Ursachen nennen (Weltwirtschaftskrise, Präsidialkabinette).</li>
+      <li><b>Deuten</b>: Was bedeutet das für die Demokratie? (negative Mehrheit)</li></ol></div>
+  </div>`;
+}
+
+/* ---- Lernmethoden ---- */
+function viewMethods(){
+  const methods = [
+    ["Active Recall (aktives Abrufen)","Nicht nur lesen, sondern dich selbst abfragen: Buch zu, Antwort aufschreiben, dann vergleichen. In der App: Quiz, Karteikarten, Prüfungsaufgaben."],
+    ["Spaced Repetition (verteiltes Wiederholen)","Lieber an 4 Tagen je 20 Minuten als an einem Abend 80 Minuten. Die Karteikarten planen die Abstände (1, 2, 4, 7, 14 Tage) für dich."],
+    ["Feynman-Methode","Erkläre ein Thema so, als würdest du es einem Zehnjährigen erklären. Wo du stockst, ist deine Lücke – genau dort nachlesen."],
+    ["Mindmapping","Wissen als Netz statt als Liste: Ursachen, Personen und Folgen hängen zusammen. Zeichne die Mindmap danach aus dem Kopf nach."],
+    ["Mischen (Interleaving)","Themen abwechseln statt blockweise lernen. Das gemischte Quiz zwingt dich, Wissen sicher zuzuordnen."],
+    ["Warum-Fragen (Elaboration)","Frage bei jedem Fakt: Warum? Mit welcher Folge? Beispiel: Warum tagte die Nationalversammlung in Weimar? – Weil Berlin zu unsicher war."]
+  ];
+  const plan = [["Tag 1","Lektion 1 + 2 (Revolution, Bayern)","Lesen, Mindmap, Karteikarten"],["Tag 2","Lektion 3 (Verfassung)","Lesen, Mindmap; Karten von Tag 1 wiederholen"],["Tag 3","Lektion 4 (Krise)","Schaubild Wahlen auswerten; Quiz Lektion 1–3"],["Tag 4","Lektion 5 + 6 (NSDAP, 30. Januar)","Lesen, Mindmap, Karteikarten"],["Tag 5","Lektion 7 (Begriffe)","Alle Lernzettel abdecken und laut erklären"],["Tag 6","Prüfungsaufgaben schreiben","2–3 Aufgaben mit Musterlösung vergleichen"],["Tag 7","Generalprobe","Gemischtes Quiz, Zeitstrahl ordnen, fällige Karten"]];
+  const ops = [["I – Wiedergeben","Nennen","Informationen ohne Erklärung aufzählen","Nenne die Kennzeichen des Nationalsozialismus."],["I","Beschreiben / Darstellen","Sachverhalt mit eigenen Worten geordnet wiedergeben","Beschreibe die Funktionsweise eines Präsidialkabinetts."],["II – Erklären","Erklären / Erläutern","Ursachen und Zusammenhänge begründet darlegen","Erkläre Unterschiede zwischen Räte- und parlamentarischer Republik."],["II","Analysieren / Untersuchen / Erschließen","Material (Quelle, Karikatur, Schaubild) gezielt auswerten","Erschließe die Karikatur M4."],["II","Vergleichen","Gemeinsamkeiten und Unterschiede herausarbeiten","Vergleiche die Sicht von Graf und Hofmiller."],["III – Urteilen","Beurteilen","Sachverhalt mit Kriterien prüfen, Urteil begründen","Beurteile die Stellung des Reichspräsidenten."],["III","Bewerten / Stellung nehmen","Eigenes Werturteil mit Argumenten und Gegenargumenten","Nimm Stellung: Machtübertragung oder Machtergreifung?"],["III","Diskutieren","Pro und Contra abwägen, Fazit ziehen","Bedeuteten die Präsidialkabinette das Ende der Republik?"]];
+  const schemes = [
+    ["Textquelle","1. Wer schreibt wann, wo, an wen? (Autor, Zeit, Anlass)","2. Was steht drin? (Kernaussagen)","3. Welche Absicht und Haltung? (Sprache, Wortwahl)","4. Wie glaubwürdig? Einordnen in den Zusammenhang"],
+    ["Karikatur","1. Beschreiben: Wer/was ist zu sehen? Zeichner, Datum, Zeitung","2. Deuten: Wofür stehen Figuren und Symbole? (z. B. Hitler auf den Schultern)","3. Einordnen: Auf welches Ereignis bezieht sie sich?","4. Bewerten: Was kritisiert der Zeichner? Hatte er recht?"],
+    ["Verfassungsschaubild","1. Organe finden: Wer wählt wen?","2. Pfeile lesen: Wer ernennt, entlässt, kontrolliert?","3. Macht verteilen: Rangfolge der Organe bilden","4. Urteilen: Wo liegen Stärken und Gefahren?"]
+  ];
+  return head("Richtig lernen","Lernmethoden & Lernplan","Wie du dir den Stoff dauerhaft merkst und wie du Prüfungsaufgaben richtig anpackst.") +
+  `<div class="grid g3">${methods.map(([h,p],i)=>`<div class="panel"><div class="row" style="margin-bottom:8px">${shape(i)}<h3 style="font-size:16px;font-weight:600">${h}</h3></div><p style="font-family:var(--f-body);font-size:15px">${p}</p></div>`).join("")}</div>
+  <h2 class="section-title">${shape(4)}Dein 7-Tage-Lernplan</h2>
+  <div class="table-wrap"><table><thead><tr><th>Tag</th><th>Inhalt</th><th>Methode</th></tr></thead><tbody>${plan.map(r=>`<tr><td class="mono" style="white-space:nowrap">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>
+  <h2 class="section-title">${shape(1)}Operatoren – was die Aufgabe von dir will</h2>
+  <div class="table-wrap op-table"><table><thead><tr><th>Bereich</th><th>Operator</th><th>Das musst du tun</th><th>Beispiel aus dem Kapitel</th></tr></thead><tbody>${ops.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td style="font-family:var(--f-body)">${r[3]}</td></tr>`).join("")}</tbody></table></div>
+  <h2 class="section-title">${shape(2)}Material auswerten in vier Schritten</h2>
+  <div class="grid g3">${schemes.map(s=>`<div class="panel"><h3 style="font-size:16px;font-weight:600;margin-bottom:8px">${s[0]}</h3><ol style="margin:0;padding-left:0;list-style:none;display:grid;gap:6px;font-family:var(--f-body);font-size:15px">${s.slice(1).map(x=>`<li>${x}</li>`).join("")}</ol></div>`).join("")}</div>
+  <div class="callout red" style="margin-top:18px"><b>Aufbau einer Urteils-Antwort (Bewerte / Nimm Stellung):</b> These → Argumente dafür (mit Belegen aus dem Material) → Gegenargumente → abwägendes Fazit, das die These beantwortet.</div>`;
+}
+
+/* ============ ROUTER & EVENTS ============ */
+function route(){
+  const h = (location.hash||"#start").slice(1);
+  let html, key = h;
+  if(h.startsWith("lektion-")){ html = viewLesson(h.slice(8)); key="lernpfad"; }
+  else html = ({start:viewStart,lernpfad:viewPath,mindmap:viewMindmap,lernzettel:viewSheets,karten:viewCards,quiz:viewQuiz,zeitstrahl:viewTimeline,biografien:viewBios,wahlen:viewElections,methoden:viewMethods}[h]||viewStart)();
+  app.innerHTML = html;
+  $("#nav").innerHTML = NAV.map(([k,l])=>`<a href="#${k}" ${k===(NAV.some(n=>n[0]===key)?key:"start")?'aria-current="page"':""}>${l}</a>`).join("");
+  const cur = $("#nav [aria-current]"); if(cur) cur.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+function rerender(keepScroll=true){ const y=window.scrollY; route(); if(keepScroll) window.scrollTo(0,y); }
+window.addEventListener("hashchange",()=>{ QUIZ_MENU = true; route(); window.scrollTo(0,0); });
+
+document.addEventListener("click",e=>{
+  const t = e.target.closest("button,[data-mm],[data-mm-branch],rect[data-hit]"); if(!t) return;
+  const d = t.dataset;
+  if(d.step){ UI.step[d.topic]=d.step; rerender(); return; }
+  if(d.gostep){ UI.step[d.topic]=d.gostep; rerender(); return; }
+  if(d.complete){
+    const id=d.complete, cur=UI.step[id]; setDone(id,cur);
+    const i=STEPS.findIndex(s=>s[0]===cur);
+    if(i<STEPS.length-1){ UI.step[id]=STEPS[i+1][0]; toast(`${STEPS[i][1]} erledigt`); }
+    else toast(topicPct(id)===100?"Lektion abgeschlossen!":"Aufgabe erledigt");
+    if(cur==="cards") CT=null; if(STEPS[i+1]&&STEPS[i+1][0]==="quiz") QZ=null;
+    rerender(false); window.scrollTo(0,0); return;
+  }
+  if(d.mm!==undefined && MM_CUR){
+    const [bi,ki]=d.mm.split("-").map(Number); const b=MM_CUR.branches[bi], k=b.kids[ki];
+    if(MM_CUR.overview){ UI.mm=TOPICS[bi].id; rerender(); return; }
+    $("#mmDetail").innerHTML = `<b>${esc(b.label)} → ${esc(k[0])}</b><br>${esc(k[1]||"")}`; return;
+  }
+  if(d.mmBranch!==undefined && MM_CUR){
+    const b=MM_CUR.branches[+d.mmBranch];
+    if(MM_CUR.overview){ UI.mm=TOPICS[+d.mmBranch].id; rerender(); return; }
+    $("#mmDetail").innerHTML = `<b>${esc(b.label)}</b><br>${b.kids.map(k=>`${esc(k[0])}${k[1]?": "+esc(k[1]):""}`).join("<br>")}`; return;
+  }
+  if(d.mmtopic){ UI.mm=d.mmtopic; rerender(); return; }
+  if(d.mmview){ UI.mmView=d.mmview; rerender(); return; }
+  if(d.sheet){ UI.sheet=d.sheet; rerender(); return; }
+  if(d.tl){ UI.tl=d.tl; rerender(); return; }
+  if(d.bio){ UI.bio=d.bio; rerender(); return; }
+  if(d.cardtopic){ UI.cardFilter=d.cardtopic; CT=null; rerender(); return; }
+  if(d.cardkind){ UI.cardKind=d.cardkind; CT=null; rerender(); return; }
+  if(d.cards){
+    if(d.cards==="flip"){ CT.flipped=!CT.flipped; }
+    else if(d.cards==="free"){ const pool=cardPool(CT.topic,CT.kind||"all"); CT.queue=shuffle(pool); CT.total=pool.length; CT.free=true; CT.known=0; CT.again=0; CT.flipped=false; }
+    else { const c=CT.queue.shift(), L=leit(c.id);
+      if(d.cards==="known"){ const b=Math.min(5,L.b+1); S.leit[c.id]={b,due:today()+INTERVAL[b]}; CT.known++; }
+      else { S.leit[c.id]={b:1,due:today()}; CT.queue.push(c); CT.again++; }
+      save(); CT.flipped=false; }
+    rerender(); return;
+  }
+  if(d.startquiz){ QUIZ_MENU=false; QZ=null; newQuiz(d.startquiz,d.topic,false); rerender(false); window.scrollTo(0,0); return; }
+  if(d.ans!==undefined && QZ && !QZ.done){ QZ.ans[QZ.i]=+d.ans; rerender(); return; }
+  if(d.quiz){
+    if(d.quiz==="next"){ if(QZ.i+1<QZ.items.length) QZ.i++; else QZ.done=true; }
+    if(d.quiz==="again"){ const k=QZ.kind; newQuiz(k,QZ.topic,QZ.lesson); }
+    if(d.quiz==="menu"){ QUIZ_MENU=true; }
+    if(d.quiz==="check"){ QZ.checked=true; }
+    if(d.quiz==="reset"){ QZ.picked=[]; }
+    rerender(); return;
+  }
+  if(d.order!==undefined){ const i=+d.order, p=QZ.picked.indexOf(i); if(p>=0) QZ.picked.splice(p,1); else QZ.picked.push(i); rerender(); return; }
+  if(d.party){ UI.chartHidden[d.party]=!UI.chartHidden[d.party]; rerender(); return; }
+  if(d.chartmode){ UI.chartMode=d.chartmode; rerender(); return; }
+  if(t.hasAttribute("data-charttable")){ UI.chartTable=!UI.chartTable; rerender(); return; }
+});
+document.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ") && e.target.matches(".mm-node")){ e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click",{bubbles:true})); } });
+document.addEventListener("input",e=>{
+  if(e.target.dataset.note){ S.notes[e.target.dataset.note]=e.target.value; save(); }
+});
+document.addEventListener("change",e=>{
+  if(e.target.dataset.check){ const id=e.target.dataset.check; (S.checks[id] ||= [])[+e.target.dataset.i]=e.target.checked; save(); }
+});
+/* Tooltip für das Diagramm */
+document.addEventListener("pointermove",e=>{
+  const r = e.target.closest && e.target.closest("rect[data-hit]");
+  const tip = $("#tip"), xh=$("#xhair"); if(!tip) return;
+  if(!r){ tip.hidden=true; if(xh) xh.setAttribute("opacity","0"); return; }
+  const i=+r.dataset.hit, lager=UI.chartMode==="lager";
+  const rows = lager ? [["Weimarer Koalition",PARTIES[0].v[i]+PARTIES[2].v[i]+DDP[i],"var(--s1)"],["Republikfeinde",(PARTIES[1].v[i]||0)+(PARTIES[4].v[i]||0)+PARTIES[3].v[i],"var(--s2)"]]
+    : PARTIES.filter(p=>!UI.chartHidden[p.k]).map(p=>[p.k,p.v[i],p.c]);
+  rows.sort((a,b)=>(b[1]??-1)-(a[1]??-1));
+  tip.innerHTML = `<div style="font-weight:600;margin-bottom:4px">Reichstagswahl ${ELECTIONS[i]}</div>`+rows.map(([k,v,c])=>`<div style="display:flex;justify-content:space-between;gap:12px"><span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${c};margin-right:6px"></span>${k}</span><b>${v==null?"–":v.toFixed(1).replace(".",",")+" %"}</b></div>`).join("");
+  const box = r.ownerSVGElement.parentElement.getBoundingClientRect(), rr=r.getBoundingClientRect();
+  const cx = rr.left+rr.width/2-box.left+r.ownerSVGElement.parentElement.scrollLeft; const vis=r.ownerSVGElement.parentElement.scrollLeft;
+  if(xh){ const svgX = +r.getAttribute("x") + +r.getAttribute("width")/2; xh.setAttribute("x1",svgX); xh.setAttribute("x2",svgX); xh.setAttribute("opacity","1"); }
+  tip.hidden=false; const tw=tip.offsetWidth;
+  tip.style.left = Math.max(vis+4, Math.min(vis+box.width-tw-4, cx+12 > vis+box.width-tw-4 ? cx-tw-12 : cx+12))+"px"; tip.style.top="18px";
+});
+
+/* Theme */
+(function(){
+  let th=null; try{ th=localStorage.getItem(KEY+"-theme"); }catch(e){}
+  if(th) document.documentElement.setAttribute("data-theme",th);
+  $("#themeBtn").addEventListener("click",()=>{
+    const curDark = document.documentElement.getAttribute("data-theme") ? document.documentElement.getAttribute("data-theme")==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    const nt = curDark?"light":"dark"; document.documentElement.setAttribute("data-theme",nt); try{ localStorage.setItem(KEY+"-theme",nt); }catch(e){}
+  });
+})();
+route();
+</script>
