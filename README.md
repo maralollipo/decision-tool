@@ -18,6 +18,7 @@ Grundlage ist das Konzept „Jetzt.“: Zeit, Aufgaben und Motivation werden nac
 | **Zerlegen** | Lokale, regelbasierte Zerlegung in Mini-Schritte mit Detailregler 1–5 und Zeitschätzung. Schritte sind editierbar, sortierbar und bleiben gespeichert |
 | **Tag** | Zeitleiste mit Terminen (fest), Aufgaben (flexibel), Übergängen und Puffern (schraffiert), Realitätscheck „geplant vs. verfügbar“, „Ich räume auf“, „Tag neu starten“ |
 | **Fokus** | Vollbild-Timer, Schritt-Checkliste, Geräuschkulisse (braunes Rauschen, Regen), stiller Avatar-Begleiter (Body Doubling), Bildschirm bleibt an |
+| **Lernen** | Für die Schule: Arbeiten, Tests und Referate mit Termin und Themen. „Seiten schicken“: Fotos von Arbeitsblättern oder Buchseiten werden (in Claude geöffnet) ausgewertet und in kleine Themen mit Zeit, Schwierigkeit und Mini-Schritten zerlegt. Ohne Claude tippt man die Themen ein. „Womit fange ich an?“ empfiehlt ein Thema nach Termin, offenem Stoff und Tagesenergie. Ein Lernplan über 14 Tage mit Tageslimit rechnet sich täglich neu, mit Wiederholung am Vortag. Stoppuhr mit Pausen-Erinnerung nach 25 Min und Wochenübersicht pro Fach |
 | **Initiativen** | 2–6 Fokusbereiche mit Farbe, Symbol und „Warum ist mir das wichtig?“. Eine Fokus-Initiative steuert die Vorschläge. Ein Fortschritt, der nur wächst |
 | **Routinen** | Wenn-Dann-Ketten mit eigenem Timer pro Schritt. Gezählt wird nur, wie oft es geklappt hat |
 | **Später** | Gedämpfte Ablage ohne Zähler, dazu „Mir eins vorschlagen“ (passend zu Energie und Fokus) |

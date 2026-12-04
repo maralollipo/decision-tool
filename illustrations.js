@@ -131,6 +131,37 @@ const SCENES = {
     ${[[60, 160, 'i-sky'], [104, 138, 'i-lav'], [148, 118, 'i-sage'], [192, 94, 'i-sand'], [232, 62, 'now']].map(([x, y, c], k) => `<ellipse cx="${x}" cy="${y + 5}" rx="24" ry="8" ${f('ink')} opacity=".08"/><ellipse cx="${x}" cy="${y}" rx="24" ry="9" ${f(c)}/><ellipse cx="${x - 4}" cy="${y - 3}" rx="10" ry="3" fill="#fff" opacity=".35"/>${k < 4 ? `<circle cx="${x}" cy="${y - 20}" r="9" ${f('surface')}/><path d="M${x - 4} ${y - 20}l3 3 5-6" ${s('grow', 2.5)}/>` : ''}`).join('')}
     <path d="M232 54V22" ${s('ink', 2.5)}/><path d="M232 23l20 7-20 7z" ${f('now')}/>
     ${spark(276, 104, 6, 'i-lav')}`,
+  /* Lernen: Bücherstapel, Arbeitsblatt, Stoppuhr */
+  study: () => `${blob}
+    <ellipse cx="160" cy="174" rx="128" ry="8" ${f('ink')} opacity=".07"/>
+    <rect x="44" y="146" width="92" height="22" rx="4" ${f('i-sky')}/>
+    <path d="M128 150v14" ${s('surface', 2)} opacity=".7"/>
+    <rect x="52" y="126" width="80" height="20" rx="4" ${f('i-clay')}/>
+    <path d="M124 130v12" ${s('surface', 2)} opacity=".7"/>
+    <rect x="40" y="106" width="88" height="20" rx="4" ${f('i-sage')}/>
+    <path d="M120 110v12" ${s('surface', 2)} opacity=".7"/>
+    <path d="M60 106V74l9 6 9-6v32" ${f('now')}/>
+    <g transform="rotate(-6 196 112)">
+      <rect x="146" y="58" width="104" height="112" rx="8" ${f('surface')}/>
+      <rect x="146" y="58" width="104" height="112" rx="8" ${s('line-2')}/>
+      <path d="M162 80h58M162 94h72M162 108h46" ${s('ink-3', 3)} opacity=".6"/>
+      <circle cx="166" cy="130" r="7" ${f('grow')}/><path d="M162.5 130l2.5 2.5 4.5-5" stroke="#fff" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M180 130h40" ${s('ink-3', 3)} opacity=".6"/>
+      <circle cx="166" cy="150" r="7" ${s('line-2', 2)}/>
+      <path d="M180 150h30" ${s('ink-3', 3)} opacity=".6"/>
+    </g>
+    <path d="M232 160l38-50 8 6-38 50-11 5z" ${f('now-2')}/>
+    <path d="M270 110l4-5a5 5 0 018 6l-4 5z" ${f('i-clay')}/>
+    <path d="M229 171l3-11 8 6z" ${f('ink-2')}/>
+    <circle cx="262" cy="58" r="30" ${f('surface')}/>
+    <circle cx="262" cy="58" r="30" ${s('ink-2', 4)}/>
+    <rect x="256" y="20" width="12" height="7" rx="2" ${f('ink-2')}/>
+    <path d="M285 32l5-5" ${s('ink-2', 4)}/>
+    <path d="M262 58V40" ${s('now', 4)}/>
+    <path d="M262 58l11 7" ${s('ink-2', 3)}/>
+    <path d="M262 28a30 30 0 0129 37" ${s('now', 4)} opacity=".35"/>
+    <circle cx="262" cy="58" r="3.5" ${f('ink')}/>
+    ${spark(104, 54, 6)}${spark(296, 112, 4, 'i-lav')}${spark(30, 92, 4, 'i-sky')}`,
 };
 
 let n = 0;

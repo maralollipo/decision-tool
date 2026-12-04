@@ -82,6 +82,9 @@ const P = {
   wrench: '<path d="M15 4a5 5 0 00-4.7 6.6L4 17v3h3l6.4-6.3A5 5 0 0020 9l-3 1-2-2 1-3z"/>',
   plane: '<path d="M3 12l18-8-6 17-3-7z"/><path d="M12 14l9-10"/>',
   pin: '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+  camera: '<path d="M4 8.5A1.5 1.5 0 015.5 7h2.3l1.6-2.5h5.2L16.2 7h2.3A1.5 1.5 0 0120 8.5v9a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5z"/><circle cx="12" cy="13" r="3.5"/>',
+  flag: '<path d="M5 21V4"/><path d="M5 4.5h12l-2.5 4 2.5 4H5"/>',
+  school: '<path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4v-5"/><path d="M21.5 9v5"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>',
 };
 const INIT_ICONS = ['sparkle', 'briefcase', 'leaf', 'home', 'doc', 'book', 'palette', 'chat', 'music', 'run', 'lotus', 'coin', 'sprout', 'wrench', 'plane', 'heart'];
@@ -159,11 +162,12 @@ const base = () => ({
   v: 1, onboarded: false, lastDay: null, lastSeen: Date.now(), growth: 0, bonus: 0, routinesDone: 0,
   profile: { problem: 'start', notify: 'normal', reizarm: false, sound: true, reward: 'garten', theme: 'system', dayStart: '07:00', dayEnd: '22:00', detail: 3, maxImp: 3 },
   initiatives: [], tasks: [], notes: [], routines: [], days: {},
+  school: { exams: [], sessions: [], timer: null, dailyMax: 60, pomo: true },
   focus: null, notif: { day: null, count: 0, sent: {} }, ui: { view: 'jetzt' },
 });
 let S = base();
 function load() {
-  try { const raw = localStorage.getItem(KEY); if (raw) { const d = JSON.parse(raw); S = Object.assign(base(), d); S.profile = Object.assign(base().profile, d.profile || {}); S.ui = Object.assign({ view: 'jetzt' }, d.ui || {}); S.notif = Object.assign(base().notif, d.notif || {}); S.initiatives.forEach(i => { i.icon = iKey(i); }); } } catch (e) { /* frischer Start */ }
+  try { const raw = localStorage.getItem(KEY); if (raw) { const d = JSON.parse(raw); S = Object.assign(base(), d); S.profile = Object.assign(base().profile, d.profile || {}); S.ui = Object.assign({ view: 'jetzt' }, d.ui || {}); S.notif = Object.assign(base().notif, d.notif || {}); S.school = Object.assign(base().school, d.school || {}); S.initiatives.forEach(i => { i.icon = iKey(i); }); } } catch (e) { /* frischer Start */ }
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* Speicher blockiert – App läuft trotzdem */ } }
 
@@ -472,8 +476,8 @@ function render() {
   applyTheme();
   if (!S.onboarded) { app().innerHTML = onboarding(); bindAfter(); return; }
   const v = S.ui.view;
-  const tabs = [['jetzt', 'now', 'Jetzt'], ['tag', 'day', 'Tag'], ['initiativen', 'init', 'Initiativen'], ['routinen', 'routine', 'Routinen'], ['spaeter', 'later', 'Später']];
-  const nav = tabs.map(([id, i, l]) => `<button class="tab" data-a="view" data-v="${id}" ${v === id ? 'aria-current="page"' : ''}>${ic(i)}<span>${l}</span></button>`).join('');
+  const tabs = [['jetzt', 'now', 'Jetzt', 'Jetzt'], ['tag', 'day', 'Tag', 'Tag'], ['lernen', 'school', 'Lernen', 'Lernen'], ['initiativen', 'init', 'Initiativen', 'Ziele'], ['routinen', 'routine', 'Routinen', 'Routinen'], ['spaeter', 'later', 'Später', 'Später']];
+  const nav = tabs.map(([id, i, l, sl]) => `<button class="tab" data-a="view" data-v="${id}" ${v === id ? 'aria-current="page"' : ''}>${ic(i)}<span class="tl-long">${l}</span><span class="tl-short">${sl}</span></button>`).join('');
   const scrollY = window.scrollY;
   app().innerHTML = `
   <div class="shell">
@@ -491,6 +495,7 @@ function render() {
   <nav class="tabbar" aria-label="Bereiche">${nav}</nav>
   <button class="fab" data-a="capture" aria-label="Erfassen">${ic('mic')}<span>Erfassen</span></button>
   ${sheet ? `<div class="scrim ${animSheet ? 'anim' : ''}" data-a="close"></div><section class="sheet ${animSheet ? 'anim' : ''}" role="dialog" aria-modal="true" aria-label="${esc(sheet.name)}">${sheets[sheet.name] ? sheets[sheet.name](sheet.data || {}) : ''}</section>` : ''}
+  ${swPill()}
   ${S.focus ? focusView() : ''}`;
   animSheet = false; animFocus = false;
   if (!sheet && !S.focus) window.scrollTo(0, scrollY);
@@ -595,7 +600,7 @@ views.jetzt = () => {
   const evening = hour2 >= 18 && !d.review ? `<div class="banner grow"><span class="tile" style="--c:var(--grow)">${ic('moon')}</span><div class="tx"><b>Feierabend in Sicht</b><span>Eine Minute Rückblick, nur was geklappt hat.</span></div><button class="btn small" data-a="sheet" data-s="evening">Abschließen</button></div>` : '';
   const morning = !d.checkin && hour2 < 14 ? `<div class="banner now"><span class="tile" style="--c:var(--now)">${ic('sunrise')}</span><div class="tx"><b>Morgen-Check-in</b><span>Zwei Minuten: Energie wählen, Tag bestätigen.</span></div><button class="btn small" data-a="sheet" data-s="morning">Starten</button></div>` : '';
   const garden = S.profile.reward === 'garten' ? `<section class="card"><div class="card-h"><h3>Dein Garten</h3><span class="muted">wächst mit jedem Schritt</span></div><div class="garden-wrap">${gardenSVG(S.growth, 640, 200)}<div class="garden-cap"><span>Heute +${d.steps}</span><span class="num">${S.growth} insgesamt</span></div></div></section>` : '';
-  return `${top}${morning}<div class="jetzt-grid"><div class="col-main">${main}${nxt}</div><aside class="col-side">${zeitband()}${impList}${evening}${garden}</aside></div>`;
+  return `${top}${morning}${schoolBanner()}<div class="jetzt-grid"><div class="col-main">${main}${nxt}</div><aside class="col-side">${zeitband()}${impList}${evening}${garden}</aside></div>`;
 };
 
 /* ---------- Tag ---------- */
@@ -769,7 +774,7 @@ function exitFocus() { S.focus = null; stopNoise(); releaseWake(); save(); rende
 const sheets = {};
 const sheetHead = (title, sub = '') => `<div class="sheet-h"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div><button class="icon-btn" data-a="close" aria-label="Schließen">${ic('x')}</button></div>`;
 function openSheet(name, data = {}) { animSheet = !sheet; sheet = { name, data }; render(); setTimeout(() => { const f = $('.sheet [autofocus]'); f && f.focus(); }, 30); }
-function closeSheet() { if (recog) { try { recog.stop(); } catch (e) { } recog = null; } sheet = null; render(); }
+function closeSheet() { if (sheet && sheet.name === 'pages') clearPages(); if (recog) { try { recog.stop(); } catch (e) { } recog = null; } sheet = null; render(); }
 
 sheets.capture = d => {
   const hasSpeech = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
@@ -1128,6 +1133,416 @@ function loadDemo() {
   today().steps = 4; today().checkin = true; today().energy = 'mid';
   S.ui.view = 'jetzt'; save(); render();
   toast('Das ist ein Beispieltag. Unter Einstellungen kannst du alles löschen und neu anfangen.', { gentle: true, ms: 6500 });
+}
+
+/* ================= Lernen: Prüfungen, Lernplan, Stoppuhr, Seiten auswerten ================= */
+const KINDS = ['Klassenarbeit', 'Test', 'Referat', 'Abgabe', 'Prüfung'];
+const SUBJ_COLORS = { mathe: 'sky', deutsch: 'clay', englisch: 'lav', französisch: 'lav', latein: 'sand', spanisch: 'lav', bio: 'sage', biologie: 'sage', chemie: 'teal', physik: 'teal', geschichte: 'sand', erdkunde: 'sage', geografie: 'sage', informatik: 'sky', kunst: 'clay', musik: 'lav', religion: 'sand', ethik: 'sand', politik: 'clay', wirtschaft: 'teal' };
+const subjColor = name => { const k = String(name || '').toLowerCase().trim(); if (SUBJ_COLORS[k]) return SUBJ_COLORS[k]; let h = 0; for (const c of k) h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; };
+const DIFF = ['', 'leicht', 'mittel', 'schwer'];
+const sch = () => S.school;
+const exams = () => sch().exams.filter(e => e.date >= T()).sort((a, b) => a.date.localeCompare(b.date));
+const pastExams = () => sch().exams.filter(e => e.date < T());
+const examById = id => sch().exams.find(e => e.id === id);
+const topicOf = (e, id) => e && e.topics.find(t => t.id === id);
+const topicLeft = t => Math.max(5, Math.round((+t.min || 20) - (t.spent || 0) / 60));
+const examLeft = e => e.topics.filter(t => !t.done).reduce((a, t) => a + topicLeft(t), 0);
+const whenTxt = k => { const d = daysBetween(T(), k); if (d <= 0) return 'heute'; if (d === 1) return 'morgen'; if (d === 2) return 'übermorgen'; if (d < 14) return `in ${d} Tagen`; const [, m, dd] = k.split('-').map(Number); return `am ${dd}.${m}.`; };
+const STUDY_STEPS = ['Überschrift und Aufgaben einmal überfliegen', 'Das Wichtigste in drei Stichpunkten aufschreiben', 'Zwei Aufgaben lösen oder dich selbst abfragen'];
+const mkTopic = (title, o = {}) => ({ id: uid(), title: String(title).slice(0, 80), min: clamp(Math.round(+o.min || 20), 5, 120), diff: clamp(Math.round(+o.diff || 2), 1, 3), done: false, spent: 0, steps: (o.steps && o.steps.length ? o.steps : STUDY_STEPS).slice(0, 5).map(s => String(s).slice(0, 120)) });
+
+/* Womit anfangen? Termin-Druck zuerst, dann Energie des Tages */
+function rankTopics() {
+  const en = today().energy || 'mid';
+  const out = [];
+  exams().forEach(e => {
+    const dl = Math.max(0, daysBetween(T(), e.date) - 1);
+    const pressure = examLeft(e) / ((dl + 1) * (sch().dailyMax || 60));
+    e.topics.filter(t => !t.done).forEach(t => {
+      const fit = en === 'low' ? (4 - t.diff) : en === 'high' ? t.diff : 3 - Math.abs(t.diff - 2);
+      out.push({ e, t, score: pressure * 3 + 4 / (dl + 1) + fit * 0.35 + (t.spent ? 0.3 : 0) });
+    });
+  });
+  return out.sort((a, b) => b.score - a.score);
+}
+function recommendation() {
+  const r = rankTopics()[0]; if (!r) return null;
+  const { e, t } = r; const en = today().energy || 'mid';
+  const why = [`${e.subject}: ${e.kind} ist ${whenTxt(e.date)}.`];
+  const others = exams().filter(x => x.id !== e.id && x.topics.some(y => !y.done));
+  if (others.length && others[0].date >= e.date) why.push(`Das ist dein nächster Termin, ${others[0].subject} kommt danach.`);
+  if (t.spent) why.push('Du hast hier schon angefangen. Dranbleiben ist leichter als neu starten.');
+  else if (en === 'low') why.push('Wenig Energie heute, also ein leichteres Thema zum Reinkommen.');
+  else if (en === 'high' && t.diff === 3) why.push('Volle Energie: das schwere Thema zuerst, solange der Kopf frisch ist.');
+  return { e, t, why: why.join(' '), first: t.steps[0] || STUDY_STEPS[0] };
+}
+
+/* Lernplan: rechnet sich jeden Tag neu, verpasst gibt es nicht */
+function studyPlan(horizon = 14) {
+  const cap = sch().dailyMax || 60;
+  const studied = studiedMin(T());
+  const items = [];
+  exams().forEach(e => {
+    e.topics.filter(t => !t.done).sort((a, b) => b.diff - a.diff).forEach(t => items.push({ e, t, left: topicLeft(t) }));
+    if (daysBetween(T(), e.date) >= 1) items.push({ e, t: null, left: 15, review: true });
+  });
+  items.sort((a, b) => a.e.date.localeCompare(b.e.date) || (a.review - b.review));
+  const days = [];
+  for (let k = 0; k < horizon; k++) {
+    const key = addDays(T(), k); let free = k === 0 ? Math.max(0, cap - studied) : cap; const list = [];
+    // Wiederholung am Tag vor dem Termin zuerst
+    items.filter(x => x.review && x.left > 0 && addDays(x.e.date, -1) === key).forEach(x => { list.push({ e: x.e, t: null, min: x.left, review: true }); free -= x.left; x.left = 0; });
+    for (const x of items) {
+      if (free < 5) break;
+      if (x.review || x.left <= 0 || x.e.date <= key) continue;
+      const m = Math.min(x.left, free, 30); list.push({ e: x.e, t: x.t, min: m }); x.left -= m; free -= m;
+    }
+    days.push({ key, list, total: list.reduce((a, x) => a + x.min, 0) });
+  }
+  const tight = [...new Set(items.filter(x => !x.review && x.left > 0 && daysBetween(T(), x.e.date) < horizon).map(x => x.e.id))].map(examById);
+  return { days, tight };
+}
+
+/* Stoppuhr */
+const swSec = () => { const w = sch().timer; if (!w) return 0; return w.acc + (w.paused ? 0 : (Date.now() - w.since) / 1000); };
+const fmtSW = s => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h ? `${h}:${pad(m)}:${pad(x)}` : `${pad(m)}:${pad(x)}`; };
+const studiedMin = day => sch().sessions.filter(s => s.day === day).reduce((a, s) => a + s.sec, 0) / 60 + (sch().timer && day === T() ? swSec() / 60 : 0);
+function swStart(examId, topicId) {
+  if (sch().timer) swStop(true);
+  const e = examById(examId);
+  sch().timer = { examId, topicId: topicId || null, subject: e ? e.subject : 'Lernen', color: e ? e.color : 'sky', since: Date.now(), acc: 0, paused: false, pomo: 0 };
+  ctx(); save(); render();
+}
+function swPause() { const w = sch().timer; if (!w) return; if (w.paused) { w.paused = false; w.since = Date.now(); } else { w.acc += (Date.now() - w.since) / 1000; w.paused = true; } save(); render(); }
+function swStop(quiet) {
+  const w = sch().timer; if (!w) return; const sec = Math.round(swSec()); sch().timer = null;
+  if (sec >= 30) {
+    sch().sessions.push({ id: uid(), examId: w.examId, topicId: w.topicId, subject: w.subject, color: w.color, sec, day: T(), at: Date.now() });
+    if (sch().sessions.length > 600) sch().sessions = sch().sessions.slice(-600);
+    const e = examById(w.examId); const t = topicOf(e, w.topicId); if (t) t.spent = (t.spent || 0) + sec;
+    if (!quiet) {
+      if (sec >= 300) { S.growth++; today().steps++; chime('step'); }
+      toast(`${dur(sec / 60)} ${w.subject} gelernt. Das zählt.`, { gentle: true, actions: t && !t.done ? [['Thema fertig', 'topicDone:' + w.examId + ':' + w.topicId]] : null, ms: 6000 });
+    }
+  } else if (!quiet) toast('Kurz reingeschaut zählt auch. Nichts gespeichert, weil unter 30 Sekunden.', { gentle: true });
+  save(); if (!quiet) render();
+}
+function swTick() {
+  const w = sch().timer; if (!w) return;
+  const s = swSec(); document.querySelectorAll('.sw-time').forEach(el => { el.textContent = fmtSW(s); });
+  if (sch().pomo && !w.paused && s >= (w.pomo + 1) * 25 * 60) {
+    w.pomo++; save(); chime('done');
+    toast(`${w.pomo * 25} Minuten am Stück. Fünf Minuten Pause? Aufstehen, Wasser trinken, nicht aufs Handy.`, { gentle: true, actions: [['Pause machen', 'swPause'], ['Weiter', 'dismiss']], ms: 12000 });
+  }
+}
+
+/* Seiten auswerten (Claude, wenn verfügbar) */
+const AI = { sample: null, images: null, status: 'checking' };
+(async () => {
+  try {
+    if (!window.claude || !window.claude.use) { AI.status = 'off'; return; }
+    const s = await window.claude.use('sample');
+    if (!s) { AI.status = 'off'; return; }
+    AI.sample = s; AI.status = 'on';
+    const lim = await s.limits().catch(() => null);
+    AI.images = lim && lim.images ? lim.images : null;
+  } catch (e) { AI.status = 'off'; }
+  finally { if (S.onboarded && (S.ui.view === 'lernen' || (sheet && sheet.name === 'pages'))) render(); }
+})();
+let pages = null; // { examId, files:[{f,url}], subject, kind, date, text, busy, ctl, result, err }
+function newPages(examId) {
+  const e = examById(examId);
+  pages = { examId: e ? e.id : null, files: [], subject: e ? e.subject : '', kind: e ? e.kind : 'Klassenarbeit', date: e ? e.date : addDays(T(), 7), text: '', busy: false, ctl: null, result: null, err: '' };
+}
+function clearPages() { if (pages) { pages.files.forEach(x => URL.revokeObjectURL(x.url)); if (pages.ctl) pages.ctl.abort(); } pages = null; }
+const AI_MSG = {
+  rate_limited: 'Gerade zu viele Anfragen. Versuch es in ein paar Minuten nochmal.',
+  session_expired: 'Bitte melde dich bei Claude neu an und versuch es dann nochmal.',
+  image_rejected: 'Ein Bild ließ sich nicht lesen. Nimm am besten ein JPG- oder PNG-Foto.',
+  refused: 'Das konnte ich nicht auswerten. Tipp die Themen einfach unten ein.',
+  invalid_json: 'Die Antwort war unvollständig. Nochmal versuchen oder Themen eintippen.',
+  empty_completion: 'Es kam keine Antwort. Versuch es mit weniger Seiten.',
+  prompt_too_large: 'Das war zu viel auf einmal. Versuch es mit weniger Seiten.',
+};
+async function analysePages() {
+  const p = pages; if (!p || p.busy) return;
+  readPagesForm();
+  if (!AI.sample) { manualPages(); return; }
+  if (!p.files.length && !p.text.trim()) { p.err = 'Füge ein Foto hinzu oder tippe ein paar Themen ein.'; render(); return; }
+  const prompt = `Du hilfst einer Schülerin oder einem Schüler mit ADHS, für die Schule zu lernen.
+${p.files.length ? `Auf den ${p.files.length} Bildern sind Seiten aus der Schule: Arbeitsblätter, Buchseiten, Hefteinträge oder ein Themenzettel für eine Klassenarbeit.` : 'Es gibt keine Bilder, nur die Notizen unten.'}
+Fach: ${p.subject.trim() || '(nicht angegeben, bitte erkennen)'}
+Art: ${p.kind}
+Termin: ${p.date} (heute ist ${T()})
+Notizen der Person: """${p.text.slice(0, 4000)}"""
+
+Zerlege den Stoff in 3 bis 10 einzeln lernbare Themen, in sinnvoller Reihenfolge. Schätze für jedes Thema die Lernzeit und die Schwierigkeit. Gib für jedes Thema 2 bis 4 sehr kleine, konkrete Lernschritte an; der erste Schritt muss in unter 2 Minuten machbar sein. Empfiehl dann, womit die Person heute anfangen soll, und begründe es in einem freundlichen Satz ohne Druck.
+
+Antworte nur mit JSON in genau dieser Form:
+{"fach":"Mathe","art":"Klassenarbeit","themen":[{"titel":"Lineare Funktionen zeichnen","minuten":25,"schwierigkeit":2,"schritte":["Aufgabe 3 auf Seite 42 lesen","Eine Wertetabelle mit 3 Punkten machen"]}],"start":{"thema":"Lineare Funktionen zeichnen","warum":"…","ersterSchritt":"…"}}
+Regeln: Deutsch. Titel höchstens 6 Wörter. minuten zwischen 10 und 60. schwierigkeit 1 = leicht, 2 = mittel, 3 = schwer. Schritte höchstens 12 Wörter. Keine Emojis. Wenn nichts lesbar ist, gib "themen": [] zurück.`;
+  p.busy = true; p.err = ''; p.ctl = new AbortController(); render();
+  try {
+    const opts = { signal: p.ctl.signal };
+    if (p.files.length && AI.images) opts.images = p.files.slice(0, AI.images.maxCount || 5).map(x => x.f);
+    const r = await AI.sample.json(prompt, opts);
+    if (pages !== p) return;
+    const themen = (r && Array.isArray(r.themen) ? r.themen : []).slice(0, 12).filter(x => x && x.titel);
+    if (!themen.length) { p.err = 'Auf den Seiten konnte ich keine Themen erkennen. Ein schärferes Foto hilft, oder tipp die Themen ein.'; return; }
+    p.result = {
+      subject: String(r.fach || p.subject || 'Schule').slice(0, 30), kind: KINDS.includes(r.art) ? r.art : p.kind,
+      topics: themen.map(x => mkTopic(x.titel, { min: x.minuten, diff: x.schwierigkeit, steps: Array.isArray(x.schritte) ? x.schritte.filter(Boolean) : null })),
+      start: r.start && typeof r.start === 'object' ? { thema: String(r.start.thema || '').slice(0, 80), warum: String(r.start.warum || '').slice(0, 300), first: String(r.start.ersterSchritt || '').slice(0, 140) } : null,
+    };
+    if (!p.subject.trim()) p.subject = p.result.subject;
+  } catch (e) {
+    if (pages !== p) return;
+    const c = e && e.code;
+    if (c === 'cancelled') { /* gestoppt */ }
+    else if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(c)) { AI.status = 'off'; AI.sample = null; p.err = 'Claude ist hier nicht freigegeben. Du kannst die Themen auch einfach eintippen.'; }
+    else if (c === 'images_unavailable') { AI.images = null; p.err = 'Fotos kann ich hier nicht senden. Tipp die Themen ein, dann plane ich trotzdem.'; }
+    else p.err = AI_MSG[c] || 'Das hat gerade nicht geklappt. Nochmal versuchen oder Themen eintippen.';
+  } finally { if (pages === p) { p.busy = false; p.ctl = null; render(); } }
+}
+function readPagesForm() {
+  const p = pages; if (!p) return;
+  const g = id => { const el = $(id); return el ? el.value : null; };
+  const s = g('#pg-subject'); if (s != null) p.subject = s;
+  const k = g('#pg-kind'); if (k != null) p.kind = k;
+  const d = g('#pg-date'); if (d) p.date = d;
+  const t = g('#pg-text'); if (t != null) p.text = t;
+}
+function manualPages() {
+  const p = pages; readPagesForm();
+  const lines = p.text.split(/\n|;/).map(x => x.replace(/^[\s\-–•*\d.)]+/, '').trim()).filter(x => x.length > 1);
+  if (!lines.length) { p.err = 'Schreib pro Zeile ein Thema, zum Beispiel „Bruchrechnen“.'; render(); return; }
+  if (!p.subject.trim()) { p.err = 'Welches Fach ist es?'; render(); return; }
+  p.result = { subject: p.subject.trim().slice(0, 30), kind: p.kind, topics: lines.slice(0, 15).map(x => { const m = x.match(/(\d+)\s*min/i); return mkTopic(x.replace(/\(?\d+\s*min\w*\)?/i, '').trim() || x, { min: m ? +m[1] : 20 }); }), start: null };
+  p.err = ''; render();
+}
+function savePages() {
+  const p = pages; if (!p || !p.result) return; readPagesForm();
+  const subject = (p.subject || p.result.subject).trim() || 'Schule';
+  let e = examById(p.examId);
+  if (!e) { e = { id: uid(), subject, color: subjColor(subject), kind: p.result.kind || p.kind, date: p.date || addDays(T(), 7), topics: [], created: Date.now() }; sch().exams.push(e); }
+  else { e.subject = subject; e.date = p.date || e.date; }
+  const known = new Set(e.topics.map(t => t.title.toLowerCase()));
+  p.result.topics.forEach(t => { if (!known.has(t.title.toLowerCase())) e.topics.push(t); });
+  const n = p.result.topics.length; clearPages(); sheet = null; S.ui.view = 'lernen'; save(); render();
+  toast(`${n} Themen im Lernplan. Oben steht, womit du anfängst.`, { gentle: true, ms: 5000 });
+}
+function schoolInit() {
+  let i = S.initiatives.find(x => /schule|lernen/i.test(x.name));
+  if (!i && S.initiatives.length < 6) { i = { id: uid(), name: 'Schule', icon: 'book', color: 'sky', kw: ['lernen', 'schule', 'hausaufgabe', 'klassenarbeit', 'test', 'vokabel'], why: '', focus: false, grown: 0 }; S.initiatives.push(i); }
+  return i;
+}
+function planToToday() {
+  const d = studyPlan(1).days[0]; if (!d.list.length) { toast('Für heute ist nichts mehr geplant. Gönn dir den Feierabend.', { gentle: true }); return; }
+  const i = schoolInit(); let n = 0;
+  d.list.forEach(x => {
+    const title = x.review ? `${x.e.subject}: alles einmal wiederholen` : `${x.e.subject}: ${x.t.title}`;
+    if (S.tasks.some(t => t.status === 'today' && t.title === title)) return;
+    const t = newTask({ title, minutes: x.min, initiative: i ? i.id : null, deadline: x.e.date, school: { examId: x.e.id, topicId: x.t ? x.t.id : null } });
+    t.steps = fitSteps((x.t ? x.t.steps : ['Zettel mit allen Themen hinlegen', 'Jedes Thema in einem Satz erklären', 'Wo es hakt: eine Aufgabe dazu rechnen']).map((s, k) => ({ id: uid(), text: s, min: k ? 8 : 2, done: false })), x.min);
+    S.tasks.push(t); n++;
+  });
+  save(); render(); toast(n ? `${n} Lernblöcke in deinem Tag. Du findest sie unter „Jetzt“ und „Tag“.` : 'Ist schon alles in deinem Tag.', { gentle: true, actions: n ? [['Zu Jetzt', 'view:jetzt']] : null });
+}
+function loadSchoolDemo() {
+  const a = { id: uid(), subject: 'Mathe', color: 'sky', kind: 'Klassenarbeit', date: addDays(T(), 4), created: Date.now(), topics: [
+    mkTopic('Lineare Funktionen zeichnen', { min: 30, diff: 2, steps: ['Seite 42 aufschlagen, Aufgabe 1 lesen', 'Wertetabelle mit drei Punkten anlegen', 'Gerade zeichnen und Steigung ablesen'] }),
+    mkTopic('Steigung aus zwei Punkten', { min: 25, diff: 3, steps: ['Formel m = Δy / Δx abschreiben', 'Beispiel aus dem Heft nachrechnen', 'Zwei Aufgaben von Seite 44'] }),
+    mkTopic('Textaufgaben aufstellen', { min: 35, diff: 3 }),
+    mkTopic('Schnittpunkte mit Achsen', { min: 20, diff: 1 }) ] };
+  a.topics[3].done = true; a.topics[0].spent = 600;
+  const b = { id: uid(), subject: 'Englisch', color: 'lav', kind: 'Test', date: addDays(T(), 2), created: Date.now(), topics: [
+    mkTopic('Vokabeln Unit 4', { min: 20, diff: 1, steps: ['Vokabelliste aufschlagen', '10 Wörter abdecken und abfragen', 'Falsche Wörter dreimal schreiben'] }),
+    mkTopic('Simple Past vs. Present Perfect', { min: 25, diff: 2 }) ] };
+  const c = { id: uid(), subject: 'Bio', color: 'sage', kind: 'Referat', date: addDays(T(), 9), created: Date.now(), topics: [
+    mkTopic('Quellen sammeln', { min: 30, diff: 1 }), mkTopic('Folien gliedern', { min: 30, diff: 2 }), mkTopic('Vortrag üben', { min: 25, diff: 2 }) ] };
+  sch().exams.push(a, b, c);
+  const mk = (k, ex, sec) => sch().sessions.push({ id: uid(), examId: ex.id, topicId: null, subject: ex.subject, color: ex.color, sec, day: addDays(T(), -k), at: Date.now() - k * 864e5 });
+  mk(1, a, 1500); mk(1, b, 900); mk(2, a, 2100); mk(3, b, 1200); mk(4, c, 1800); mk(5, a, 900); mk(6, b, 600);
+  save(); render();
+}
+
+/* ---------- Ansicht ---------- */
+function swDock() {
+  const w = sch().timer; const e = w && examById(w.examId); const t = w && topicOf(e, w.topicId);
+  if (!w) return '';
+  return `<section class="sw-dock card" style="--c:${cvar(w.color)}" aria-label="Stoppuhr">
+    <div class="sw-face"><span class="sw-pulse ${w.paused ? 'off' : ''}"></span><div><span class="eyebrow">${w.paused ? 'Pausiert' : 'Lernzeit läuft'}</span><b class="sw-time num">${fmtSW(swSec())}</b></div></div>
+    <div class="sw-what"><span class="chip" style="--c:${cvar(w.color)}"><span class="dot"></span>${esc(w.subject)}</span><b>${esc(t ? t.title : 'Freies Lernen')}</b>${t && t.steps[0] ? `<small class="muted">Erster Schritt: ${esc(t.steps[0])}</small>` : ''}</div>
+    <div class="row sw-ops"><button class="btn" data-a="swPause">${ic(w.paused ? 'play' : 'pause')} ${w.paused ? 'Weiter' : 'Pause'}</button><button class="btn primary" data-a="swStop">${ic('check')} Fertig</button></div>
+  </section>`;
+}
+function swPill() {
+  const w = sch().timer; if (!w || S.ui.view === 'lernen' || S.focus) return '';
+  return `<button class="sw-pill" data-a="view" data-v="lernen" style="--c:${cvar(w.color)}"><span class="sw-pulse ${w.paused ? 'off' : ''}"></span>${esc(w.subject)}<b class="sw-time num">${fmtSW(swSec())}</b></button>`;
+}
+function weekChart() {
+  const days = Array.from({ length: 7 }, (_, k) => addDays(T(), k - 6));
+  const per = days.map(d => { const m = {}; sch().sessions.filter(s => s.day === d).forEach(s => { m[s.subject] = m[s.subject] || { min: 0, color: s.color }; m[s.subject].min += s.sec / 60; }); if (d === T() && sch().timer) { const w = sch().timer; m[w.subject] = m[w.subject] || { min: 0, color: w.color }; m[w.subject].min += swSec() / 60; } return m; });
+  const tot = per.map(m => Object.values(m).reduce((a, x) => a + x.min, 0));
+  const max = Math.max(60, ...tot); const sum = tot.reduce((a, x) => a + x, 0);
+  const subj = {}; per.forEach(m => Object.entries(m).forEach(([k, v]) => { subj[k] = subj[k] || { min: 0, color: v.color }; subj[k].min += v.min; }));
+  const bars = days.map((d, k) => { const [y, mo, dd] = d.split('-').map(Number); const wd = WD[new Date(y, mo - 1, dd).getDay()].slice(0, 2);
+    const segs = Object.values(per[k]).map(v => `<i style="height:${(v.min / max * 100).toFixed(1)}%;background:${cvar(v.color)}"></i>`).join('');
+    return `<div class="wk-col ${d === T() ? 'today' : ''}" title="${wd}: ${dur(tot[k])}"><span class="wk-v num">${tot[k] >= 1 ? Math.round(tot[k]) : ''}</span><div class="wk-bar">${segs}</div><span class="wk-d">${wd}</span></div>`; }).join('');
+  return `<section class="card"><div class="card-h"><h3>Diese Woche gelernt</h3><span class="muted num">${dur(sum)}</span></div>
+    <div class="wk">${bars}</div>
+    ${Object.keys(subj).length ? `<div class="row" style="gap:6px">${Object.entries(subj).sort((a, b) => b[1].min - a[1].min).map(([k, v]) => `<span class="chip" style="--c:${cvar(v.color)}"><span class="dot"></span>${esc(k)} <span class="num">${dur(v.min)}</span></span>`).join('')}</div>` : '<p class="muted" style="font-size:14px">Starte die Stoppuhr, dann wächst hier deine Woche. Jede Minute zählt, auch fünf.</p>'}</section>`;
+}
+function planView() {
+  const { days, tight } = studyPlan(14);
+  const cols = days.map((d, k) => { const [y, mo, dd] = d.key.split('-').map(Number); const wd = WD[new Date(y, mo - 1, dd).getDay()];
+    const ex = exams().filter(e => e.date === d.key);
+    return `<div class="pl-day ${k === 0 ? 'today' : ''}"><div class="pl-h"><b>${k === 0 ? 'Heute' : k === 1 ? 'Morgen' : wd.slice(0, 2) + '.'}</b><span class="num">${dd}.${mo}.</span></div>
+      ${ex.map(e => `<div class="pl-exam" style="--c:${cvar(e.color)}">${ic('flag')}<span>${esc(e.subject)} ${esc(e.kind)}</span></div>`).join('')}
+      ${d.list.map(x => `<div class="pl-item ${x.review ? 'review' : ''}" style="--c:${cvar(x.e.color)}"><span class="t">${x.review ? 'Alles wiederholen' : esc(x.t.title)}</span><span class="m num">${x.min}′ · ${esc(x.e.subject)}</span></div>`).join('') || (ex.length ? '' : '<span class="pl-free">frei</span>')}
+      ${d.total ? `<span class="pl-sum num">${dur(d.total)}</span>` : ''}</div>`; }).join('');
+  return `<section class="sec"><div class="sec-h"><h2>Dein Lernplan</h2><span class="muted">höchstens ${dur(sch().dailyMax)} am Tag · rechnet sich täglich neu</span></div>
+    ${tight.length ? `<div class="hint-soft">${ic('sparkle')}<span>Für ${tight.map(e => esc(e.subject)).join(' und ')} ist es eng. Das ist kein Versagen, nur Mathe: mehr Lernzeit pro Tag einstellen oder ein Thema weglassen.</span></div>` : ''}
+    <div class="plan" tabindex="0" aria-label="Lernplan der nächsten 14 Tage">${cols}</div>
+    <div class="row"><button class="btn" data-a="planToday">${ic('day')} Heutige Blöcke in meinen Tag</button>
+      <label class="row muted" style="gap:8px;font-size:14px">Lernzeit pro Tag <select class="input sel-s" id="ln-max">${[20, 30, 45, 60, 90, 120, 180].map(m => `<option value="${m}" ${sch().dailyMax === m ? 'selected' : ''}>${dur(m)}</option>`).join('')}</select></label></div></section>`;
+}
+function examCard(e) {
+  const open = e.topics.filter(t => !t.done); const done = e.topics.length - open.length;
+  const frac = e.topics.length ? done / e.topics.length : 0;
+  return `<article class="exam" style="--c:${cvar(e.color)}">
+    <div class="exam-h"><span class="exam-badge">${esc(e.subject.slice(0, 2))}</span><div class="exam-t"><h3>${esc(e.subject)} <span class="muted">· ${esc(e.kind)}</span></h3><span class="exam-when">${whenTxt(e.date)}${open.length ? ` · noch ${dur(examLeft(e))}` : ''}</span></div>
+      <button class="icon-btn sm" data-a="sheet" data-s="examEdit" data-id="${e.id}" aria-label="${esc(e.subject)} bearbeiten">${ic('edit')}</button></div>
+    <div class="exam-prog" role="progressbar" aria-valuenow="${Math.round(frac * 100)}" aria-valuemin="0" aria-valuemax="100" aria-label="Fortschritt"><i style="width:${(frac * 100).toFixed(1)}%"></i></div>
+    <div class="topics">${e.topics.map(t => `<div class="topic ${t.done ? 'done' : ''}">
+      <button class="check ${t.done ? 'on' : ''}" data-a="topicToggle" data-id="${e.id}" data-t="${t.id}" aria-label="${esc(t.title)} ${t.done ? 'wieder öffnen' : 'abhaken'}">${ic('check')}</button>
+      <span class="t">${esc(t.title)}</span><span class="diff d${t.diff}" title="${DIFF[t.diff]}" aria-label="${DIFF[t.diff]}"><i></i><i></i><i></i></span>
+      <span class="m num">${t.spent ? `${Math.round(t.spent / 60)}/` : ''}${t.min}′</span>
+      ${t.done ? '' : `<button class="icon-btn sm" data-a="swStart" data-id="${e.id}" data-t="${t.id}" aria-label="${esc(t.title)} jetzt lernen">${ic('play')}</button>`}</div>`).join('') || '<p class="muted" style="font-size:14px">Noch keine Themen.</p>'}</div>
+    <div class="row"><button class="btn small" data-a="pages" data-id="${e.id}">${ic('camera')} Seiten hinzufügen</button><button class="btn ghost small" data-a="sheet" data-s="topicAdd" data-id="${e.id}">${ic('plus')} Thema</button></div>
+  </article>`;
+}
+views.lernen = () => {
+  const ex = exams(); const rec = recommendation(); const past = pastExams();
+  const hero = `<section class="page-hero"><div class="ph-text"><div class="date">Schule ohne Panik</div><h1>Lernen</h1>
+    <p class="lead">Schick mir deine Seiten aus der Schule. Ich mache daraus kleine Themen, verteile sie bis zum Termin und sage dir, womit du anfängst. Die Stoppuhr zählt mit.</p>
+    <div class="row"><button class="btn now" data-a="pages">${ic('camera')} Seiten schicken</button>${!sch().timer ? `<button class="btn" data-a="swStart">${ic('clock')} Stoppuhr starten</button>` : ''}</div></div>${illu('study')}</section>`;
+  if (!ex.length) return `${hero}${swDock()}
+    <section class="empty card"><h2>Noch keine Arbeit eingetragen</h2><p class="muted">Fotografiere den Themenzettel oder die Buchseiten. Oder tipp ein, was drankommt.</p>
+      <div class="row" style="justify-content:center"><button class="btn primary" data-a="pages">${ic('camera')} Erste Arbeit anlegen</button><button class="btn ghost" data-a="schoolDemo">Beispiel ansehen</button></div></section>
+    ${weekChart()}`;
+  const start = rec ? `<section class="start-card" style="--c:${cvar(rec.e.color)}">
+      <div class="sc-text"><span class="eyebrow">Womit fange ich an?</span><h2>${esc(rec.t.title)}</h2><p class="why">${esc(rec.why)}</p>
+      <div class="first">${ic('arrow')}<span><small>Erster Mini-Schritt</small>${esc(rec.first)}</span></div>
+      <div class="row"><button class="btn now big" data-a="swStart" data-id="${rec.e.id}" data-t="${rec.t.id}">${ic('play')} Jetzt lernen</button>
+      <span class="chip plain">${ENERGY_TXT[today().energy || 'mid']}</span></div></div></section>` : `<section class="start-card"><div class="sc-text"><span class="eyebrow">Alles abgehakt</span><h2>Für die nächsten Termine ist alles gelernt.</h2><p class="why">Kurz wiederholen am Vortag reicht.</p></div></section>`;
+  return `${hero}${swDock()}
+    <div class="ln-grid"><div class="stack loose" style="min-width:0">${start}${planView()}
+      <section class="sec"><div class="sec-h"><h2>Arbeiten und Termine</h2><span class="muted">${ex.length}</span></div><div class="exam-grid">${ex.map(examCard).join('')}</div></section>
+      ${past.length ? `<section class="sec"><div class="sec-h"><h2>Vorbei</h2></div><div class="later-list">${past.map(e => `<div class="later-item" style="--c:${cvar(e.color)}"><span class="dot"></span><span class="t">${esc(e.subject)} ${esc(e.kind)} · ${e.topics.filter(t => t.done).length} von ${e.topics.length} Themen</span><button class="icon-btn sm" data-a="examDel" data-id="${e.id}" aria-label="Entfernen">${ic('x')}</button></div>`).join('')}</div></section>` : ''}
+    </div><aside class="stack loose" style="min-width:0">${weekChart()}
+      <section class="card"><label class="toggle"><span class="tx"><b>Pausen-Erinnerung</b><small>Nach 25 Minuten am Stück ein sanfter Hinweis</small></span><input type="checkbox" class="switch" data-a="setPomo" ${sch().pomo ? 'checked' : ''}></label></section>
+    </aside></div>`;
+};
+const ENERGY_TXT = { low: 'Energie: wenig', mid: 'Energie: mittel', high: 'Energie: voll' };
+
+/* ---------- Sheets ---------- */
+sheets.pages = () => {
+  const p = pages || (newPages(null), pages);
+  const canPhoto = AI.status === 'on' && AI.images;
+  const exist = examById(p.examId);
+  if (p.result) {
+    const r = p.result;
+    return `${sheetHead('So sieht dein Stoff aus', 'Passt das? Du kannst Themen entfernen oder die Minuten ändern.')}
+      ${r.start && r.start.thema ? `<div class="start-mini">${ic('sparkle')}<div><small class="eyebrow">Fang hiermit an</small><b>${esc(r.start.thema)}</b>${r.start.warum ? `<p>${esc(r.start.warum)}</p>` : ''}${r.start.first ? `<p class="first-s">Erster Schritt: ${esc(r.start.first)}</p>` : ''}</div></div>` : ''}
+      <div class="field"><span class="lbl">${esc(p.subject || r.subject)} · ${esc(r.kind)} · ${whenTxt(p.date)}</span>
+      <div class="topics edit">${r.topics.map((t, k) => `<div class="topic"><span class="n num">${k + 1}</span><span class="t">${esc(t.title)}<small class="muted">${esc(t.steps[0] || '')}</small></span><span class="diff d${t.diff}" aria-label="${DIFF[t.diff]}"><i></i><i></i><i></i></span><span class="row" style="gap:4px;flex-wrap:nowrap"><input class="min" type="number" min="5" max="120" data-pk="${k}" value="${t.min}" aria-label="Minuten"><small class="muted">Min</small></span><button class="icon-btn sm" data-a="pgDel" data-k="${k}" aria-label="Entfernen">${ic('x')}</button></div>`).join('')}</div></div>
+      <div class="row between"><button class="btn ghost" data-a="pgBack">Zurück</button><button class="btn primary" data-a="pgSave" ${r.topics.length ? '' : 'disabled'}>${ic('check')} In den Lernplan</button></div>`;
+  }
+  const thumbs = p.files.map((x, k) => `<figure class="thumb"><img src="${x.url}" alt="Seite ${k + 1}"><button class="icon-btn sm" data-a="pgRm" data-k="${k}" aria-label="Seite ${k + 1} entfernen">${ic('x')}</button></figure>`).join('');
+  return `${sheetHead(exist ? `Seiten für ${esc(exist.subject)}` : 'Seiten aus der Schule', canPhoto ? 'Fotografiere Arbeitsblätter, Buchseiten oder den Themenzettel. Ich sage dir dann, womit du anfängst.' : 'Tipp ein, was drankommt, eine Zeile pro Thema. Ich verteile es bis zum Termin.')}
+    <div class="sheet-illu">${illu('study')}</div>
+    ${canPhoto ? `<div class="field"><span class="lbl">Fotos <span class="muted" style="font-weight:400">· bis zu ${AI.images.maxCount || 5}</span></span>
+      <div class="drop">${thumbs}${p.files.length < (AI.images.maxCount || 5) ? `<label class="drop-add">${ic('camera')}<span>${p.files.length ? 'Noch eine Seite' : 'Foto aufnehmen oder auswählen'}</span><input type="file" id="pg-file" accept="${esc((AI.images.mediaTypes || ['image/jpeg', 'image/png']).join(','))}" multiple class="sr"></label>` : ''}</div>
+      <span class="help">Gerade, hell, ganze Seite im Bild. PDFs bitte als Screenshot. Die Fotos werden nicht gespeichert.</span></div>` : AI.status === 'checking' ? '<p class="muted" style="font-size:14px">Ich prüfe, ob ich Fotos lesen kann …</p>' : `<div class="hint-soft">${ic('camera')}<span>Fotos auswerten geht, wenn du die App in Claude öffnest. Hier tippst du die Themen ein, der Rest funktioniert genauso.</span></div>`}
+    <div class="grid-2"><div class="field"><label for="pg-subject">Fach</label><input class="input" id="pg-subject" value="${esc(p.subject)}" placeholder="${canPhoto ? 'erkenne ich selbst' : 'z. B. Mathe'}" list="pg-subjects" autocomplete="off"><datalist id="pg-subjects">${Object.keys(SUBJ_COLORS).filter((k, i, a) => a.indexOf(k) === i).slice(0, 14).map(k => `<option value="${k[0].toUpperCase() + k.slice(1)}">`).join('')}</datalist></div>
+      <div class="field"><label for="pg-kind">Was ist es?</label><select class="input" id="pg-kind">${KINDS.map(k => `<option ${p.kind === k ? 'selected' : ''}>${k}</option>`).join('')}</select></div></div>
+    <div class="field"><label for="pg-date">Wann ist der Termin?</label><input class="input" type="date" id="pg-date" value="${esc(p.date)}" min="${T()}"></div>
+    <div class="field"><label for="pg-text">${canPhoto ? 'Noch was dazu? (optional)' : 'Was kommt dran?'}</label><textarea class="input" id="pg-text" rows="${canPhoto ? 2 : 5}" placeholder="${canPhoto ? 'z. B. Seite 40 bis 47, Aufgaben mit Sternchen sind wichtig' : 'Bruchrechnen\nDezimalzahlen\nTextaufgaben 30 Min'}">${esc(p.text)}</textarea></div>
+    ${p.err ? `<div class="hint-soft" role="status">${ic('feather')}<span>${esc(p.err)}</span></div>` : ''}
+    ${p.busy ? `<div class="busy" role="status"><span class="spin"></span><span>Ich lese deine Seiten und plane. Das dauert meist unter einer Minute.</span><button class="btn small" data-a="pgStop">Stopp</button></div>`
+      : `<div class="row between">${AI.status === 'on' ? `<button class="btn ghost small" data-a="pgManual">Ohne Claude übernehmen</button>` : '<span></span>'}<button class="btn primary" data-a="pgGo">${ic('sparkle')} ${AI.status === 'on' ? 'Auswerten und planen' : 'Plan machen'}</button></div>`}`;
+};
+sheets.examEdit = d => {
+  const e = examById(d.id); if (!e) return sheetHead('Nicht gefunden');
+  return `${sheetHead('Arbeit bearbeiten')}
+    <form id="exam-form" data-id="${e.id}" class="stack loose">
+      <div class="grid-2"><div class="field"><label for="ex-s">Fach</label><input class="input" id="ex-s" name="subject" value="${esc(e.subject)}" required></div>
+      <div class="field"><label for="ex-k">Art</label><select class="input" id="ex-k" name="kind">${KINDS.map(k => `<option ${e.kind === k ? 'selected' : ''}>${k}</option>`).join('')}</select></div></div>
+      <div class="field"><label for="ex-d">Termin</label><input class="input" type="date" id="ex-d" name="date" value="${esc(e.date)}"></div>
+      <div class="field"><span class="lbl">Farbe</span><div class="row" style="gap:8px">${COLORS.map(c => `<label style="cursor:pointer"><input type="radio" name="color" value="${c}" ${e.color === c ? 'checked' : ''} class="sr"><span class="color-sw" style="display:inline-block;width:34px;height:34px;border-radius:50%;background:${cvar(c)};box-shadow:${e.color === c ? '0 0 0 3px var(--surface),0 0 0 5px var(--ink)' : 'none'}"></span></label>`).join('')}</div></div>
+      <div class="row between"><button type="button" class="btn ghost small" data-a="examDel" data-id="${e.id}">${ic('trash')} Entfernen</button><button class="btn primary" type="submit">${ic('check')} Speichern</button></div>
+    </form>`;
+};
+sheets.topicAdd = d => `${sheetHead('Thema hinzufügen')}
+  <form id="topic-form" data-id="${esc(d.id)}" class="stack loose">
+    <div class="field"><label for="tp-t">Thema</label><input class="input" id="tp-t" name="title" placeholder="z. B. Satz des Pythagoras" required autofocus></div>
+    <div class="grid-2"><div class="field"><label for="tp-m">Minuten</label><input class="input" type="number" id="tp-m" name="min" value="20" min="5" max="120"></div>
+    <div class="field"><label for="tp-d">Wie schwer?</label><select class="input" id="tp-d" name="diff"><option value="1">leicht</option><option value="2" selected>mittel</option><option value="3">schwer</option></select></div></div>
+    <div class="row end"><button class="btn primary" type="submit">${ic('plus')} Hinzufügen</button></div></form>`;
+
+/* ---------- Ereignisse ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const a = el.dataset.a, id = el.dataset.id;
+  switch (a) {
+    case 'pages': clearPages(); newPages(id || null); openSheet('pages'); break;
+    case 'pgGo': analysePages(); break;
+    case 'pgManual': manualPages(); break;
+    case 'pgStop': if (pages && pages.ctl) pages.ctl.abort(); break;
+    case 'pgRm': { const x = pages.files.splice(+el.dataset.k, 1)[0]; if (x) URL.revokeObjectURL(x.url); readPagesForm(); render(); break; }
+    case 'pgDel': pages.result.topics.splice(+el.dataset.k, 1); render(); break;
+    case 'pgBack': pages.result = null; render(); break;
+    case 'pgSave': savePages(); break;
+    case 'swStart': swStart(id || null, el.dataset.t || null); break;
+    case 'swPause': swPause(); break;
+    case 'swStop': swStop(); break;
+    case 'topicToggle': { const ex = examById(id); const t = topicOf(ex, el.dataset.t); if (!t) break; t.done = !t.done; if (t.done) { grow(null, el); chime('step'); const w = sch().timer; if (w && w.topicId === t.id) swStop(); } save(); render(); break; }
+    case 'examDel': sch().exams = sch().exams.filter(x => x.id !== id); if (sch().timer && sch().timer.examId === id) sch().timer.examId = null; sheet = null; save(); render(); break;
+    case 'planToday': planToToday(); break;
+    case 'schoolDemo': loadSchoolDemo(); break;
+    case 'toast': { const d = el.dataset.do || ''; if (d === 'swPause') swPause(); else if (d.startsWith('topicDone:')) { const [, ex, tp] = d.split(':'); const t = topicOf(examById(ex), tp); if (t) { t.done = true; save(); render(); } } break; }
+  }
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.id === 'pg-file' && pages) {
+    readPagesForm();
+    const max = (AI.images && AI.images.maxCount) || 5;
+    const types = (AI.images && AI.images.mediaTypes) || ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+    let skipped = 0;
+    [...el.files].forEach(f => { if (pages.files.length >= max) { skipped++; return; } if (!types.includes(f.type)) { skipped++; return; } pages.files.push({ f, url: URL.createObjectURL(f) }); });
+    pages.err = skipped ? 'Nicht alle Dateien passten. Fotos als JPG oder PNG, und nicht mehr als ' + max + '.' : '';
+    render();
+  }
+  if (el.id === 'ln-max') { sch().dailyMax = +el.value || 60; save(); render(); }
+  if (el.dataset.a === 'setPomo') { sch().pomo = el.checked; save(); }
+  if (el.closest('#exam-form') && el.name === 'color') el.closest('#exam-form').querySelectorAll('.color-sw').forEach(sw => { sw.style.boxShadow = sw.previousElementSibling.checked ? '0 0 0 3px var(--surface),0 0 0 5px var(--ink)' : 'none'; });
+});
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.pk != null && pages && pages.result) { const t = pages.result.topics[+el.dataset.pk]; if (t) t.min = clamp(+el.value || 5, 5, 120); }
+  if (pages && ['pg-subject', 'pg-text'].includes(el.id)) readPagesForm();
+});
+document.addEventListener('submit', e => {
+  const f = e.target; const fd = new FormData(f);
+  if (f.id === 'exam-form') { const ex = examById(f.dataset.id); if (!ex) return; ex.subject = (fd.get('subject') || ex.subject).trim().slice(0, 30); ex.kind = fd.get('kind') || ex.kind; ex.date = fd.get('date') || ex.date; ex.color = fd.get('color') || ex.color; sheet = null; save(); render(); }
+  if (f.id === 'topic-form') { const ex = examById(f.dataset.id); const title = (fd.get('title') || '').trim(); if (!ex || !title) return; ex.topics.push(mkTopic(title, { min: fd.get('min'), diff: fd.get('diff') })); sheet = null; save(); render(); }
+});
+setInterval(swTick, 1000);
+function schoolBanner() {
+  const e = exams().find(x => daysBetween(T(), x.date) <= 3 && x.topics.some(t => !t.done)); if (!e) return '';
+  return `<div class="banner"><span class="tile" style="--c:${cvar(e.color)}">${ic('school')}</span><div class="tx"><b>${esc(e.subject)}: ${esc(e.kind)} ${whenTxt(e.date)}</b><span>Noch ${dur(examLeft(e))} Stoff. Ich sag dir, womit du anfängst.</span></div><button class="btn small" data-a="view" data-v="lernen">Zum Lernen</button></div>`;
 }
 
 /* ================= Events ================= */
